@@ -86,7 +86,7 @@ describe('templates (SPEC §5.3)', () => {
     expect(voc.full).toBe('Sestro, pojď sem!');
     expect(voc.answers).toEqual(['sestro']);
     expect(renderTemplate(set.byId.get('v-vazeni-01')!, noun('učitel'), set).full).toBe('Vážení učitelé, vítejte!');
-    expect(r.ru).toBe('В комнате два/две [шкаф].');
+    expect(r.ru).toBe('В комнате два/две [шкаф, мн.].');
     expect(renderTemplate(set.byId.get('g-bez-01')!, noun('káva'), set).before).toBe('Nemůžu žít bez');
   });
 

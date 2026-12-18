@@ -245,7 +245,7 @@ export function VzorPicks({
                     </span>
                   )}
                   <b lang="cs">{v}</b>
-                  {single && <small>{PATTERNS[v].rule.split(/[,.;]/)[0]}</small>}
+                  {single && <small>{PATTERNS[v].rule.replace(/\s*\([^)]*\)/g, '')}</small>}
                 </button>
               );
             })}

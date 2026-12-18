@@ -536,7 +536,10 @@ export default function SessionScreen() {
         menuOpen={menuOpen}
         closeMenu={() => setMenuOpen(false)}
         onExit={() => setExitOpen(true)}
-        onRef={() => setRefOpen(true)}
+        onRef={() => {
+          session.markTableUsed();
+          setRefOpen(true);
+        }}
         answer={session.answer}
         hint={session.hint}
         next={session.next}

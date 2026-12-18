@@ -280,6 +280,13 @@ export function hint(s: SessionState, deps: SessionDeps, meta: AnswerMeta): Sess
   return finishTask(s, deps, meta, { kind: 'text', value: '' }, true);
 }
 
+/** Opening the reference during a task counts as using the «table» support (SPEC §6), unless the table is already visible. */
+export function markTableUsed(s: SessionState): SessionState {
+  if (s.phase !== 'question' || !s.task || !s.supports) return s;
+  if (s.supports.table || s.revealed.includes('table')) return s;
+  return { ...s, revealed: [...s.revealed, 'table'] };
+}
+
 /** Finish early. Goes to «Работа над ошибками» unless `skipErrors`, then to 'done'. */
 export function finish(s: SessionState, deps: SessionDeps, opts: { skipErrors?: boolean } = {}): SessionState {
   if (s.phase === 'done') return s;
@@ -574,8 +581,13 @@ export function summary(s: SessionState): SessionSummary {
   };
 }
 
-/** Progress of the session bar: answered / total (total = 0 for unlimited). */
+/** Progress of the session bar: answered / total (total = 0 for unlimited); in the errors round — progress over the errors. */
 export function sessionProgress(s: SessionState): { done: number; total: number; part: 'main' | 'errors' } {
+  if (s.part === 'errors') {
+    const done = s.records.filter((r) => r.origin === 'errors').length;
+    const current = s.phase === 'question' && s.task?.origin === 'errors' ? 1 : 0;
+    return { done, total: done + s.errorQueue.length + current, part: 'errors' };
+  }
   return { done: s.mainAnswered, total: s.length, part: s.part };
 }
 

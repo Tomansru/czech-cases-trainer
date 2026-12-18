@@ -7,6 +7,7 @@ import type { AnswerInput, CaseNo, CaseNumber, ExerciseId, Level, NumberKey, Sen
 import type { SessionConfig } from '../../domain/session';
 import { CASES, CASE_INFO, GENDER_LABEL, VZORY, cellKey } from '../../domain/cases';
 import { PATTERNS } from '../../domain/vzory';
+import { triggerLabel } from '../../domain/templates';
 import { LEVEL_NAMES } from '../../domain/hints';
 import { useSession } from '../../app/useSession';
 import { useDictionary, useTemplates } from '../../app/useData';
@@ -144,7 +145,7 @@ function TaskView({ s }: { s: ReturnType<typeof useSession> }) {
             <b>{task.lexeme.lemma}</b> · {task.lexeme.ru}
           </p>
           {supports && <SupportBadges task={task} supports={supports} />}
-          {supports?.trigger && <p className="muted">{task.triggerKey.split(':')[1]} + ?</p>}
+          {supports?.trigger && <p className="muted">{triggerLabel(task.triggerKey)} + ?</p>}
           {s.stepFeedback && (
             <p className={s.stepFeedback.correct ? 'ok' : 'bad'}>
               Шаг «{s.stepFeedback.step}»: {s.stepFeedback.correct ? 'верно' : `неверно → ${s.stepFeedback.expected}`}. {s.stepFeedback.explain}

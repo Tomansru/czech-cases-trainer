@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { ClassifyTask, FormTask, ReverseTask, SentenceTask, Supports, TableTask, Task } from '../../domain/types';
 import type { SessionState } from '../../domain/session';
 import { CASE_INFO } from '../../domain/cases';
+import { triggerLabel } from '../../domain/templates';
 import { ru } from '../../i18n/ru';
 import { Badge, CaseBadge, GenderBadge, HiddenBadge, Icon, NumberBadge, TriggerBadge, VzorBadge, WordForm } from '../components';
 
@@ -107,7 +108,7 @@ function triggerText(task: SentenceTask, withCase: boolean): string {
     .join('')
     .replace(/\s+/g, ' ')
     .trim();
-  const k = fromText || task.triggerKey.split(':').slice(1).join(':');
+  const k = fromText || triggerLabel(task.triggerKey);
   return withCase ? `${k} + ${task.cell.case}. pád` : k;
 }
 

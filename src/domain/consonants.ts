@@ -104,5 +104,6 @@ export function explainVzorChoice(lemma: string, gender: Gender, vzor: Vzor, gen
   if (gender === 'n' && vzor === 'kuře') {
     return `${why}. Средние на -e: kuře — детёныши и некоторые другие слова с наращением -et-/-at- → ${vzor}.${check}`;
   }
-  return `${why}, по наивному правилу было бы ${naive ?? '?'}, но это исключение → ${vzor}. Такие слова запоминаются.${check}`;
+  const exc = naive ? `, по наивному правилу было бы ${naive}, но это исключение` : ', это исключение';
+  return `${why}${exc} → ${vzor}. Такие слова запоминаются.${check}`;
 }

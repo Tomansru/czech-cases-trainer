@@ -14,7 +14,7 @@ import type { AnswerInput, Level, Progress } from '../domain/types';
 import type { Dictionary } from '../domain/dictionary';
 import type { TemplateSet } from '../domain/templates';
 import {
-  answer as answerFn, createSession, repeatErrors as repeatErrorsFn, finish as finishFn, hint as hintFn, next as nextFn, setLevel as setLevelFn,
+  answer as answerFn, createSession, repeatErrors as repeatErrorsFn, finish as finishFn, hint as hintFn, markTableUsed as markTableUsedFn, next as nextFn, setLevel as setLevelFn,
   setSessionLevel as setSessionLevelFn, summary as summaryFn, type LevelChoice, type SessionConfig, type SessionDeps,
   type SessionState,
 } from '../domain/session';
@@ -68,6 +68,7 @@ export function useSession(data: UseSessionData) {
     [deps],
   );
   const hint = useCallback(() => setState((s) => (s ? hintFn(s, deps, meta()) : s)), [deps]);
+  const markTableUsed = useCallback(() => setState((s) => (s ? markTableUsedFn(s) : s)), []);
   const next = useCallback(() => setState((s) => (s ? nextFn(s, deps) : s)), [deps]);
   const finish = useCallback(
     (opts?: { skipErrors?: boolean }) => setState((s) => (s ? finishFn(s, deps, opts) : s)),
@@ -106,6 +107,7 @@ export function useSession(data: UseSessionData) {
     start,
     answer,
     hint,
+    markTableUsed,
     next,
     finish,
     repeatErrors,

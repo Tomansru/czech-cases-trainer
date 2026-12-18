@@ -6,6 +6,8 @@ forms_fixes.json:
   ru:    {id: "translation"}
   irregular: [ids]  mark as irregular
   set:   {id: {"gender":..,"vzor":..,"only":.. or null,"sg": "cells", "pl": "cells"}}  whole paradigm ('/'-joined variants, space-separated cells)
+  only:  {id: "sg"|"pl"}  restrict to one number (cells of the other number are emptied)
+  demote: [ids]  keep the entry (id/rank stay) but tier -> 3 and drop `sets` (dubious words: never picked by sets / core vocab)
 Usable as a module (apply(list_of_entries)) from 04_build.py, or standalone on an existing nouns.json:
   python3 -I apply_fixes.py [NOUNS_JSON]     (idempotent)
 """
@@ -27,6 +29,15 @@ def apply(entries):
         e = by.get(i)
         if not e: print('fix: missing id', i); continue
         e['ru'] = ru; n += 1
+    for i, o in fx.get('only', {}).items():
+        e = by.get(i)
+        if not e: print('fix: missing id', i); continue
+        e['only'] = o
+        e['forms']['pl' if o == 'sg' else 'sg'] = [[] for _ in range(7)]; n += 1
+    for i in fx.get('demote', []):
+        e = by.get(i)
+        if not e: print('fix: missing id', i); continue
+        e['tier'] = 3; e.pop('sets', None); n += 1
     for i, s in fx.get('set', {}).items():
         e = by.get(i)
         if not e: print('fix: missing id', i); continue

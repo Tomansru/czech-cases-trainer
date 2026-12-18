@@ -36,7 +36,7 @@ export function genE02(ctx: GenContext, rng: Rng): GenResult {
     prompt: 'Какой падеж отвечает на эти вопросы?',
     subject: { text: CASE_INFO[c].questions, lang: 'cs' },
     options: caseOptions(), correct: [String(c)],
-    explain: `${CASE_INFO[c].questions} — ${CASE_INFO[c].label}.` + (c === 4 ? ' Не путайте с 2. pádem: koho? čeho?' : c === 2 ? ' Не путайте с 4. pádem: koho? co?' : ''),
+    explain: `${CASE_INFO[c].questions} — ${CASE_INFO[c].label}${CASE_INFO[c].label.endsWith('.') ? '' : '.'}` + (c === 4 ? ' Не путайте с 2. pádem: koho? čeho?' : c === 2 ? ' Не путайте с 4. pádem: koho? co?' : ''),
     statKey: 'E0.2',
   };
   return { task };
@@ -54,7 +54,7 @@ export function genE03(ctx: GenContext, rng: Rng): GenResult {
     prompt: 'Какой падеж будет у выделенного слова по-чешски?',
     subject: { text, highlight: [start, end], lang: 'ru' },
     options: caseOptions(), correct: [String(ph.case)],
-    explain: `${ph.cs} — ${CASE_INFO[ph.case].label}.${ph.trap ? ' ' + ph.trap : ''}`,
+    explain: `${ph.cs} — ${CASE_INFO[ph.case].label}${CASE_INFO[ph.case].label.endsWith('.') ? '' : '.'}${ph.trap ? ' ' + ph.trap : ''}`,
     statKey: 'E0.3',
   };
   return { task };

@@ -1163,5 +1163,23 @@
  },
  "irregular": [
   "video"
+ ],
+ "only": {
+  "odpoledne": "sg",
+  "poledne": "sg"
+ },
+ "demote": [
+  "péro",
+  "ségra",
+  "zombie",
+  "zombík",
+  "house",
+  "jasno",
+  "nevina",
+  "mizina",
+  "rádius",
+  "prs",
+  "dobytek",
+  "angličan-2"
  ]
 }

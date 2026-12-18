@@ -261,7 +261,7 @@ export function renderTemplate(
     .map((p) => p.text)
     .join('')
     .trim();
-  const ru = renderRu(t.ru, noun.ru);
+  const ru = renderRu(t.ru, t.number === 'pl' ? `${noun.ru}, мн.` : noun.ru);
   return { parts: resolved, full, before, ru, answers };
 }
 
@@ -282,4 +282,33 @@ export function contrastExample(t: Template, noun: Noun, set: TemplateSet): { te
 
 export function templatesFor(set: TemplateSet, c: CaseNo, n: NumberKey): Template[] {
   return set.byCaseNumber.get(cellKey(c, n)) ?? [];
+}
+
+const TRIGGER_LABELS: Record<string, string> = {
+  'function:subject': 'подлежащее',
+  'function:possession': 'принадлежность («чей?»)',
+  'function:věk': 'возраст',
+  'function:zima': 'состояние («zima»)',
+  'function:doprava': 'транспорт («чем?»)',
+  'function:nástroj': 'инструмент («чем?»)',
+  'function:cesta': 'путь («по чему?»)',
+  'address:name': 'обращение по имени',
+  'address:friend': 'обращение к другу',
+  'address:family': 'обращение к родным',
+  'address:animal': 'обращение к животному',
+  'address:pane': 'обращение «pane»',
+  'address:paní': 'обращение «paní»',
+  'address:pl': 'обращение во мн. числе',
+  'address:vážení': 'обращение «vážení»',
+  'address:milí': 'обращение «milí»',
+  'numeral:3': 'числительное 3–4',
+  'numeral:dva': 'числительное 2',
+  'numeral:5+': 'числительное 5 и больше',
+};
+
+/** Russian label of a trigger stat key («kind:key»); prepositions, verbs and quantity words stay Czech. */
+export function triggerLabel(triggerKey: string): string {
+  const i = triggerKey.indexOf(':');
+  const key = i >= 0 ? triggerKey.slice(i + 1) : triggerKey;
+  return TRIGGER_LABELS[triggerKey] ?? key;
 }
