@@ -1,0 +1,32 @@
+.field { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.field:last-child { border-bottom: 0; }
+.label { font-weight: var(--fw-semibold); }
+.hint { font-size: var(--fs-sm); color: var(--text-muted); }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); cursor: pointer; }
+.switch input { appearance: none; width: 46px; height: 28px; border-radius: 14px; background: var(--border-strong); position: relative; cursor: pointer; flex: none; margin: 0; transition: background var(--dur-fast); }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform var(--dur-fast); }
+.switch input:checked { background: var(--primary); }
+.switch input:checked::after { transform: translateX(18px); }
+.switch input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.card0 { padding-top: 0; padding-bottom: 0; }
+
+.hiddenFile { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ok { color: var(--ok); }
+.err { color: var(--err); }
+.resetBlock { border-top: 1px solid var(--border); padding-top: var(--space-4); display: grid; gap: var(--space-2); }
+.stageBtns { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.stageBtns button { font-weight: var(--fw-regular); text-align: left; }
+.check { display: flex; align-items: center; gap: 8px; min-height: var(--tap); cursor: pointer; }
+.check input { width: 20px; height: 20px; }
+
+.dialog { border: 0; padding: 0; background: transparent; color: var(--text); max-width: 100vw; max-height: 100dvh; margin: auto; }
+.dialog::backdrop { background: var(--scrim); }
+.modal { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-5); width: min(440px, calc(100vw - 32px)); box-shadow: var(--shadow-2); }
+.modal > * + * { margin-top: var(--space-3); }
+.modal h2 { margin: 0; font-size: var(--fs-lg); }
+.modalActions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-5) !important; }
+
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; }
+.facts dt { color: var(--text-muted); font-size: var(--fs-sm); }
+.facts dd { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.sources { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }

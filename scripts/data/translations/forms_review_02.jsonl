@@ -1,0 +1,25 @@
+{"lemma": "svědek", "problem": "bogus-variant", "cell": "pl1", "was": ["svědci", "svědkové"], "should": ["svědci"], "confidence": "medium", "note": "svědkové устар."}
+{"lemma": "svědek", "problem": "bogus-variant", "cell": "pl5", "was": ["svědci", "svědkové"], "should": ["svědci"], "confidence": "medium", "note": "svědkové устар."}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "sg2", "was": ["sna", "snu", "senu"], "should": ["snu", "sna"], "confidence": "medium", "note": "senu — не норма; основной snu"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "sg3", "was": ["snu", "senu"], "should": ["snu"], "confidence": "medium", "note": "senu не норма"}
+{"lemma": "sen", "problem": "wrong-form", "cell": "sg5", "was": ["sne", "sene"], "should": ["sne"], "confidence": "medium", "note": "vok. sne"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "sg6", "was": ["snu", "senu"], "should": ["snu"], "confidence": "medium", "note": "senu не норма"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "pl1", "was": ["sny", "seny"], "should": ["sny"], "confidence": "medium", "note": "seny не норма"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "pl2", "was": ["snů", "senů"], "should": ["snů"], "confidence": "medium", "note": "senů не норма"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "pl4", "was": ["sny", "seny"], "should": ["sny"], "confidence": "medium", "note": "seny не норма"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "pl5", "was": ["sny", "seny"], "should": ["sny"], "confidence": "medium", "note": "seny не норма"}
+{"lemma": "sen", "problem": "bogus-variant", "cell": "pl7", "was": ["sny", "seny"], "should": ["sny"], "confidence": "medium", "note": "seny не норма"}
+{"lemma": "vzduch", "problem": "primary-order", "cell": "pl6", "was": ["vzduchách", "vzduších"], "should": ["vzduších", "vzduchách"], "confidence": "low", "note": "у основы на -ch обычно -ších"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl1", "was": ["nebesa", "nebe"], "should": ["nebesa"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl2", "was": ["nebes", "nebí"], "should": ["nebes"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl3", "was": ["nebesům", "nebím"], "should": ["nebesům"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl4", "was": ["nebesa", "nebe"], "should": ["nebesa"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl5", "was": ["nebesa", "nebe"], "should": ["nebesa"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl6", "was": ["nebesích", "nebích"], "should": ["nebesích"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "nebe", "problem": "bogus-variant", "cell": "pl7", "was": ["nebesy", "nebi"], "should": ["nebesy"], "confidence": "medium", "note": "мн.ч. только nebesa-основа"}
+{"lemma": "manžel", "problem": "primary-order", "cell": "pl1", "was": ["manželové", "manželé"], "should": ["manželé", "manželové"], "confidence": "medium", "note": "основной manželé"}
+{"lemma": "manžel", "problem": "bogus-variant", "cell": "pl6", "was": ["manželech", "manželích"], "should": ["manželech"], "confidence": "low", "note": "manželích сомнительно"}
+{"lemma": "host", "problem": "bogus-variant", "cell": "pl1", "was": ["hosté", "hosti"], "should": ["hosté"], "confidence": "medium", "note": "hosti устар."}
+{"lemma": "host", "problem": "wrong-form", "cell": "pl2", "was": ["hostů", "hostí"], "should": ["hostů"], "confidence": "medium", "note": "hostí не норма"}
+{"lemma": "host", "problem": "bogus-variant", "cell": "pl5", "was": ["hosté", "hosti"], "should": ["hosté"], "confidence": "medium", "note": "hosti устар."}
+{"lemma": "kousek", "problem": "wrong-form", "cell": "sg2", "was": ["kousku", "kouska"], "should": ["kousku"], "confidence": "high", "note": "kouska не норма"}

@@ -1,0 +1,7 @@
+{"key": "pasáž|f", "ru_fix": "пассаж, отрывок"}
+{"key": "elektrika|f", "ru_fix": "электричество, трамвай", "tags_fix": ["abstract", "vehicle"]}
+{"key": "obec|f", "ru_fix": "община, село"}
+{"key": "přítěž|f", "ru_fix": "обуза"}
+{"key": "mýto|n", "ru_fix": "дорожный сбор"}
+{"key": "svině|f", "drop": true}
+{"key": "ukazatel|ma", "drop": true}

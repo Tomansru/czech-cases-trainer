@@ -1,0 +1,224 @@
+{"key": "základka|f", "ru": "школа", "tags": ["building", "institution"]}
+{"key": "holokaust|mi", "ru": "холокост", "tags": ["event"]}
+{"key": "chanuka|f", "ru": "Ханука", "tags": ["event"]}
+{"key": "znovuzvolení|n", "ru": "переизбрание", "tags": ["event"]}
+{"key": "softball|mi", "ru": "софтбол", "tags": ["event"]}
+{"key": "šerm|mi", "ru": "фехтование", "tags": ["event"]}
+{"key": "aplaus|mi", "ru": "аплодисменты", "tags": ["event"]}
+{"key": "tažení|n", "ru": "поход", "tags": ["event"]}
+{"key": "obležení|n", "ru": "осада", "tags": ["event"]}
+{"key": "puč|mi", "ru": "путч", "tags": ["event"]}
+{"key": "renesance|f", "ru": "ренессанс", "tags": ["event"]}
+{"key": "utkání|n", "ru": "матч", "tags": ["event"]}
+{"key": "bridž|mi", "ru": "бридж", "tags": ["event"]}
+{"key": "harém|mi", "ru": "гарем", "tags": ["place"]}
+{"key": "vpád|mi", "ru": "вторжение", "tags": ["event"]}
+{"key": "dobývání|n", "ru": "завоевание", "tags": ["event"]}
+{"key": "okenice|f", "ru": "ставня", "tags": ["building"]}
+{"key": "samba|f", "ru": "самба", "tags": ["event"]}
+{"key": "tragedie|f", "ru": "трагедия", "tags": ["event"]}
+{"key": "konzervatoř|f", "ru": "консерватория", "tags": ["institution"]}
+{"key": "posilka|f", "ru": "тренажёрный зал", "tags": ["place"]}
+{"key": "šarvátka|f", "ru": "стычка", "tags": ["event"]}
+{"key": "kolektiv|mi", "ru": "коллектив", "tags": ["institution"]}
+{"key": "autogramiáda|f", "ru": "автограф-сессия", "tags": ["event"]}
+{"key": "infiltrace|f", "ru": "проникновение", "tags": ["event"]}
+{"key": "Malajsie|f", "ru": "Малайзия", "tags": ["geo"]}
+{"key": "exodus|mi", "ru": "исход", "tags": ["event"]}
+{"key": "transfer|mi", "ru": "трансфер", "tags": ["event"]}
+{"key": "cech|mi", "ru": "цех", "tags": ["place"]}
+{"key": "Nepál|mi", "ru": "Непал", "tags": ["geo"]}
+{"key": "učebna|f", "ru": "учебный кабинет", "tags": ["place"]}
+{"key": "sámoška|f", "ru": "магазин самообслуживания", "tags": ["place"]}
+{"key": "Bern|mi", "ru": "Берн", "tags": ["geo"]}
+{"key": "hračkářství|n", "ru": "магазин игрушек", "tags": ["place"]}
+{"key": "krematorium|n", "ru": "крематорий", "tags": ["building"]}
+{"key": "vzplanutí|n", "ru": "вспышка", "tags": ["event"]}
+{"key": "paintball|mi", "ru": "пейнтбол", "tags": ["event"]}
+{"key": "spinning|mi", "ru": "спин-класс", "tags": ["event"]}
+{"key": "potřesení|n", "ru": "встряхивание", "tags": ["event"]}
+{"key": "generálka|f", "ru": "генеральная репетиция", "tags": ["event"]}
+{"key": "drogerie|f", "ru": "дрогерия", "tags": ["place"]}
+{"key": "průplav|mi", "ru": "канал", "tags": ["place"]}
+{"key": "holocaust|mi", "ru": "холокост", "tags": ["event"]}
+{"key": "průjezd|mi", "ru": "проезд", "tags": ["place"]}
+{"key": "výmol|mi", "ru": "выбоина", "tags": ["place"]}
+{"key": "penalta|f", "ru": "пенальти", "tags": ["event"]}
+{"key": "Mongolsko|n", "ru": "Монголия", "tags": ["geo"]}
+{"key": "vzlet|mi", "ru": "взлёт", "tags": ["event"]}
+{"key": "střídačka|f", "ru": "скамейка запасных", "tags": ["place"]}
+{"key": "dostaveníčko|n", "ru": "свидание", "tags": ["event"]}
+{"key": "meeting|mi", "ru": "встреча", "tags": ["event"]}
+{"key": "zkušebna|f", "ru": "репетиционная", "tags": ["room"]}
+{"key": "rovník|mi", "ru": "экватор", "tags": ["geo"]}
+{"key": "ocelárna|f", "ru": "сталелитейный завод", "tags": ["building"]}
+{"key": "přelet|mi", "ru": "перелёт", "tags": ["event"]}
+{"key": "sborovna|f", "ru": "учительская", "tags": ["room"]}
+{"key": "kvartet|mi", "ru": "квартет", "tags": ["event"]}
+{"key": "automobilka|f", "ru": "автозавод", "tags": ["institution"]}
+{"key": "stání|n", "ru": "стоянка", "tags": ["place"]}
+{"key": "Albánie|f", "ru": "Албания", "tags": ["geo"]}
+{"key": "posluchárna|f", "ru": "аудитория", "tags": ["room"]}
+{"key": "tržnice|f", "ru": "рынок", "tags": ["building"]}
+{"key": "vyšetřovna|f", "ru": "смотровая", "tags": ["room"]}
+{"key": "chaloupka|f", "ru": "домик", "tags": ["building"]}
+{"key": "exhumace|f", "ru": "эксгумация", "tags": ["event"]}
+{"key": "bungalov|mi", "ru": "бунгало", "tags": ["building"]}
+{"key": "štafeta|f", "ru": "эстафета", "tags": ["event"]}
+{"key": "anketa|f", "ru": "опрос", "tags": ["event"]}
+{"key": "aerobik|mi", "ru": "аэробика", "tags": ["event"]}
+{"key": "věžák|mi", "ru": "многоэтажка", "tags": ["building"]}
+{"key": "přemet|mi", "ru": "кувырок", "tags": ["event"]}
+{"key": "Jordánsko|n", "ru": "Иордания", "tags": ["geo"]}
+{"key": "filharmonie|f", "ru": "филармония", "tags": ["institution"]}
+{"key": "pletka|f", "ru": "интрижка", "tags": ["event"]}
+{"key": "Bukurešť|f", "ru": "Бухарест", "tags": ["geo"]}
+{"key": "střelnice|f", "ru": "тир", "tags": ["place"]}
+{"key": "odvod|mi", "ru": "призыв", "tags": ["event"]}
+{"key": "výběh|mi", "ru": "загон", "tags": ["place"]}
+{"key": "vřava|f", "ru": "гам", "tags": ["event"]}
+{"key": "metropole|f", "ru": "мегаполис", "tags": ["place"]}
+{"key": "akvizice|f", "ru": "поглощение", "tags": ["event"]}
+{"key": "resort|mi", "ru": "ведомство", "tags": ["institution"]}
+{"key": "celnice|f", "ru": "таможня", "tags": ["institution", "building"]}
+{"key": "očkování|n", "ru": "прививка", "tags": ["event"]}
+{"key": "umývárna|f", "ru": "умывальня", "tags": ["room"]}
+{"key": "jmenování|n", "ru": "назначение", "tags": ["event"]}
+{"key": "mučírna|f", "ru": "пыточная", "tags": ["room"]}
+{"key": "fanklub|mi", "ru": "фан-клуб", "tags": ["institution"]}
+{"key": "kontrarozvědka|f", "ru": "контрразведка", "tags": ["institution"]}
+{"key": "Estonsko|n", "ru": "Эстония", "tags": ["geo"]}
+{"key": "reprezentace|f", "ru": "сборная", "tags": ["institution"]}
+{"key": "zhouba|f", "ru": "беда", "tags": ["event"]}
+{"key": "štreka|f", "ru": "перегон", "tags": ["place"]}
+{"key": "vjezd|mi", "ru": "въезд", "tags": ["place"]}
+{"key": "sklípek|mi", "ru": "винный погреб", "tags": ["place"]}
+{"key": "dóm|mi", "ru": "собор", "tags": ["building"]}
+{"key": "zřícenina|f", "ru": "развалина", "tags": ["building"]}
+{"key": "velín|mi", "ru": "диспетчерская", "tags": ["room"]}
+{"key": "Haag|mi", "ru": "Гаага", "tags": ["geo"]}
+{"key": "brífink|mi", "ru": "брифинг", "tags": ["event"]}
+{"key": "pozorovatelna|f", "ru": "наблюдательный пункт", "tags": ["building"]}
+{"key": "var|mi", "ru": "кипение", "tags": ["event"]}
+{"key": "mobilizace|f", "ru": "мобилизация", "tags": ["event"]}
+{"key": "cestovka|f", "ru": "турагентство", "tags": ["institution"]}
+{"key": "besídka|f", "ru": "беседка", "tags": ["building"]}
+{"key": "ztroskotání|n", "ru": "крушение", "tags": ["event"]}
+{"key": "vozovka|f", "ru": "проезжая часть", "tags": ["place"]}
+{"key": "Minsk|mi", "ru": "Минск", "tags": ["geo"]}
+{"key": "kovárna|f", "ru": "кузница", "tags": ["building"]}
+{"key": "workshop|mi", "ru": "семинар", "tags": ["event"]}
+{"key": "atletika|f", "ru": "лёгкая атлетика", "tags": ["event"]}
+{"key": "polokoule|f", "ru": "полушарие", "tags": ["place"]}
+{"key": "pěšina|f", "ru": "тропинка", "tags": ["place"]}
+{"key": "výrobna|f", "ru": "завод", "tags": ["building"]}
+{"key": "políček|mi", "ru": "пощёчина", "tags": ["event"]}
+{"key": "průlet|mi", "ru": "пролёт", "tags": ["event"]}
+{"key": "repríza|f", "ru": "повтор", "tags": ["event"]}
+{"key": "maškaráda|f", "ru": "маскарад", "tags": ["event"]}
+{"key": "snowboarding|mi", "ru": "сноубординг", "tags": ["event"]}
+{"key": "jarmark|mi", "ru": "ярмарка", "tags": ["event"]}
+{"key": "zvonice|f", "ru": "колокольня", "tags": ["building"]}
+{"key": "relace|f", "ru": "передача", "tags": ["event"]}
+{"key": "koloseum|n", "ru": "колизей", "tags": ["building"]}
+{"key": "cizina|f", "ru": "заграница", "tags": ["place"]}
+{"key": "spalovna|f", "ru": "мусоросжигательный завод", "tags": ["building"]}
+{"key": "sesterna|f", "ru": "процедурная", "tags": ["room"]}
+{"key": "depo|n", "ru": "депо", "tags": ["building"]}
+{"key": "referendum|n", "ru": "референдум", "tags": ["event"]}
+{"key": "inaugurace|f", "ru": "инаугурация", "tags": ["event"]}
+{"key": "pantomima|f", "ru": "пантомима", "tags": ["event"]}
+{"key": "taekwondo|n", "ru": "тхэквондо", "tags": ["event"]}
+{"key": "kalamita|f", "ru": "бедствие", "tags": ["event"]}
+{"key": "trafika|f", "ru": "киоск", "tags": ["place"]}
+{"key": "dueto|n", "ru": "дуэт", "tags": ["event"]}
+{"key": "nadjezd|mi", "ru": "путепровод", "tags": ["building"]}
+{"key": "revue|f", "ru": "ревю", "tags": ["event"]}
+{"key": "soudnictví|n", "ru": "правосудие", "tags": ["institution"]}
+{"key": "lunapark|mi", "ru": "луна-парк", "tags": ["place"]}
+{"key": "pohlavek|mi", "ru": "подзатыльник", "tags": ["event"]}
+{"key": "větrník|mi", "ru": "ветряная мельница", "tags": ["building"]}
+{"key": "oklika|f", "ru": "окольный путь", "tags": ["place"]}
+{"key": "chlév|mi", "ru": "хлев", "tags": ["building"]}
+{"key": "pandemie|f", "ru": "пандемия", "tags": ["event"]}
+{"key": "planetárium|n", "ru": "планетарий", "tags": ["building"]}
+{"key": "činžák|mi", "ru": "многоквартирный дом", "tags": ["building"]}
+{"key": "komuna|f", "ru": "коммуна", "tags": ["place"]}
+{"key": "armagedon|mi", "ru": "армагеддон", "tags": ["event"]}
+{"key": "Tunisko|n", "ru": "Тунис", "tags": ["geo"]}
+{"key": "ovace|f", "ru": "овация", "tags": ["event"]}
+{"key": "Riga|f", "ru": "Рига", "tags": ["geo"]}
+{"key": "spižírna|f", "ru": "кладовая", "tags": ["room"]}
+{"key": "kolonizace|f", "ru": "колонизация", "tags": ["event"]}
+{"key": "lukostřelba|f", "ru": "стрельба из лука", "tags": ["event"]}
+{"key": "Gruzie|f", "ru": "Грузия", "tags": ["geo"]}
+{"key": "přejezd|mi", "ru": "переезд", "tags": ["place"]}
+{"key": "aerolinie|f", "ru": "авиалинии", "tags": ["institution"]}
+{"key": "rumba|f", "ru": "румба", "tags": ["event"]}
+{"key": "procesí|n", "ru": "процессия", "tags": ["event"]}
+{"key": "noclehárna|f", "ru": "ночлежка", "tags": ["building"]}
+{"key": "neziskovka|f", "ru": "некоммерческая организация", "tags": ["institution"]}
+{"key": "zverimex|mi", "ru": "зоомагазин", "tags": ["place"]}
+{"key": "předvedení|n", "ru": "демонстрация", "tags": ["event"]}
+{"key": "scientologie|f", "ru": "сайентология", "tags": ["institution"]}
+{"key": "báň|f", "ru": "купол", "tags": ["building"]}
+{"key": "holding|mi", "ru": "холдинг", "tags": ["institution"]}
+{"key": "vodárna|f", "ru": "водокачка", "tags": ["building"]}
+{"key": "pěstírna|f", "ru": "теплица", "tags": ["building"]}
+{"key": "diecéze|f", "ru": "епархия", "tags": ["institution"]}
+{"key": "dezerce|f", "ru": "дезертирство", "tags": ["event"]}
+{"key": "Kolín|mi", "ru": "Колин", "tags": ["geo"]}
+{"key": "pelech|mi", "ru": "логово", "tags": ["place"]}
+{"key": "Oděsa|f", "ru": "Одесса", "tags": ["geo"]}
+{"key": "zvěřinec|mi", "ru": "зверинец", "tags": ["place"]}
+{"key": "zasnoubení|n", "ru": "помолвка", "tags": ["event"]}
+{"key": "vrh|mi", "ru": "бросок", "tags": ["event"]}
+{"key": "zastupitelstvo|n", "ru": "совет", "tags": ["institution"]}
+{"key": "aula|f", "ru": "актовый зал", "tags": ["room"]}
+{"key": "Frankfurt|mi", "ru": "Франкфурт", "tags": ["geo"]}
+{"key": "hostel|mi", "ru": "хостел", "tags": ["building"]}
+{"key": "Stuttgart|mi", "ru": "Штутгарт", "tags": ["geo"]}
+{"key": "Gdaňsk|mi", "ru": "Гданьск", "tags": ["geo"]}
+{"key": "Turín|mi", "ru": "Турин", "tags": ["geo"]}
+{"key": "Makedonie|f", "ru": "Македония", "tags": ["geo"]}
+{"key": "Lucembursko|n", "ru": "Люксембург", "tags": ["geo"]}
+{"key": "Orlice|f", "ru": "Орлице", "tags": ["geo"]}
+{"key": "Norimberk|mi", "ru": "Нюрнберг", "tags": ["geo"]}
+{"key": "Lotyšsko|n", "ru": "Латвия", "tags": ["geo"]}
+{"key": "Ankara|f", "ru": "Анкара", "tags": ["geo"]}
+{"key": "Záhřeb|mi", "ru": "Загреб", "tags": ["geo"]}
+{"key": "Vilnius|mi", "ru": "Вильнюс", "tags": ["geo"]}
+{"key": "Lichtenštejnsko|n", "ru": "Лихтенштейн", "tags": ["geo"]}
+{"key": "Tallinn|mi", "ru": "Таллин", "tags": ["geo"]}
+{"key": "Valašsko|n", "ru": "Валашско", "tags": ["geo"]}
+{"key": "Karlštejn|mi", "ru": "Карлштейн", "tags": ["building", "geo"]}
+{"key": "Tyrolsko|n", "ru": "Тироль", "tags": ["geo"]}
+{"key": "Lvov|mi", "ru": "Львов", "tags": ["geo"]}
+{"key": "Poznaň|f", "ru": "Познань", "tags": ["geo"]}
+{"key": "Kladno|n", "ru": "Кладно", "tags": ["geo"]}
+{"key": "Lublaň|f", "ru": "Любляна", "tags": ["geo"]}
+{"key": "Cheb|mi", "ru": "Хеб", "tags": ["geo"]}
+{"key": "Děčín|mi", "ru": "Дечин", "tags": ["geo"]}
+{"key": "Mikulov|mi", "ru": "Микулов", "tags": ["geo"]}
+{"key": "Hodonín|mi", "ru": "Годонин", "tags": ["geo"]}
+{"key": "Zlín|mi", "ru": "Злин", "tags": ["geo"]}
+{"key": "Znojmo|n", "ru": "Зноймо", "tags": ["geo"]}
+{"key": "Chomutov|mi", "ru": "Хомутов", "tags": ["geo"]}
+{"key": "Štýrsko|n", "ru": "Штирия", "tags": ["geo"]}
+{"key": "Šumperk|mi", "ru": "Шумперк", "tags": ["geo"]}
+{"key": "Kroměříž|f", "ru": "Кромержиж", "tags": ["geo"]}
+{"key": "Mělník|mi", "ru": "Мельник", "tags": ["geo"]}
+{"key": "Salcburk|mi", "ru": "Зальцбург", "tags": ["geo"]}
+{"key": "Prostějov|mi", "ru": "Простейов", "tags": ["geo"]}
+{"key": "Sázava|f", "ru": "Сазава", "tags": ["geo"]}
+{"key": "Berounka|f", "ru": "Бероунка", "tags": ["geo"]}
+{"key": "Dyje|f", "ru": "Дыйе", "tags": ["geo"]}
+{"key": "Havířov|mi", "ru": "Гавиржов", "tags": ["geo"]}
+{"key": "Jihlava|f", "ru": "Йиглава", "tags": ["geo"]}
+{"key": "Opava|f", "ru": "Опава", "tags": ["geo"]}
+{"key": "Přerov|mi", "ru": "Пршеров", "tags": ["geo"]}
+{"key": "Svratka|f", "ru": "Сватка", "tags": ["geo"]}
+{"key": "Třinec|mi", "ru": "Тршинец", "tags": ["geo"]}
+{"key": "Břeclav|f", "ru": "Бржецлав", "tags": ["geo"]}
+{"key": "Ohře|f", "ru": "Огрже", "tags": ["geo"]}
+{"key": "Třebíč|mi", "ru": "Тршебич", "tags": ["geo"]}

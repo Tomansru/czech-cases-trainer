@@ -12,6 +12,7 @@ export * from './context';
 export { buildReviewQueue, stage5Started } from './review';
 export { isE15Available, trapPools, VZOR_PAIRS } from './stage1';
 export { stage2Keys } from './forms';
+export { sentenceLevelFields } from './sentences';
 
 function cloneTask(task: Task, ctx: GenContext): Task {
   return { ...structuredClone(task), seq: ctx.seq, origin: ctx.origin };

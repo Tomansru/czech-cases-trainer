@@ -1,0 +1,275 @@
+{"key": "přesnost|f", "ru": "точность", "tags": ["abstract"], "flag": "ok"}
+{"key": "varle|n", "ru": "яичко", "tags": ["body"], "flag": "ok"}
+{"key": "sklizeň|f", "ru": "уборка урожая", "tags": ["event"], "flag": "ok"}
+{"key": "demonstrace|f", "ru": "демонстрация", "tags": ["event"], "flag": "ok"}
+{"key": "patro|n", "ru": "этаж", "tags": ["building"], "flag": "ok"}
+{"key": "narážka|f", "ru": "намёк", "tags": ["abstract"], "flag": "ok"}
+{"key": "zobák|mi", "ru": "клюв", "tags": ["body"], "flag": "ok"}
+{"key": "vyšetřování|n", "ru": "расследование", "tags": ["event"], "flag": "ok"}
+{"key": "odstín|mi", "ru": "оттенок", "tags": ["abstract"], "flag": "ok"}
+{"key": "zácpa|f", "ru": "пробка (на дороге)", "tags": ["event"], "flag": "ok"}
+{"key": "nádhera|f", "ru": "великолепие", "tags": ["abstract"], "flag": "ok"}
+{"key": "opičák|ma", "ru": "обезьяна", "tags": ["animal"], "flag": "drop"}
+{"key": "adopce|f", "ru": "усыновление", "tags": ["family"], "flag": "ok"}
+{"key": "intuice|f", "ru": "интуиция", "tags": ["abstract"], "flag": "ok"}
+{"key": "obora|f", "ru": "заповедник", "tags": ["nature"], "flag": "ok"}
+{"key": "anténa|f", "ru": "антенна", "tags": ["tool"], "flag": "ok"}
+{"key": "nevýhoda|f", "ru": "недостаток", "tags": ["abstract"], "flag": "ok"}
+{"key": "prostředník|ma", "ru": "посредник", "tags": ["profession"], "flag": "ok"}
+{"key": "sirka|f", "ru": "спичка", "tags": ["object"], "flag": "ok"}
+{"key": "výloha|f", "ru": "витрина", "tags": ["object"], "flag": "ok"}
+{"key": "částice|f", "ru": "частица", "tags": ["material"], "flag": "ok"}
+{"key": "nesmrtelnost|f", "ru": "бессмертие", "tags": ["abstract"], "flag": "ok"}
+{"key": "poleva|f", "ru": "глазурь", "tags": ["food"], "flag": "ok"}
+{"key": "supermarket|mi", "ru": "супермаркет", "tags": ["place"], "flag": "ok"}
+{"key": "povlečení|n", "ru": "постельное бельё", "tags": ["object"], "flag": "ok"}
+{"key": "domek|mi", "ru": "домик", "tags": ["building"], "flag": "ok"}
+{"key": "dostih|mi", "ru": "скачки", "tags": ["event"], "flag": "ok"}
+{"key": "rozkoš|f", "ru": "наслаждение", "tags": ["abstract"], "flag": "ok"}
+{"key": "past|f", "ru": "ловушка", "tags": ["tool"], "flag": "ok"}
+{"key": "rodinka|f", "ru": "семейная школа", "tags": ["institution"], "flag": "drop"}
+{"key": "tyran|ma", "ru": "тиран", "tags": ["person"], "flag": "ok"}
+{"key": "výpis|mi", "ru": "выписка", "tags": ["document"], "flag": "ok"}
+{"key": "chirurgie|f", "ru": "хирургия", "tags": ["abstract"], "flag": "ok"}
+{"key": "mlýn|mi", "ru": "мельница", "tags": ["building"], "flag": "ok"}
+{"key": "plenka|f", "ru": "подгузник", "tags": ["clothing"], "flag": "ok"}
+{"key": "roztok|mi", "ru": "раствор", "tags": ["material"], "flag": "ok"}
+{"key": "motýlek|ma", "ru": "галстук-бабочка", "tags": ["clothing"], "flag": "ok"}
+{"key": "rozvrh|mi", "ru": "расписание", "tags": ["time"], "flag": "ok"}
+{"key": "Benátky|f", "ru": "Венеция", "tags": ["geo"], "flag": "ok"}
+{"key": "opatrnost|f", "ru": "осторожность", "tags": ["abstract"], "flag": "ok"}
+{"key": "tlama|f", "ru": "пасть", "tags": ["animal"], "flag": "ok"}
+{"key": "odstřelovač|ma", "ru": "снайпер", "tags": ["profession"], "flag": "ok"}
+{"key": "prádelna|f", "ru": "прачечная", "tags": ["room"], "flag": "ok"}
+{"key": "koncentrace|f", "ru": "концентрация", "tags": ["abstract"], "flag": "ok"}
+{"key": "herna|f", "ru": "игровой зал", "tags": ["place"], "flag": "ok"}
+{"key": "vzdálenost|f", "ru": "расстояние", "tags": ["abstract"], "flag": "ok"}
+{"key": "sběratel|ma", "ru": "коллекционер", "tags": ["person"], "flag": "ok"}
+{"key": "ničema|ma", "ru": "негодяй", "tags": ["person"], "flag": "ok"}
+{"key": "pouzdro|n", "ru": "футляр", "tags": ["object"], "flag": "ok"}
+{"key": "devítka|f", "ru": "девятка", "tags": ["object"], "flag": "ok"}
+{"key": "myčka|f", "ru": "посудомоечная машина", "tags": ["object"], "flag": "ok"}
+{"key": "mzda|f", "ru": "зарплата", "tags": ["abstract"], "flag": "ok"}
+{"key": "mužstvo|n", "ru": "команда", "tags": ["institution"], "flag": "ok"}
+{"key": "komik|ma", "ru": "комик", "tags": ["profession"], "flag": "ok"}
+{"key": "hmotnost|f", "ru": "вес, масса", "tags": ["abstract"], "flag": "ok"}
+{"key": "doplněk|mi", "ru": "дополнение", "tags": ["object"], "flag": "ok"}
+{"key": "promoce|f", "ru": "вручение дипломов", "tags": ["event"], "flag": "ok"}
+{"key": "losos|ma", "ru": "лосось", "tags": ["food"], "flag": "ok"}
+{"key": "polívka|f", "ru": "суп", "tags": ["food"], "flag": "ok"}
+{"key": "bludiště|n", "ru": "лабиринт", "tags": ["place"], "flag": "ok"}
+{"key": "volnost|f", "ru": "свобода", "tags": ["abstract"], "flag": "ok"}
+{"key": "sebedůvěra|f", "ru": "уверенность в себе", "tags": ["abstract"], "flag": "ok"}
+{"key": "infarkt|mi", "ru": "инфаркт", "tags": ["body"], "flag": "ok"}
+{"key": "stříkačka|f", "ru": "шприц", "tags": ["tool"], "flag": "ok"}
+{"key": "vosk|mi", "ru": "воск", "tags": ["material"], "flag": "ok"}
+{"key": "brigáda|f", "ru": "подработка", "tags": ["abstract"], "flag": "ok"}
+{"key": "etika|f", "ru": "этика", "tags": ["abstract"], "flag": "ok"}
+{"key": "Norsko|n", "ru": "Норвегия", "tags": ["geo"], "flag": "ok"}
+{"key": "bonus|mi", "ru": "бонус", "tags": ["abstract"], "flag": "ok"}
+{"key": "exil|mi", "ru": "изгнание", "tags": ["event"], "flag": "ok"}
+{"key": "žár|mi", "ru": "жар", "tags": ["nature"], "flag": "ok"}
+{"key": "ořech|mi", "ru": "орех", "tags": ["food"], "flag": "ok"}
+{"key": "stáž|f", "ru": "стажировка", "tags": ["event"], "flag": "ok"}
+{"key": "zápis|mi", "ru": "запись", "tags": ["document"], "flag": "ok"}
+{"key": "úsudek|mi", "ru": "суждение", "tags": ["abstract"], "flag": "ok"}
+{"key": "baterie|f", "ru": "батарея", "tags": ["object"], "flag": "ok"}
+{"key": "kanón|mi", "ru": "пушка", "tags": ["tool"], "flag": "ok"}
+{"key": "bobr|ma", "ru": "бобр", "tags": ["animal"], "flag": "ok"}
+{"key": "lopata|f", "ru": "лопата", "tags": ["tool"], "flag": "ok"}
+{"key": "svědkyně|f", "ru": "свидетельница", "tags": ["person"], "flag": "ok"}
+{"key": "rybník|mi", "ru": "пруд", "tags": ["nature"], "flag": "ok"}
+{"key": "hláška|f", "ru": "крылатая фраза", "tags": ["abstract"], "flag": "ok"}
+{"key": "run|mi", "ru": "набег вкладчиков", "tags": ["event"], "flag": "drop"}
+{"key": "vtípek|mi", "ru": "шутка", "tags": ["abstract"], "flag": "ok"}
+{"key": "rozsah|mi", "ru": "объём", "tags": ["abstract"], "flag": "ok"}
+{"key": "viking|ma", "ru": "викинг", "tags": ["person"], "flag": "ok"}
+{"key": "šifra|f", "ru": "шифр", "tags": ["abstract"], "flag": "ok"}
+{"key": "zákusek|mi", "ru": "десерт", "tags": ["food"], "flag": "ok"}
+{"key": "kabina|f", "ru": "кабина", "tags": ["room"], "flag": "ok"}
+{"key": "obluda|f", "ru": "чудовище", "tags": ["abstract"], "flag": "ok"}
+{"key": "kmotra|f", "ru": "крестная", "tags": ["family"], "flag": "ok"}
+{"key": "krutost|f", "ru": "жестокость", "tags": ["abstract"], "flag": "ok"}
+{"key": "ticho|n", "ru": "тишина", "tags": ["abstract"], "flag": "ok"}
+{"key": "šťastlivec|ma", "ru": "счастливчик", "tags": ["person"], "flag": "ok"}
+{"key": "potlesk|mi", "ru": "аплодисменты", "tags": ["event"], "flag": "ok"}
+{"key": "rozbor|mi", "ru": "разбор", "tags": ["abstract"], "flag": "ok"}
+{"key": "zátoka|f", "ru": "залив", "tags": ["nature"], "flag": "ok"}
+{"key": "úroda|f", "ru": "урожай", "tags": ["nature"], "flag": "ok"}
+{"key": "mikrovlnka|f", "ru": "микроволновая печь", "tags": ["object"], "flag": "ok"}
+{"key": "pudink|mi", "ru": "пудинг", "tags": ["food"], "flag": "ok"}
+{"key": "puberta|f", "ru": "пубертат", "tags": ["body"], "flag": "ok"}
+{"key": "výběr|mi", "ru": "выбор", "tags": ["abstract"], "flag": "ok"}
+{"key": "dvůr|mi", "ru": "двор", "tags": ["place"], "flag": "ok"}
+{"key": "předsudek|mi", "ru": "предрассудок", "tags": ["abstract"], "flag": "ok"}
+{"key": "mizina|f", "ru": "нищета", "tags": ["abstract"], "flag": "ok"}
+{"key": "obnova|f", "ru": "восстановление", "tags": ["abstract"], "flag": "ok"}
+{"key": "gram|mi", "ru": "грамм", "tags": ["abstract"], "flag": "ok"}
+{"key": "chatrč|f", "ru": "хижина", "tags": ["building"], "flag": "ok"}
+{"key": "fanynka|f", "ru": "фанатка", "tags": ["person"], "flag": "ok"}
+{"key": "důležitost|f", "ru": "важность", "tags": ["abstract"], "flag": "ok"}
+{"key": "hradba|f", "ru": "крепостная стена", "tags": ["building"], "flag": "ok"}
+{"key": "pochod|mi", "ru": "поход", "tags": ["event"], "flag": "ok"}
+{"key": "příděl|mi", "ru": "паёк", "tags": ["food"], "flag": "ok"}
+{"key": "ventil|mi", "ru": "клапан", "tags": ["tool"], "flag": "ok"}
+{"key": "náušnice|f", "ru": "серьга", "tags": ["clothing"], "flag": "ok"}
+{"key": "algoritmus|mi", "ru": "алгоритм", "tags": ["abstract"], "flag": "ok"}
+{"key": "stopka|f", "ru": "плодоножка", "tags": ["nature"], "flag": "drop"}
+{"key": "diář|mi", "ru": "ежедневник", "tags": ["document"], "flag": "ok"}
+{"key": "golf|mi", "ru": "гольф", "tags": ["event"], "flag": "ok"}
+{"key": "příchuť|f", "ru": "вкус", "tags": ["food"], "flag": "ok"}
+{"key": "krokodýl|ma", "ru": "крокодил", "tags": ["animal"], "flag": "ok"}
+{"key": "zatykač|mi", "ru": "ордер на арест", "tags": ["document"], "flag": "ok"}
+{"key": "předávkování|n", "ru": "передозировка", "tags": ["body"], "flag": "ok"}
+{"key": "stážista|ma", "ru": "стажёр", "tags": ["profession"], "flag": "ok"}
+{"key": "akt|mi", "ru": "акт", "tags": ["document"], "flag": "ok"}
+{"key": "horník|ma", "ru": "шахтёр", "tags": ["profession"], "flag": "ok"}
+{"key": "mučedník|ma", "ru": "мученик", "tags": ["person"], "flag": "ok"}
+{"key": "žert|mi", "ru": "шутка", "tags": ["abstract"], "flag": "ok"}
+{"key": "pusta|f", "ru": "степь", "tags": ["nature"], "flag": "drop"}
+{"key": "výhrůžka|f", "ru": "угроза", "tags": ["abstract"], "flag": "ok"}
+{"key": "mira|f", "ru": "метка меридиана", "tags": ["object"], "flag": "drop"}
+{"key": "stádium|n", "ru": "стадия", "tags": ["abstract"], "flag": "ok"}
+{"key": "fórum|n", "ru": "форум", "tags": ["event"], "flag": "ok"}
+{"key": "mutant|ma", "ru": "мутант", "tags": ["person"], "flag": "ok"}
+{"key": "iniciativa|f", "ru": "инициатива", "tags": ["abstract"], "flag": "ok"}
+{"key": "prostituce|f", "ru": "проституция", "tags": ["abstract"], "flag": "ok"}
+{"key": "terasa|f", "ru": "терраса", "tags": ["building"], "flag": "ok"}
+{"key": "rváč|ma", "ru": "драчун", "tags": ["person"], "flag": "ok"}
+{"key": "keř|mi", "ru": "куст", "tags": ["nature"], "flag": "ok"}
+{"key": "smrad|mi", "ru": "смрад", "tags": ["abstract"], "flag": "ok"}
+{"key": "android|ma", "ru": "андроид", "tags": ["object"], "flag": "ok"}
+{"key": "nájem|mi", "ru": "аренда", "tags": ["abstract"], "flag": "ok"}
+{"key": "obvinění|n", "ru": "обвинение", "tags": ["abstract"], "flag": "ok"}
+{"key": "stipendium|n", "ru": "стипендия", "tags": ["abstract"], "flag": "ok"}
+{"key": "faktor|mi", "ru": "фактор", "tags": ["abstract"], "flag": "ok"}
+{"key": "kolík|mi", "ru": "колышек", "tags": ["object"], "flag": "ok"}
+{"key": "vyrušení|n", "ru": "помеха", "tags": ["abstract"], "flag": "ok"}
+{"key": "konstábl|ma", "ru": "констебль", "tags": ["profession"], "flag": "drop"}
+{"key": "vnitřek|mi", "ru": "внутренность", "tags": ["object"], "flag": "ok"}
+{"key": "kodex|mi", "ru": "кодекс", "tags": ["document"], "flag": "ok"}
+{"key": "parket|mi", "ru": "паркет", "tags": ["object"], "flag": "ok"}
+{"key": "konvoj|mi", "ru": "конвой", "tags": ["event"], "flag": "ok"}
+{"key": "diplomat|ma", "ru": "дипломат", "tags": ["profession"], "flag": "ok"}
+{"key": "účtenka|f", "ru": "чек", "tags": ["document"], "flag": "ok"}
+{"key": "držka|f", "ru": "морда", "tags": ["body"], "flag": "drop"}
+{"key": "epidemie|f", "ru": "эпидемия", "tags": ["event"], "flag": "ok"}
+{"key": "navigace|f", "ru": "навигация", "tags": ["tool"], "flag": "ok"}
+{"key": "průvodce|ma", "ru": "гид", "tags": ["profession"], "flag": "ok"}
+{"key": "vrcholek|mi", "ru": "вершина", "tags": ["nature"], "flag": "ok"}
+{"key": "popelka|f", "ru": "мех белки", "tags": ["animal"], "flag": "drop"}
+{"key": "pravobok|mi", "ru": "правый борт", "tags": ["vehicle"], "flag": "drop"}
+{"key": "pošťák|ma", "ru": "почтальон", "tags": ["profession"], "flag": "ok"}
+{"key": "pohostinnost|f", "ru": "гостеприимство", "tags": ["abstract"], "flag": "ok"}
+{"key": "nevinnost|f", "ru": "невинность", "tags": ["abstract"], "flag": "ok"}
+{"key": "porta|f", "ru": "тесьма", "tags": ["object"], "flag": "drop"}
+{"key": "markýza|f", "ru": "маркиза", "tags": ["object"], "flag": "ok"}
+{"key": "vojín|ma", "ru": "рядовой", "tags": ["profession"], "flag": "ok"}
+{"key": "žízeň|f", "ru": "жажда", "tags": ["body"], "flag": "ok"}
+{"key": "pošta|f", "ru": "почта", "tags": ["institution"], "flag": "ok"}
+{"key": "řetězec|mi", "ru": "цепь", "tags": ["object"], "flag": "ok"}
+{"key": "doprovod|mi", "ru": "сопровождение", "tags": ["abstract"], "flag": "ok"}
+{"key": "elektronika|f", "ru": "электроника", "tags": ["object"], "flag": "ok"}
+{"key": "fakulta|f", "ru": "факультет", "tags": ["institution"], "flag": "ok"}
+{"key": "manipulace|f", "ru": "манипуляция", "tags": ["abstract"], "flag": "ok"}
+{"key": "zloba|f", "ru": "злоба", "tags": ["abstract"], "flag": "ok"}
+{"key": "pokožka|f", "ru": "кожа", "tags": ["body"], "flag": "ok"}
+{"key": "struna|f", "ru": "струна", "tags": ["object"], "flag": "ok"}
+{"key": "ranč|mi", "ru": "ранчо", "tags": ["place"], "flag": "ok"}
+{"key": "toxikologie|f", "ru": "токсикология", "tags": ["abstract"], "flag": "drop"}
+{"key": "teror|mi", "ru": "террор", "tags": ["abstract"], "flag": "ok"}
+{"key": "los|ma", "ru": "лось", "tags": ["animal"], "flag": "ok"}
+{"key": "houba|f", "ru": "гриб", "tags": ["nature"], "flag": "ok"}
+{"key": "propustka|f", "ru": "пропуск", "tags": ["document"], "flag": "ok"}
+{"key": "demokrat|ma", "ru": "демократ", "tags": ["person"], "flag": "ok"}
+{"key": "nadvláda|f", "ru": "господство", "tags": ["abstract"], "flag": "ok"}
+{"key": "džentlmen|ma", "ru": "джентльмен", "tags": ["person"], "flag": "ok"}
+{"key": "jamka|f", "ru": "ямка", "tags": ["nature"], "flag": "ok"}
+{"key": "letenka|f", "ru": "авиабилет", "tags": ["document"], "flag": "ok"}
+{"key": "fraktura|f", "ru": "перелом", "tags": ["body"], "flag": "ok"}
+{"key": "následovník|ma", "ru": "последователь", "tags": ["person"], "flag": "ok"}
+{"key": "štěnice|f", "ru": "клоп", "tags": ["animal"], "flag": "ok"}
+{"key": "arab|ma", "ru": "араб", "tags": ["person"], "flag": "ok"}
+{"key": "krůček|mi", "ru": "шажок", "tags": ["abstract"], "flag": "ok"}
+{"key": "polák|ma", "ru": "полярка", "tags": ["animal"], "flag": "drop"}
+{"key": "loďka|f", "ru": "лодка", "tags": ["vehicle"], "flag": "ok"}
+{"key": "balkón|mi", "ru": "балкон", "tags": ["building"], "flag": "ok"}
+{"key": "prales|mi", "ru": "девственный лес", "tags": ["nature"], "flag": "ok"}
+{"key": "mušle|f", "ru": "ракушка", "tags": ["nature"], "flag": "ok"}
+{"key": "president|ma", "ru": "президент", "tags": ["profession"], "flag": "drop"}
+{"key": "starostka|f", "ru": "мэр", "tags": ["profession"], "flag": "ok"}
+{"key": "palačinka|f", "ru": "блин", "tags": ["food"], "flag": "ok"}
+{"key": "pastor|ma", "ru": "пастор", "tags": ["profession"], "flag": "ok"}
+{"key": "absolvent|ma", "ru": "выпускник", "tags": ["person"], "flag": "ok"}
+{"key": "živel|mi", "ru": "стихия", "tags": ["nature"], "flag": "ok"}
+{"key": "sestřenice|f", "ru": "двоюродная сестра", "tags": ["family"], "flag": "ok"}
+{"key": "vak|mi", "ru": "мешок", "tags": ["object"], "flag": "ok"}
+{"key": "institut|mi", "ru": "институт", "tags": ["institution"], "flag": "ok"}
+{"key": "listí|n", "ru": "листва", "tags": ["nature"], "flag": "ok"}
+{"key": "holič|ma", "ru": "парикмахер", "tags": ["profession"], "flag": "ok"}
+{"key": "recenze|f", "ru": "рецензия", "tags": ["document"], "flag": "ok"}
+{"key": "lado|n", "ru": "целина", "tags": ["nature"], "flag": "drop"}
+{"key": "zelenáč|ma", "ru": "новичок", "tags": ["person"], "flag": "ok"}
+{"key": "parkoviště|n", "ru": "парковка", "tags": ["place"], "flag": "ok"}
+{"key": "jed|mi", "ru": "яд", "tags": ["material"], "flag": "ok"}
+{"key": "potrat|mi", "ru": "аборт", "tags": ["body"], "flag": "ok"}
+{"key": "sekera|f", "ru": "топор", "tags": ["tool"], "flag": "ok"}
+{"key": "tužka|f", "ru": "карандаш", "tags": ["object"], "flag": "ok"}
+{"key": "lokace|f", "ru": "локация", "tags": ["place"], "flag": "ok"}
+{"key": "festival|mi", "ru": "фестиваль", "tags": ["event"], "flag": "ok"}
+{"key": "učedník|ma", "ru": "ученик", "tags": ["person"], "flag": "drop"}
+{"key": "Amsterdam|mi", "ru": "Амстердам", "tags": ["geo"], "flag": "ok"}
+{"key": "ošetřovatel|ma", "ru": "медбрат", "tags": ["profession"], "flag": "ok"}
+{"key": "statečnost|f", "ru": "храбрость", "tags": ["abstract"], "flag": "ok"}
+{"key": "koště|n", "ru": "метла", "tags": ["tool"], "flag": "ok"}
+{"key": "nota|f", "ru": "нота", "tags": ["object"], "flag": "ok"}
+{"key": "posluchač|ma", "ru": "слушатель", "tags": ["person"], "flag": "ok"}
+{"key": "rozhodování|n", "ru": "принятие решений", "tags": ["abstract"], "flag": "ok"}
+{"key": "přitažlivost|f", "ru": "привлекательность", "tags": ["abstract"], "flag": "ok"}
+{"key": "chodník|mi", "ru": "тротуар", "tags": ["place"], "flag": "ok"}
+{"key": "citrón|mi", "ru": "лимон", "tags": ["food"], "flag": "ok"}
+{"key": "milosrdenství|n", "ru": "милосердие", "tags": ["abstract"], "flag": "ok"}
+{"key": "příkop|mi", "ru": "канава", "tags": ["nature"], "flag": "ok"}
+{"key": "záliba|f", "ru": "увлечение", "tags": ["abstract"], "flag": "ok"}
+{"key": "žrádlo|n", "ru": "корм", "tags": ["food"], "flag": "ok"}
+{"key": "micka|f", "ru": "кошечка", "tags": ["animal"], "flag": "drop"}
+{"key": "reportérka|f", "ru": "журналистка", "tags": ["profession"], "flag": "ok"}
+{"key": "rovina|f", "ru": "равнина", "tags": ["nature"], "flag": "ok"}
+{"key": "ročenka|f", "ru": "ежегодник", "tags": ["document"], "flag": "ok"}
+{"key": "uklízečka|f", "ru": "уборщица", "tags": ["profession"], "flag": "ok"}
+{"key": "post|mi", "ru": "пост", "tags": ["abstract"], "flag": "drop"}
+{"key": "knihkupectví|n", "ru": "книжный магазин", "tags": ["place"], "flag": "ok"}
+{"key": "kolegyně|f", "ru": "коллега", "tags": ["person"], "flag": "ok"}
+{"key": "rám|mi", "ru": "рама", "tags": ["object"], "flag": "ok"}
+{"key": "slovník|mi", "ru": "словарь", "tags": ["document"], "flag": "ok"}
+{"key": "hmyz|mi", "ru": "насекомые", "tags": ["animal"], "flag": "ok"}
+{"key": "šelma|f", "ru": "хищник", "tags": ["animal"], "flag": "ok"}
+{"key": "burák|mi", "ru": "сахарная свёкла", "tags": ["food"], "flag": "drop"}
+{"key": "guma|f", "ru": "резина, ластик", "tags": ["material"], "flag": "ok"}
+{"key": "náhradník|ma", "ru": "запасной игрок", "tags": ["person"], "flag": "ok"}
+{"key": "džin|ma", "ru": "джинн", "tags": ["abstract"], "flag": "ok"}
+{"key": "pastýř|ma", "ru": "пастух", "tags": ["profession"], "flag": "ok"}
+{"key": "salón|mi", "ru": "салон", "tags": ["room"], "flag": "ok"}
+{"key": "dalekohled|mi", "ru": "бинокль, телескоп", "tags": ["tool"], "flag": "ok"}
+{"key": "oliva|f", "ru": "оливка", "tags": ["food"], "flag": "ok"}
+{"key": "zajíček|ma", "ru": "зайчик", "tags": ["animal"], "flag": "ok"}
+{"key": "policistka|f", "ru": "полицейская", "tags": ["profession"], "flag": "ok"}
+{"key": "rozvědka|f", "ru": "разведка", "tags": ["institution"], "flag": "ok"}
+{"key": "plátno|n", "ru": "полотно, холст", "tags": ["material"], "flag": "ok"}
+{"key": "trestanec|ma", "ru": "заключённый", "tags": ["person"], "flag": "ok"}
+{"key": "chamtivost|f", "ru": "жадность", "tags": ["abstract"], "flag": "ok"}
+{"key": "zátěž|f", "ru": "нагрузка", "tags": ["abstract"], "flag": "ok"}
+{"key": "flora|f", "ru": "флора", "tags": ["nature"], "flag": "ok"}
+{"key": "strašák|ma", "ru": "пугало", "tags": ["object"], "flag": "ok"}
+{"key": "punčocha|f", "ru": "чулок", "tags": ["clothing"], "flag": "ok"}
+{"key": "jev|mi", "ru": "явление", "tags": ["event"], "flag": "ok"}
+{"key": "slina|f", "ru": "слюна", "tags": ["body"], "flag": "ok"}
+{"key": "výživa|f", "ru": "питание", "tags": ["food"], "flag": "ok"}
+{"key": "šaman|ma", "ru": "шаман", "tags": ["person"], "flag": "ok"}
+{"key": "přání|n", "ru": "желание", "tags": ["abstract"], "flag": "ok"}
+{"key": "vířivka|f", "ru": "джакузи", "tags": ["object"], "flag": "ok"}
+{"key": "zpravodajství|n", "ru": "новости", "tags": ["abstract"], "flag": "ok"}
+{"key": "přihrádka|f", "ru": "отделение", "tags": ["object"], "flag": "ok"}
+{"key": "špionáž|f", "ru": "шпионаж", "tags": ["abstract"], "flag": "ok"}
+{"key": "analytik|ma", "ru": "аналитик", "tags": ["profession"], "flag": "ok"}
+{"key": "mág|ma", "ru": "маг, волшебник", "tags": ["person"], "flag": "ok"}

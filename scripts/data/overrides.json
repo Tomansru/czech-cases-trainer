@@ -1,0 +1,1506 @@
+{
+ "_comment": "Hand-checked paradigms for frequent irregular nouns (source tables were noisy or mixed archaic variants). Key: lemma|gender. Cells: Nom Gen Dat Acc Voc Loc Ins; variants separated by '/'. 'drop' lists lemma|gender keys removed by hand.",
+ "paradigms": {
+  "člověk|ma": {
+   "vzor": "pán",
+   "irregular": true,
+   "sg": "člověk člověka člověku/člověkovi člověka člověče člověku/člověkovi člověkem",
+   "pl": "lidé/lidi lidí lidem lidi lidé/lidi lidech lidmi"
+  },
+  "dítě|n": {
+   "vzor": "kuře",
+   "irregular": true,
+   "sg": "dítě dítěte dítěti dítě dítě dítěti dítětem",
+   "pl": "děti dětí dětem děti děti dětech dětmi"
+  },
+  "oko|n": {
+   "vzor": "město",
+   "irregular": true,
+   "sg": "oko oka oku oko oko oku okem",
+   "pl": "oči očí očím oči oči očích očima"
+  },
+  "ucho|n": {
+   "vzor": "město",
+   "irregular": true,
+   "sg": "ucho ucha uchu ucho ucho uchu uchem",
+   "pl": "uši uší uším uši uši uších ušima"
+  },
+  "den|mi": {
+   "vzor": "stroj",
+   "irregular": true,
+   "sg": "den dne dni/dnu den dni/dne dni/dnu/dne dnem",
+   "pl": "dny/dni dnů/dní dnům dny/dni dny/dni dnech dny"
+  },
+  "týden|mi": {
+   "vzor": "stroj",
+   "irregular": true,
+   "sg": "týden týdne týdnu/týdni týden týdne/týdni týdnu/týdni týdnem",
+   "pl": "týdny týdnů týdnům týdny týdny týdnech týdny"
+  },
+  "kůň|ma": {
+   "vzor": "muž",
+   "irregular": true,
+   "sg": "kůň koně koni/koňovi koně koni koni/koňovi koněm",
+   "pl": "koně koní/koňů koním/koňům koně koně koních koňmi/koni"
+  },
+  "ruka|f": {
+   "vzor": "žena",
+   "irregular": true,
+   "sg": "ruka ruky ruce ruku ruko ruce rukou",
+   "pl": "ruce rukou rukám ruce ruce rukou/rukách rukama"
+  },
+  "noha|f": {
+   "vzor": "žena",
+   "irregular": true,
+   "sg": "noha nohy noze nohu noho noze nohou",
+   "pl": "nohy nohou/noh nohám nohy nohy nohou/nohách nohama"
+  },
+  "rameno|n": {
+   "vzor": "město",
+   "irregular": true,
+   "sg": "rameno ramene/ramena rameni/ramenu rameno rameno rameni/ramenu/rameně ramenem",
+   "pl": "ramena ramen/ramenou ramenům ramena ramena ramenou/ramenech rameny"
+  },
+  "koleno|n": {
+   "vzor": "město",
+   "irregular": true,
+   "sg": "koleno kolena/kolene kolenu/koleni koleno koleno koleni/kolenu/koleně kolenem",
+   "pl": "kolena kolen/kolenou kolenům kolena kolena kolenou/kolenech koleny"
+  },
+  "bratr|ma": {
+   "vzor": "pán",
+   "irregular": false,
+   "sg": "bratr bratra bratrovi/bratru bratra bratře bratrovi/bratru bratrem",
+   "pl": "bratři bratrů bratrům bratry bratři bratrech bratry"
+  },
+  "kněz|ma": {
+   "vzor": "muž",
+   "irregular": true,
+   "sg": "kněz kněze knězi/knězovi kněze knězi knězi/knězovi knězem",
+   "pl": "kněží kněží kněžím kněze/kněží kněží kněžích kněžími"
+  },
+  "rodič|ma": {
+   "vzor": "muž",
+   "irregular": true,
+   "sg": "rodič rodiče rodiči/rodičovi rodiče rodiči rodiči/rodičovi rodičem",
+   "pl": "rodiče/rodičové rodičů rodičům rodiče rodiče/rodičové rodičích rodiči"
+  },
+  "host|ma": {
+   "vzor": "pán",
+   "irregular": true,
+   "sg": "host hosta hostu/hostovi hosta hoste hostu/hostovi hostem",
+   "pl": "hosté/hosti hostů/hostí hostům hosty hosté/hosti hostech hosty"
+  },
+  "bůh|ma": {
+   "vzor": "pán",
+   "irregular": true,
+   "sg": "bůh boha bohu/bohovi boha bože bohu/bohovi bohem",
+   "pl": "bohové/bozi bohů bohům bohy bohové/bozi bozích bohy"
+  },
+  "dcera|f": {
+   "vzor": "žena",
+   "irregular": true,
+   "sg": "dcera dcery dceři dceru dcero dceři dcerou",
+   "pl": "dcery dcer dcerám dcery dcery dcerách dcerami"
+  },
+  "přítel|ma": {
+   "vzor": "muž",
+   "irregular": true,
+   "sg": "přítel přítele příteli/přítelovi přítele příteli příteli/přítelovi přítelem",
+   "pl": "přátelé přátel přátelům přátele přátelé přátelích přáteli"
+  },
+  "peníze|mi": {
+   "vzor": "stroj",
+   "irregular": true,
+   "only": "pl",
+   "sg": "",
+   "pl": "peníze peněz penězům peníze peníze penězích penězi"
+  },
+  "dveře|f": {
+   "vzor": "růže",
+   "irregular": true,
+   "only": "pl",
+   "sg": "",
+   "pl": "dveře dveří dveřím dveře dveře dveřích dveřmi"
+  },
+  "vejce|n": {
+   "vzor": "moře",
+   "irregular": true,
+   "sg": "vejce vejce vejci vejce vejce vejci vejcem",
+   "pl": "vejce vajec vejcím vejce vejce vejcích vejci"
+  },
+  "nebe|n": {
+   "vzor": "moře",
+   "irregular": true,
+   "sg": "nebe nebe nebi nebe nebe nebi nebem",
+   "pl": "nebesa/nebe nebes/nebí nebesům/nebím nebesa/nebe nebesa/nebe nebesích/nebích nebesy/nebi"
+  },
+  "rok|mi": {
+   "vzor": "hrad",
+   "irregular": true,
+   "sg": "rok roku roku rok roku roce/roku rokem",
+   "pl": "roky/léta roků/let rokům/letům roky/léta roky/léta letech/rocích roky/lety"
+  },
+  "září|n": {
+   "vzor": "stavení",
+   "irregular": true,
+   "only": "sg",
+   "sg": "září září září září září září zářím",
+   "pl": ""
+  },
+  "pomoc|f": {
+   "vzor": "kost",
+   "irregular": false,
+   "only": "sg",
+   "sg": "pomoc pomoci pomoci pomoc pomoci pomoci pomocí",
+   "pl": ""
+  },
+  "práce|f": {
+   "vzor": "růže",
+   "irregular": false,
+   "sg": "práce práce práci práci práce práci prací",
+   "pl": "práce prací pracím práce práce pracích pracemi"
+  }
+ },
+ "keep_both_genders": [
+  "duch",
+  "druh",
+  "člen",
+  "jeřáb",
+  "rys",
+  "model",
+  "drak"
+ ],
+ "drop": [
+  "zem|f",
+  "pan|ma",
+  "nebesa|n",
+  "rozpaky|mi",
+  "zvonek|ma",
+  "oříšek|ma"
+ ],
+ "plural_only_keep": [
+  "dveře",
+  "peníze",
+  "noviny",
+  "šaty",
+  "záda",
+  "ústa",
+  "narozeniny",
+  "kalhoty",
+  "prázdniny",
+  "dějiny",
+  "kalhotky",
+  "líbánky",
+  "nůžky",
+  "plavky",
+  "játra",
+  "brýle",
+  "šachy",
+  "vrata",
+  "kleště",
+  "džíny",
+  "kamna",
+  "housle",
+  "hodiny",
+  "hodinky",
+  "lázně",
+  "potraviny",
+  "sáně",
+  "varhany",
+  "jmeniny"
+ ],
+ "singular_only_keep": [
+  "zboží",
+  "nábytek",
+  "uhlí",
+  "mládí",
+  "stáří",
+  "listí",
+  "cukroví",
+  "lid"
+ ],
+ "_comment_translations": "Manual corrections applied on top of the model output (translations/*.out.jsonl): any of ru/tags/flag/locPrep.",
+ "translations": {
+  "lid|mi": {
+   "flag": "ok"
+  },
+  "kuchyň|f": {
+   "flag": "ok"
+  },
+  "vůz|mi": {
+   "flag": "ok",
+   "ru": "машина, вагон"
+  },
+  "vojsko|n": {
+   "flag": "ok"
+  },
+  "tisíc|mi": {
+   "flag": "ok"
+  },
+  "vědomost|f": {
+   "flag": "ok"
+  },
+  "garda|f": {
+   "flag": "ok"
+  },
+  "nadávka|f": {
+   "flag": "ok"
+  },
+  "tchýně|f": {
+   "flag": "ok"
+  },
+  "příslovce|n": {
+   "flag": "ok"
+  },
+  "citoslovce|n": {
+   "flag": "ok"
+  },
+  "přítěž|f": {
+   "flag": "ok"
+  },
+  "oprátka|f": {
+   "flag": "ok"
+  },
+  "sranda|f": {
+   "flag": "ok",
+   "ru": "веселье, шутка"
+  },
+  "pískle|n": {
+   "flag": "ok"
+  },
+  "vous|mi": {
+   "flag": "ok"
+  },
+  "pouto|n": {
+   "flag": "ok"
+  },
+  "učedník|ma": {
+   "flag": "ok"
+  },
+  "vděk|mi": {
+   "flag": "ok"
+  },
+  "divoch|ma": {
+   "flag": "ok"
+  },
+  "zjevení|n": {
+   "flag": "ok"
+  },
+  "paráda|f": {
+   "flag": "ok",
+   "ru": "парад, шик"
+  },
+  "míle|f": {
+   "flag": "ok"
+  },
+  "monstrum|n": {
+   "flag": "ok"
+  },
+  "markýz|ma": {
+   "flag": "ok"
+  },
+  "jeřáb|ma": {
+   "flag": "ok"
+  },
+  "druh|ma": {
+   "flag": "ok",
+   "ru": "товарищ, спутник"
+  },
+  "kacíř|ma": {
+   "flag": "ok"
+  },
+  "chládek|mi": {
+   "flag": "ok"
+  },
+  "očista|f": {
+   "flag": "ok"
+  },
+  "myška|f": {
+   "ru": "мышка",
+   "tags": [
+    "animal"
+   ]
+  },
+  "zoufalec|ma": {
+   "ru": "отчаявшийся человек"
+  },
+  "zámek|mi": {
+   "ru": "замок (дворец), замок (дверной)"
+  },
+  "navigátor|ma": {
+   "tags": [
+    "profession"
+   ]
+  },
+  "jih|mi": {
+   "tags": [
+    "place",
+    "nature"
+   ]
+  },
+  "dítě|n": {
+   "ru": "ребёнок",
+   "tags": [
+    "person",
+    "family"
+   ],
+   "flag": "ok"
+  },
+  "slabina|f": {
+   "ru": "слабое место, пах"
+  },
+  "lodička|f": {
+   "ru": "лодочка",
+   "tags": [
+    "vehicle",
+    "clothing"
+   ]
+  },
+  "doba|f": {
+   "ru": "время, эпоха"
+  },
+  "platnost|f": {
+   "ru": "действительность, срок действия"
+  },
+  "vazba|f": {
+   "ru": "связь, переплёт"
+  },
+  "vrak|mi": {
+   "ru": "остов, развалина"
+  },
+  "karma|f": {
+   "ru": "карма",
+   "tags": [
+    "abstract"
+   ]
+  },
+  "penis|mi": {
+   "flag": "drop"
+  },
+  "sperma|n": {
+   "flag": "drop"
+  },
+  "prostata|f": {
+   "flag": "drop"
+  },
+  "vagina|f": {
+   "flag": "drop"
+  },
+  "klitoris|mi": {
+   "flag": "drop"
+  },
+  "konečník|mi": {
+   "flag": "drop"
+  },
+  "incest|mi": {
+   "flag": "drop"
+  },
+  "předkožka|f": {
+   "flag": "drop"
+  }
+ },
+ "include": [
+  "Afrika",
+  "Amerika",
+  "Anglie",
+  "Asie",
+  "Brno",
+  "Evropa",
+  "Francie",
+  "Itálie",
+  "Německo",
+  "Ostrava",
+  "Plzeň",
+  "Polsko",
+  "Praha",
+  "Rakousko",
+  "Rusko",
+  "Slovensko",
+  "Ukrajina",
+  "Velikonoce",
+  "Vánoce",
+  "adresa",
+  "alergie",
+  "angličtina",
+  "aplikace",
+  "architekt",
+  "asistent",
+  "auto",
+  "autobus",
+  "babička",
+  "bageta",
+  "balení",
+  "balkon",
+  "balíček",
+  "banka",
+  "bankomat",
+  "banán",
+  "bar",
+  "basketbal",
+  "baterie",
+  "batoh",
+  "bazén",
+  "bedna",
+  "benzín",
+  "biologie",
+  "blesk",
+  "bolest",
+  "bonbon",
+  "borůvka",
+  "bota",
+  "boty",
+  "bouře",
+  "brada",
+  "brambora",
+  "bramborák",
+  "bratr",
+  "bratranec",
+  "broskev",
+  "brusle",
+  "brýle",
+  "bubny",
+  "buchta",
+  "budík",
+  "bunda",
+  "byt",
+  "báseň",
+  "básník",
+  "běh",
+  "březen",
+  "břicho",
+  "celek",
+  "cena",
+  "cesta",
+  "cestování",
+  "cestující",
+  "chemie",
+  "chlapec",
+  "chleba",
+  "chléb",
+  "chodba",
+  "chodidlo",
+  "chodník",
+  "chyba",
+  "chřipka",
+  "cibule",
+  "citron",
+  "cukr",
+  "cvičení",
+  "datum",
+  "dcera",
+  "deka",
+  "den",
+  "deštník",
+  "diplom",
+  "diskuse",
+  "divadlo",
+  "dlaň",
+  "doktor",
+  "dopis",
+  "dort",
+  "dovolená",
+  "duben",
+  "duha",
+  "dveře",
+  "dálnice",
+  "dárek",
+  "déšť",
+  "dítě",
+  "dívka",
+  "dědeček",
+  "dějepis",
+  "dělník",
+  "děti",
+  "dřevo",
+  "dům",
+  "důvod",
+  "džem",
+  "džus",
+  "džíny",
+  "elektrikář",
+  "email",
+  "euro",
+  "fakulta",
+  "farma",
+  "farmář",
+  "fazole",
+  "festival",
+  "film",
+  "firma",
+  "flétna",
+  "formulář",
+  "fotbal",
+  "fotka",
+  "fotograf",
+  "fotografie",
+  "fyzika",
+  "galerie",
+  "garáž",
+  "gauč",
+  "gramatika",
+  "guláš",
+  "guma",
+  "gymnázium",
+  "had",
+  "hasič",
+  "hasiči",
+  "herec",
+  "herečka",
+  "heslo",
+  "hlava",
+  "hlína",
+  "hodina",
+  "hodinky",
+  "hodiny",
+  "hokej",
+  "holič",
+  "holičství",
+  "holka",
+  "holub",
+  "hora",
+  "horečka",
+  "horko",
+  "hospoda",
+  "host",
+  "hostel",
+  "hotel",
+  "hotovost",
+  "houba",
+  "houska",
+  "housle",
+  "hovor",
+  "hra",
+  "hrad",
+  "hranolky",
+  "hračka",
+  "hrnec",
+  "hrnek",
+  "hrom",
+  "hrozen",
+  "hruď",
+  "hruška",
+  "hrábě",
+  "hrášek",
+  "hudba",
+  "hudebník",
+  "husa",
+  "hvězda",
+  "hřebík",
+  "hřiště",
+  "informace",
+  "injekce",
+  "instalatér",
+  "internet",
+  "inženýr",
+  "jablko",
+  "jahoda",
+  "jaro",
+  "jazyk",
+  "jelen",
+  "jeskyně",
+  "jezero",
+  "jméno",
+  "jogurt",
+  "játra",
+  "jídlo",
+  "jízdenka",
+  "kabel",
+  "kabelka",
+  "kabát",
+  "kachna",
+  "kadeřnictví",
+  "kadeřník",
+  "kakao",
+  "kalhoty",
+  "kamarád",
+  "kamarádka",
+  "kamera",
+  "kancelář",
+  "kapitán",
+  "kapr",
+  "kapsa",
+  "kariéra",
+  "karta",
+  "kartáček",
+  "kavárna",
+  "kašel",
+  "kbelík",
+  "kelímek",
+  "kemp",
+  "kino",
+  "kladivo",
+  "klavír",
+  "kleště",
+  "klobouk",
+  "klobása",
+  "kluk",
+  "klávesnice",
+  "klíč",
+  "knedlík",
+  "kniha",
+  "knihovna",
+  "knoflík",
+  "koberec",
+  "kohout",
+  "kolega",
+  "kolegyně",
+  "koleno",
+  "kolo",
+  "koláč",
+  "komár",
+  "koncert",
+  "konec",
+  "konverzace",
+  "konvice",
+  "kopec",
+  "koruna",
+  "kost",
+  "kostel",
+  "kotník",
+  "koupaliště",
+  "koupelna",
+  "koza",
+  "kočka",
+  "koření",
+  "koš",
+  "košile",
+  "košík",
+  "krabice",
+  "kravata",
+  "kreslení",
+  "krev",
+  "krk",
+  "králík",
+  "kráva",
+  "kuchař",
+  "kuchařka",
+  "kuchyň",
+  "kufr",
+  "kurz",
+  "kuře",
+  "květ",
+  "květen",
+  "květina",
+  "květák",
+  "kytara",
+  "kámen",
+  "káva",
+  "křeslo",
+  "křižovatka",
+  "křída",
+  "kůň",
+  "kůže",
+  "lampa",
+  "lanovka",
+  "led",
+  "leden",
+  "lednice",
+  "lekce",
+  "les",
+  "letadlo",
+  "letiště",
+  "lev",
+  "lež",
+  "limonáda",
+  "list",
+  "listopad",
+  "liška",
+  "loket",
+  "lopata",
+  "losos",
+  "louka",
+  "loď",
+  "ložnice",
+  "lyže",
+  "lyžování",
+  "láhev",
+  "láska",
+  "látka",
+  "lék",
+  "lékař",
+  "lékařka",
+  "lékárna",
+  "léto",
+  "léčba",
+  "lístek",
+  "lžička",
+  "lžíce",
+  "malina",
+  "malování",
+  "malíř",
+  "manažer",
+  "manžel",
+  "manželka",
+  "mapa",
+  "marmeláda",
+  "maso",
+  "matematika",
+  "matka",
+  "mechanik",
+  "med",
+  "medvěd",
+  "meloun",
+  "meruňka",
+  "metro",
+  "mikina",
+  "mikrovlnka",
+  "miminko",
+  "minuta",
+  "miska",
+  "mlha",
+  "mléko",
+  "mobil",
+  "monitor",
+  "most",
+  "motocykl",
+  "motorka",
+  "motýl",
+  "moucha",
+  "mouka",
+  "moře",
+  "možnost",
+  "mrak",
+  "mravenec",
+  "mrkev",
+  "mráz",
+  "muzeum",
+  "muž",
+  "myčka",
+  "myš",
+  "myšlenka",
+  "mzda",
+  "máma",
+  "máslo",
+  "míč",
+  "mýdlo",
+  "město",
+  "měsíc",
+  "nabídka",
+  "nabíječka",
+  "nachlazení",
+  "naděje",
+  "nafta",
+  "narozeniny",
+  "narození",
+  "navigace",
+  "nebe",
+  "neděle",
+  "nemoc",
+  "nemocnice",
+  "nevěsta",
+  "noc",
+  "noha",
+  "nos",
+  "notebook",
+  "noviny",
+  "novinář",
+  "nádraží",
+  "nákup",
+  "nálada",
+  "náměstí",
+  "nápad",
+  "náplast",
+  "nápoj",
+  "náramek",
+  "národnost",
+  "následek",
+  "náušnice",
+  "návštěva",
+  "názor",
+  "němčina",
+  "nůž",
+  "obal",
+  "obchod",
+  "obchodník",
+  "objednávka",
+  "oblek",
+  "oblečení",
+  "obličej",
+  "obloha",
+  "obočí",
+  "obrazovka",
+  "obrázek",
+  "obvaz",
+  "občan",
+  "občanka",
+  "oběd",
+  "ocet",
+  "oceán",
+  "odpoledne",
+  "odpověď",
+  "oheň",
+  "okno",
+  "oko",
+  "okurka",
+  "olej",
+  "omáčka",
+  "operace",
+  "opice",
+  "ordinace",
+  "orel",
+  "oslava",
+  "ostrov",
+  "otec",
+  "otázka",
+  "ovce",
+  "ovladač",
+  "ovoce",
+  "oříšek",
+  "pacient",
+  "palačinka",
+  "pantofle",
+  "paprika",
+  "papír",
+  "paragon",
+  "park",
+  "parkoviště",
+  "parník",
+  "partner",
+  "partnerka",
+  "pas",
+  "pasažér",
+  "patro",
+  "pavouk",
+  "paže",
+  "pekař",
+  "pekárna",
+  "penzion",
+  "penál",
+  "peníze",
+  "peněženka",
+  "pepř",
+  "pero",
+  "pes",
+  "pečení",
+  "peřina",
+  "piano",
+  "pila",
+  "pilot",
+  "pivo",
+  "plast",
+  "plat",
+  "plavky",
+  "plavání",
+  "plášť",
+  "pláž",
+  "plíce",
+  "pneumatika",
+  "pobyt",
+  "pocit",
+  "podlaha",
+  "podnik",
+  "podzim",
+  "pohlednice",
+  "pohovka",
+  "pohovor",
+  "pohádka",
+  "pohřeb",
+  "pokladna",
+  "pokoj",
+  "pokrm",
+  "pole",
+  "poledne",
+  "police",
+  "policie",
+  "policista",
+  "polévka",
+  "polštář",
+  "pomeranč",
+  "pomoc",
+  "pondělí",
+  "ponožka",
+  "popelnice",
+  "porada",
+  "poschodí",
+  "posilovna",
+  "postel",
+  "potkan",
+  "potok",
+  "povodeň",
+  "povolání",
+  "povídka",
+  "pozvánka",
+  "počasí",
+  "počítač",
+  "pošta",
+  "pramen",
+  "prase",
+  "pravda",
+  "pravítko",
+  "pračka",
+  "problém",
+  "procházka",
+  "prodavač",
+  "prodavačka",
+  "prodej",
+  "profese",
+  "profesor",
+  "program",
+  "programátor",
+  "prohlídka",
+  "propiska",
+  "prosinec",
+  "prostěradlo",
+  "prst",
+  "prsten",
+  "práce",
+  "prádlo",
+  "právník",
+  "prázdniny",
+  "prášek",
+  "průkaz",
+  "pták",
+  "punčocha",
+  "pusa",
+  "pytel",
+  "pyžamo",
+  "pánev",
+  "párek",
+  "pásek",
+  "pátek",
+  "písek",
+  "píseň",
+  "písmeno",
+  "písnička",
+  "předmět",
+  "přednáška",
+  "představení",
+  "předsíň",
+  "překladatel",
+  "překvapení",
+  "přestávka",
+  "přání",
+  "příbuzný",
+  "příběh",
+  "příjmení",
+  "příklad",
+  "příležitost",
+  "příroda",
+  "přístav",
+  "přítel",
+  "přítelkyně",
+  "příčina",
+  "půda",
+  "půlnoc",
+  "rada",
+  "radnice",
+  "radost",
+  "rajče",
+  "raketa",
+  "rameno",
+  "recept",
+  "reklama",
+  "reproduktor",
+  "restaurace",
+  "rezervace",
+  "rodina",
+  "rodiče",
+  "rohlík",
+  "rok",
+  "rolník",
+  "román",
+  "rozdíl",
+  "rozhovor",
+  "ruka",
+  "rukavice",
+  "rum",
+  "ručník",
+  "ruština",
+  "ryba",
+  "rybaření",
+  "rybník",
+  "rádio",
+  "rána",
+  "ráno",
+  "rýma",
+  "rýže",
+  "sako",
+  "salám",
+  "salát",
+  "sandály",
+  "saxofon",
+  "sbírka",
+  "schody",
+  "schůzka",
+  "sekačka",
+  "sekretářka",
+  "sekunda",
+  "semafor",
+  "seminář",
+  "sen",
+  "seriál",
+  "servírka",
+  "sestra",
+  "sestřenice",
+  "setkání",
+  "sešit",
+  "silnice",
+  "sklenice",
+  "sklenička",
+  "sklep",
+  "sklo",
+  "skála",
+  "skříň",
+  "slepice",
+  "sleva",
+  "slon",
+  "slovník",
+  "slovo",
+  "sluchátka",
+  "slunce",
+  "smetana",
+  "smlouva",
+  "smutek",
+  "snacha",
+  "snídaně",
+  "sníh",
+  "sobota",
+  "soubor",
+  "soudce",
+  "soused",
+  "sousedka",
+  "sova",
+  "spacák",
+  "spisovatel",
+  "společnost",
+  "sport",
+  "sporák",
+  "srdce",
+  "srna",
+  "srpen",
+  "stadion",
+  "stan",
+  "stanice",
+  "starosta",
+  "století",
+  "strach",
+  "strom",
+  "strop",
+  "stránka",
+  "strýc",
+  "student",
+  "studentka",
+  "studium",
+  "střecha",
+  "středa",
+  "stříbro",
+  "stůl",
+  "sucho",
+  "sukně",
+  "supermarket",
+  "sušenka",
+  "sval",
+  "svatba",
+  "svačina",
+  "svetr",
+  "svátek",
+  "svátky",
+  "svět",
+  "syn",
+  "sáček",
+  "sýr",
+  "sůl",
+  "tablet",
+  "tableta",
+  "tabule",
+  "talíř",
+  "tanec",
+  "taxi",
+  "taška",
+  "tchyně",
+  "tchán",
+  "telefon",
+  "televize",
+  "tenis",
+  "tenisky",
+  "teplo",
+  "teploměr",
+  "terasa",
+  "test",
+  "teta",
+  "text",
+  "tiskárna",
+  "tlumočník",
+  "toaleta",
+  "továrna",
+  "trajekt",
+  "tramvaj",
+  "trh",
+  "triko",
+  "tričko",
+  "trolejbus",
+  "trouba",
+  "truhla",
+  "truhlář",
+  "trumpeta",
+  "tráva",
+  "tunel",
+  "turistika",
+  "tužka",
+  "tvaroh",
+  "tvář",
+  "tygr",
+  "táta",
+  "týden",
+  "tělo",
+  "tělocvik",
+  "těstoviny",
+  "třešeň",
+  "třída",
+  "ucho",
+  "ulice",
+  "univerzita",
+  "učebnice",
+  "učitel",
+  "učitelka",
+  "vaření",
+  "vejce",
+  "velikost",
+  "vesnice",
+  "vesta",
+  "veverka",
+  "večer",
+  "večeře",
+  "vidlička",
+  "vlak",
+  "vlasy",
+  "vlk",
+  "vnuk",
+  "vnučka",
+  "voda",
+  "vodka",
+  "vodopád",
+  "voják",
+  "volejbal",
+  "vous",
+  "vrtačka",
+  "vrtulník",
+  "vstupenka",
+  "vypínač",
+  "vysavač",
+  "vysvědčení",
+  "vyšetření",
+  "vzduch",
+  "víkend",
+  "víno",
+  "vítr",
+  "vízum",
+  "výlet",
+  "výplata",
+  "výročí",
+  "výtah",
+  "včela",
+  "vědro",
+  "věta",
+  "web",
+  "zahrada",
+  "zahradník",
+  "zajíc",
+  "zaměstnanec",
+  "zaměstnavatel",
+  "zaměstnání",
+  "zastávka",
+  "zavazadlo",
+  "začátek",
+  "zboží",
+  "zdraví",
+  "zedník",
+  "zelenina",
+  "zelí",
+  "země",
+  "zeměpis",
+  "zeď",
+  "zeť",
+  "zima",
+  "zip",
+  "zkouška",
+  "zkušenost",
+  "zlato",
+  "zlomenina",
+  "zmrzlina",
+  "značka",
+  "známka",
+  "zpoždění",
+  "zpráva",
+  "zpěv",
+  "zpěvačka",
+  "zpěvák",
+  "zranění",
+  "zrcadlo",
+  "zub",
+  "zubař",
+  "zvonek",
+  "zvíře",
+  "záchod",
+  "záclona",
+  "záda",
+  "zákazník",
+  "zámek",
+  "zápisník",
+  "zásuvka",
+  "září",
+  "údolí",
+  "úkol",
+  "únor",
+  "ústa",
+  "úterý",
+  "účet",
+  "účetní",
+  "úřad",
+  "úředník",
+  "Česko",
+  "čaj",
+  "čas",
+  "časopis",
+  "čelo",
+  "čepice",
+  "červen",
+  "červenec",
+  "česnek",
+  "čeština",
+  "čistírna",
+  "článek",
+  "čokoláda",
+  "čtení",
+  "čtvrtek",
+  "část",
+  "číslo",
+  "číšník",
+  "řasa",
+  "ředitel",
+  "ředitelka",
+  "řeka",
+  "řetízek",
+  "řeznictví",
+  "řezník",
+  "řešení",
+  "řidič",
+  "řidička",
+  "říjen",
+  "řízek",
+  "Španělsko",
+  "šachy",
+  "šampon",
+  "šance",
+  "šaty",
+  "škola",
+  "školka",
+  "špagety",
+  "špenát",
+  "šroub",
+  "štěstí",
+  "šunka",
+  "švagr",
+  "švestka",
+  "šála",
+  "šálek",
+  "šéf",
+  "žaludek",
+  "žebřík",
+  "žehlička",
+  "železo",
+  "žena",
+  "ženich",
+  "židle",
+  "žirafa",
+  "životopis",
+  "žába",
+  "žádost",
+  "žák",
+  "žárovka"
+ ],
+ "_comment_include": "Lemmas always selected into candidates (hand-made thematic list), regardless of frequency score.",
+ "sets_remove": {
+  "doba": [
+   "time-unit"
+  ],
+  "období": [
+   "time-unit"
+  ],
+  "éra": [
+   "time-unit"
+  ],
+  "chvíle": [
+   "time-unit"
+  ],
+  "semestr": [
+   "time-unit"
+  ],
+  "epocha": [
+   "time-unit"
+  ],
+  "perioda": [
+   "time-unit"
+  ],
+  "brácha": [
+   "relative"
+  ],
+  "mamka": [
+   "relative"
+  ],
+  "taťka": [
+   "relative"
+  ],
+  "strejda": [
+   "relative"
+  ],
+  "ségra": [
+   "relative"
+  ],
+  "babka": [
+   "relative"
+  ],
+  "tetička": [
+   "relative"
+  ],
+  "předek": [
+   "relative"
+  ],
+  "potomek": [
+   "relative"
+  ],
+  "dvojče": [
+   "relative"
+  ],
+  "ženuška": [
+   "relative"
+  ],
+  "tatík": [
+   "relative"
+  ],
+  "synek": [
+   "relative"
+  ],
+  "synáček": [
+   "relative"
+  ],
+  "taťulda": [
+   "relative"
+  ],
+  "matinka": [
+   "relative"
+  ],
+  "matička": [
+   "relative"
+  ],
+  "papa": [
+   "relative"
+  ],
+  "druh": [
+   "acquaintance"
+  ],
+  "parťák": [
+   "acquaintance"
+  ],
+  "soudruh": [
+   "acquaintance"
+  ],
+  "kámoška": [
+   "acquaintance"
+  ],
+  "společník": [
+   "acquaintance"
+  ],
+  "spolubydla": [
+   "acquaintance"
+  ],
+  "spratek": [
+   "child"
+  ],
+  "děcko": [
+   "child"
+  ],
+  "mimino": [
+   "child"
+  ],
+  "ježíšek": [
+   "child"
+  ],
+  "mládež": [
+   "child"
+  ],
+  "uličník": [
+   "child"
+  ],
+  "mrňous": [
+   "child"
+  ],
+  "špunt": [
+   "child"
+  ],
+  "dorost": [
+   "child"
+  ],
+  "gong": [
+   "instrument"
+  ],
+  "alt": [
+   "instrument"
+  ],
+  "basa": [
+   "instrument"
+  ],
+  "lyra": [
+   "instrument"
+  ],
+  "apríl": [
+   "holiday"
+  ],
+  "chanuka": [
+   "holiday"
+  ],
+  "silvestr": [
+   "holiday"
+  ],
+  "pečení": [
+   "bakery-sweet"
+  ],
+  "krusta": [
+   "bakery-sweet"
+  ],
+  "krb": [
+   "furniture"
+  ],
+  "závěs": [
+   "furniture"
+  ],
+  "trůn": [
+   "furniture"
+  ],
+  "nábytek": [
+   "furniture"
+  ],
+  "sedadlo": [
+   "furniture"
+  ],
+  "kat": [
+   "profession"
+  ],
+  "hrobník": [
+   "profession"
+  ],
+  "dealer": [
+   "profession"
+  ],
+  "zlatokop": [
+   "profession"
+  ],
+  "otrokář": [
+   "profession"
+  ],
+  "bodyguard": [
+   "profession"
+  ],
+  "popravčí": [
+   "profession"
+  ],
+  "rachota": [
+   "vehicle-ride"
+  ],
+  "rachot": [
+   "vehicle-ride"
+  ]
+ },
+ "_comment_sets_remove": "lemma -> list of set ids removed from the model-assigned sets (colloquial / odd members that sound wrong in generated sentences)."
+}

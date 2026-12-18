@@ -85,6 +85,7 @@ export function buildDictionary(raw: unknown): Dictionary {
       ...(rr.locPrep ? { locPrep: rr.locPrep } : {}),
       ...(rr.note ? { note: rr.note } : {}),
       ...(Array.isArray(rr.sets) && rr.sets.length ? { sets: rr.sets.filter((x) => typeof x === 'string') } : {}),
+      ...(rr.tier === 1 || rr.tier === 2 || rr.tier === 3 ? { tier: rr.tier } : {}),
     });
   });
   return indexNouns(nouns, warnings);

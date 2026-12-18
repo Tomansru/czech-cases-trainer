@@ -1,0 +1,237 @@
+/*
+ * Дизайн-токены тренажёра чешского склонения.
+ * Источник истины для разработки: переносить как есть (копия design/tokens.css — при правке меняйте оба файла).
+ *
+ * Темы:  :root                      — светлая (по умолчанию)
+ *        :root[data-theme="dark"]   — тёмная, выбрана явно
+ *        prefers-color-scheme: dark — тёмная, если тема «системная» (нет data-theme или data-theme="system")
+ * Все пары «текст / фон» ниже подобраны с контрастом не ниже 4.5:1 (AA).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Типографика ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-xs: 0.75rem;    /* 12 — подписи клавиш, мелкие метки */
+  --fs-sm: 0.875rem;   /* 14 — вторичный текст, значки */
+  --fs-md: 1rem;       /* 16 — основной текст */
+  --fs-lg: 1.125rem;   /* 18 — подзаголовки, варианты ответа */
+  --fs-xl: 1.375rem;   /* 22 — заголовки экранов; чешские формы в таблицах ≥ 20 */
+  --fs-2xl: 1.75rem;   /* 28 — предложение задания */
+  --fs-word: clamp(2rem, 7vw, 2.75rem); /* 32–44 — слово задания */
+  --fs-form: 1.25rem;  /* 20 — минимум для чешских форм в заданиях (14.2) */
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Отступы (шаг 4px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- Радиусы, размеры ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --tap: 44px;              /* минимальная зона нажатия */
+  --content-width: 720px;   /* центральная колонка */
+  --aside-width: 320px;     /* таблица-опора справа (≥ 960px) */
+  --bp-two-col: 960px;      /* справочно: контрольная точка двух колонок */
+
+  /* ---------- Движение ---------- */
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* ---------- Цвета: поверхности и текст ---------- */
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #efede7;       /* вложенные блоки, неактивные клетки */
+  --border: #d9d5cb;
+  --border-strong: #b9b3a6;
+  --text: #1c1d21;            /* 16.0:1 на surface */
+  --text-muted: #555b66;      /* 6.9:1 на surface, 6.3:1 на bg */
+  --stem: #4a4f59;            /* основа слова в таблицах (не «серый в никуда») */
+
+  --primary: #3346c4;         /* 7.0:1 на белом */
+  --primary-hover: #2a3aa6;
+  --on-primary: #ffffff;
+  --primary-soft: #e8ebfb;
+  --focus: #3346c4;
+  --focus-ring: 0 0 0 3px #ffffff, 0 0 0 5px var(--focus);
+
+  /* Окончание — отдельный «учебный» цвет, не совпадает с вердиктами */
+  --ending: #7e2fb0;          /* 6.9:1 на белом */
+  --ending-bg: #f3e9fa;
+
+  /* Вердикты (всегда вместе со значком и текстом) */
+  --ok: #1b7543;              /* 5.6:1 */
+  --ok-soft: #e2f3e8;
+  --ok-border: #8fcca6;
+  --warn: #8a5200;            /* 6.1:1 */
+  --warn-soft: #fbf0d8;
+  --warn-border: #e5c27a;
+  --err: #b42318;             /* 6.5:1 */
+  --err-soft: #fbe7e4;
+  --err-border: #ecaaa2;
+
+  /* «Дано, не ваше задание» — прилагательные/местоимения в предложении */
+  --given: #555b66;
+  --given-line: #9aa0ab;
+
+  /* Триггер (предлог/глагол/числительное), опора O5 */
+  --trigger: #0b5f8a;
+  --trigger-bg: #e3f1f8;
+
+  /* ---------- Роды/типы (значок = цвет + код + подпись) ---------- */
+  --g-ma: #1f5fae;  --g-ma-soft: #e4edf9;   /* Ma · муж. одуш. */
+  --g-mi: #0e6b62;  --g-mi-soft: #dcf0ec;   /* Mi · муж. неодуш. */
+  --g-f:  #a22c5d;  --g-f-soft:  #f9e5ee;   /* F  · жен. */
+  --g-n:  #835400;  --g-n-soft:  #f6ecd5;   /* N  · сред. */
+
+  /* ---------- Падежи: декоративная метка-полоска; смысл несёт номер ---------- */
+  --case-1: #6b7280;
+  --case-2: #7c4dcc;
+  --case-3: #0f8a7e;
+  --case-4: #2f6fd6;
+  --case-5: #c2417a;
+  --case-6: #6b8a12;
+  --case-7: #c4631a;
+
+  /* ---------- Тепловая карта: коробка Лейтнера 0–5 (цифра в клетке обязательна) ---------- */
+  --heat-0: #e3e0d8;  --heat-0-text: #4a4f59;
+  --heat-1: #f2b4ab;  --heat-1-text: #6d1a12;
+  --heat-2: #f6cf9c;  --heat-2-text: #683a00;
+  --heat-3: #f1e295;  --heat-3-text: #574500;
+  --heat-4: #b7dfb8;  --heat-4-text: #1b4a21;
+  --heat-5: #6dbd79;  --heat-5-text: #0c3013;
+
+  /* ---------- Тени ---------- */
+  --shadow-1: 0 1px 2px rgba(20, 20, 30, .06), 0 1px 1px rgba(20, 20, 30, .04);
+  --shadow-2: 0 8px 28px rgba(20, 20, 30, .14), 0 2px 6px rgba(20, 20, 30, .08);
+  --scrim: rgba(18, 18, 24, .45);
+}
+
+/* ---------- Тёмная тема ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131417;
+  --surface: #1b1d21;
+  --surface-2: #24272c;
+  --border: #353941;
+  --border-strong: #4b5059;
+  --text: #ececec;            /* 14:1 */
+  --text-muted: #a9aeb8;      /* 7.6:1 */
+  --stem: #c3c7cf;
+
+  --primary: #93a3ff;         /* 7.2:1 на surface */
+  --primary-hover: #aab6ff;
+  --on-primary: #11142c;
+  --primary-soft: #262b4d;
+  --focus: #93a3ff;
+  --focus-ring: 0 0 0 3px #131417, 0 0 0 5px var(--focus);
+
+  --ending: #d9a2ff;
+  --ending-bg: #33203f;
+
+  --ok: #62cd8f;   --ok-soft: #15301f;   --ok-border: #2e6a45;
+  --warn: #eab24f; --warn-soft: #33270e; --warn-border: #6d5320;
+  --err: #ff8f80;  --err-soft: #3b1a17;  --err-border: #7a352d;
+
+  --given: #a9aeb8;
+  --given-line: #6c727d;
+
+  --trigger: #7cc8ef;
+  --trigger-bg: #15303d;
+
+  --g-ma: #8cb9f5;  --g-ma-soft: #1b2a3f;
+  --g-mi: #6fd2c4;  --g-mi-soft: #133230;
+  --g-f:  #f39dc2;  --g-f-soft:  #3a1b29;
+  --g-n:  #e6b862;  --g-n-soft:  #33280f;
+
+  --case-1: #9aa1ad;
+  --case-2: #b294f0;
+  --case-3: #4cc3b5;
+  --case-4: #78a7f2;
+  --case-5: #ec86b4;
+  --case-6: #a9c95a;
+  --case-7: #ee9c5b;
+
+  --heat-0: #2a2d33;  --heat-0-text: #a9aeb8;
+  --heat-1: #6e2a24;  --heat-1-text: #ffdcd6;
+  --heat-2: #6a4314;  --heat-2-text: #ffe3be;
+  --heat-3: #5d5213;  --heat-3-text: #fff1b3;
+  --heat-4: #275a30;  --heat-4-text: #d6f6da;
+  --heat-5: #2d8a41;  --heat-5-text: #f1fff3;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+  --scrim: rgba(0, 0, 0, .6);
+}
+
+/* Системная тема: те же значения, что у [data-theme="dark"] */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --bg: #131417;
+    --surface: #1b1d21;
+    --surface-2: #24272c;
+    --border: #353941;
+    --border-strong: #4b5059;
+    --text: #ececec;
+    --text-muted: #a9aeb8;
+    --stem: #c3c7cf;
+    --primary: #93a3ff;
+    --primary-hover: #aab6ff;
+    --on-primary: #11142c;
+    --primary-soft: #262b4d;
+    --focus: #93a3ff;
+    --focus-ring: 0 0 0 3px #131417, 0 0 0 5px var(--focus);
+    --ending: #d9a2ff;
+    --ending-bg: #33203f;
+    --ok: #62cd8f;   --ok-soft: #15301f;   --ok-border: #2e6a45;
+    --warn: #eab24f; --warn-soft: #33270e; --warn-border: #6d5320;
+    --err: #ff8f80;  --err-soft: #3b1a17;  --err-border: #7a352d;
+    --given: #a9aeb8;
+    --given-line: #6c727d;
+    --trigger: #7cc8ef;
+    --trigger-bg: #15303d;
+    --g-ma: #8cb9f5;  --g-ma-soft: #1b2a3f;
+    --g-mi: #6fd2c4;  --g-mi-soft: #133230;
+    --g-f:  #f39dc2;  --g-f-soft:  #3a1b29;
+    --g-n:  #e6b862;  --g-n-soft:  #33280f;
+    --case-1: #9aa1ad;
+    --case-2: #b294f0;
+    --case-3: #4cc3b5;
+    --case-4: #78a7f2;
+    --case-5: #ec86b4;
+    --case-6: #a9c95a;
+    --case-7: #ee9c5b;
+    --heat-0: #2a2d33;  --heat-0-text: #a9aeb8;
+    --heat-1: #6e2a24;  --heat-1-text: #ffdcd6;
+    --heat-2: #6a4314;  --heat-2-text: #ffe3be;
+    --heat-3: #5d5213;  --heat-3-text: #fff1b3;
+    --heat-4: #275a30;  --heat-4-text: #d6f6da;
+    --heat-5: #2d8a41;  --heat-5-text: #f1fff3;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-2: 0 10px 30px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+    --scrim: rgba(0, 0, 0, .6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-med: 0ms; }
+}

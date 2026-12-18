@@ -1,0 +1,21 @@
+{"lemma":"dráha","problem":"bogus-variant","cell":"sg7","was":["dráhou","drahou"],"should":["dráhou"],"confidence":"high","note":"drahou = adj. 'дорогой', не форма dráha"}
+{"lemma":"dráha","problem":"bogus-variant","cell":"pl3","was":["dráhám","drahám"],"should":["dráhám"],"confidence":"high","note":"варианты без долготы ненормативны"}
+{"lemma":"dráha","problem":"bogus-variant","cell":"pl6","was":["dráhách","drahách"],"should":["dráhách"],"confidence":"high","note":"варианты без долготы ненормативны"}
+{"lemma":"dráha","problem":"bogus-variant","cell":"pl7","was":["dráhami","drahami"],"should":["dráhami"],"confidence":"high","note":"варианты без долготы ненормативны"}
+{"lemma":"koníček","problem":"wrong-translation","cell":"-","was":["конёк"],"should":["хобби","конёк"],"confidence":"low","note":"основное значение koníček = хобби; конёк как лошадка вторично"}
+{"lemma":"sud","problem":"primary-order","cell":"sg6","was":["sudě","sudu"],"should":["sudu","sudě"],"confidence":"low","note":"v sudu — основная форма, sudě редкая"}
+{"lemma":"padouch","problem":"primary-order","cell":"pl1","was":["padouchové","padouši"],"should":["padouši","padouchové"],"confidence":"medium","note":"основной вариант — padouši (ch→š), padouchové менее употребительно"}
+{"lemma":"padouch","problem":"primary-order","cell":"pl5","was":["padouchové","padouši"],"should":["padouši","padouchové"],"confidence":"medium","note":"как в pl1"}
+{"lemma":"astronaut","problem":"bogus-variant","cell":"pl1","was":["astronauti","astronauté","astronautové"],"should":["astronauti"],"confidence":"medium","note":"у слов на -aut норма: astronauti; astronauté/astronautové не стоит давать"}
+{"lemma":"astronaut","problem":"bogus-variant","cell":"pl5","was":["astronauti","astronauté","astronautové"],"should":["astronauti"],"confidence":"medium","note":"как в pl1"}
+{"lemma":"ocel","problem":"primary-order","cell":"sg2","was":["ocele","oceli"],"should":["oceli","ocele"],"confidence":"low","note":"основная форма Gen sg — oceli (ocel склоняется близко к kost)"}
+{"lemma":"ocel","problem":"primary-order","cell":"pl1","was":["ocele","oceli"],"should":["oceli","ocele"],"confidence":"low","note":"основная форма — oceli"}
+{"lemma":"ocel","problem":"primary-order","cell":"pl4","was":["ocele","oceli"],"should":["oceli","ocele"],"confidence":"low","note":"основная форма — oceli"}
+{"lemma":"ocel","problem":"primary-order","cell":"pl5","was":["ocele","oceli"],"should":["oceli","ocele"],"confidence":"low","note":"основная форма — oceli"}
+{"lemma":"sáček","problem":"bogus-variant","cell":"pl6","was":["sáčcích","sáčkách"],"should":["sáčcích"],"confidence":"medium","note":"у mi на -ek норма Loc pl -cích; -kách разговорное"}
+{"lemma":"dok","problem":"bogus-variant","cell":"pl6","was":["docích","dokách"],"should":["docích"],"confidence":"medium","note":"норма Loc pl -cích; dokách разговорное"}
+{"lemma":"burger","problem":"bogus-variant","cell":"sg5","was":["burgere","burgře"],"should":["burgere"],"confidence":"medium","note":"burgře ошибочно: беглого e нет, Voc = burgere"}
+{"lemma":"včerejšek","problem":"primary-order","cell":"sg2","was":["včerejšku","včerejška"],"should":["včerejška","včerejšku"],"confidence":"low","note":"в Gen употребительнее včerejška (do včerejška), как dnešek-dneška"}
+{"lemma":"impérium","problem":"wrong-vzor","cell":"-","was":["město"],"should":["muzeum"],"confidence":"low","note":"формы по образцу muzeum (-ium: impéria, impérií, impériím); сами формы верны"}
+{"lemma":"pódium","problem":"wrong-vzor","cell":"-","was":["město"],"should":["muzeum"],"confidence":"low","note":"формы по образцу muzeum; формы верны"}
+{"lemma":"stipendium","problem":"wrong-vzor","cell":"-","was":["město"],"should":["muzeum"],"confidence":"low","note":"формы по образцу muzeum; формы верны"}

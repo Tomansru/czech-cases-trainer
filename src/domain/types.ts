@@ -46,6 +46,8 @@ export interface Noun {
   note?: string;
   /** small semantic classes ("dish", "visitable-building", "readable"), optional */
   sets?: string[];
+  /** vocabulary tier: 1 = core A1–A2, 2 = extended, 3 = rest (optional; fallback by rank, see vocab.ts) */
+  tier?: 1 | 2 | 3;
 }
 
 export interface CellRef {
@@ -73,6 +75,8 @@ export interface SlotConstraint {
   include?: string[];
   exclude?: string[];
   locPrep?: 'v' | 'na';
+  /** words that came through `sets`: highest vocabulary tier (default 2, see templates.ts) */
+  maxTier?: 1 | 2 | 3;
   maxRank?: number;
 }
 

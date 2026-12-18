@@ -1,0 +1,400 @@
+{"key": "konvice|f", "ru": "чайник", "tags": ["tool"], "en": ["kettle (container for tea)"]}
+{"key": "roj|mi", "ru": "рой", "tags": ["animal"], "en": ["swarm"]}
+{"key": "vlhko|n", "ru": "влага", "tags": ["nature"], "en": ["moisture", "wet (wet conditions)"]}
+{"key": "hroch|ma", "ru": "бегемот", "tags": ["animal"], "en": ["hippopotamus"]}
+{"key": "gynekolog|ma", "ru": "гинеколог", "tags": ["profession"], "en": ["gynecologist"]}
+{"key": "harddisk|mi", "ru": "жёсткий диск", "tags": ["tool"], "en": ["hard disk, hard drive"]}
+{"key": "frak|mi", "ru": "фрак", "tags": ["clothing"], "en": []}
+{"key": "lustr|mi", "ru": "люстра", "tags": ["object"], "en": ["chandelier"]}
+{"key": "Evropan|ma", "ru": "европеец", "tags": ["person"], "en": ["European"]}
+{"key": "formule|f", "ru": "формула", "tags": ["abstract"], "en": ["formula"]}
+{"key": "klima|n", "ru": "климат", "tags": ["nature"], "en": ["climate"]}
+{"key": "zpovědnice|f", "ru": "исповедальня", "tags": ["place"], "en": ["confessional"]}
+{"key": "duet|mi", "ru": "дуэт", "tags": ["abstract"], "en": []}
+{"key": "sběr|mi", "ru": "сбор", "tags": ["abstract"], "en": ["collection (activity of collecting)"]}
+{"key": "příbor|mi", "ru": "столовый прибор", "tags": ["object"], "en": ["cutlery"]}
+{"key": "prstenec|mi", "ru": "кольцо", "tags": ["object"], "en": ["ring"]}
+{"key": "číslice|f", "ru": "цифра", "tags": ["abstract"], "en": ["digit, cipher"]}
+{"key": "atlas|mi", "ru": "атлас", "tags": ["document"], "en": ["atlas (bound collection of maps)"]}
+{"key": "rotace|f", "ru": "вращение", "tags": ["abstract"], "en": ["rotation"]}
+{"key": "výše|f", "ru": "размер", "tags": ["abstract"], "en": ["height"]}
+{"key": "opar|mi", "ru": "дымка", "tags": ["nature"], "en": ["mist, haze", "herpes"]}
+{"key": "příplatek|mi", "ru": "доплата", "tags": ["abstract"], "en": ["surcharge (an addition of extra charge on the agreed or stat"]}
+{"key": "redakce|f", "ru": "редакция", "tags": ["institution"], "en": ["editing, editorial staff, newsroom"]}
+{"key": "záliv|mi", "ru": "залив", "tags": ["nature"], "en": ["bay, gulf"]}
+{"key": "inhalátor|mi", "ru": "ингалятор", "tags": ["tool"], "en": ["inhaler"]}
+{"key": "poločas|mi", "ru": "тайм", "tags": ["event"], "en": ["half time", "half-life"]}
+{"key": "rozhlas|mi", "ru": "радио", "tags": ["object"], "en": ["radio", "echo, resonance, response"]}
+{"key": "tribunál|mi", "ru": "трибунал", "tags": ["institution"], "en": ["tribunal"]}
+{"key": "čumák|mi", "ru": "морда", "tags": ["body", "animal"], "en": ["muzzle, nose, snout (of an animal)", "nose or face (of a person)"]}
+{"key": "konkurs|mi", "ru": "конкурс", "tags": ["event"], "en": []}
+{"key": "švec|ma", "ru": "сапожник", "tags": ["profession"], "en": ["shoemaker", "cobbler"]}
+{"key": "moudrost|f", "ru": "мудрость", "tags": ["abstract"], "en": ["wisdom, sagacity"]}
+{"key": "arzenál|mi", "ru": "арсенал", "tags": ["place"], "en": ["arsenal, armoury (place where weapons and ammo are kept)", "arsenal (store or supply of anything)"]}
+{"key": "nemehlo|n", "ru": "увалень", "tags": ["person"], "en": ["butterfingers"]}
+{"key": "kóma|n", "ru": "кома", "tags": ["body"], "en": ["coma (deep sleep)"]}
+{"key": "korzet|mi", "ru": "корсет", "tags": ["clothing"], "en": ["corset"]}
+{"key": "přísun|mi", "ru": "приток", "tags": ["abstract"], "en": ["supply", "intake"]}
+{"key": "užitek|mi", "ru": "польза", "tags": ["abstract"], "en": ["utility (utility theory)", "utility"]}
+{"key": "šakal|ma", "ru": "шакал", "tags": ["animal"], "en": ["jackal"]}
+{"key": "razie|f", "ru": "облава", "tags": ["event"], "en": ["police raid"]}
+{"key": "vdovec|ma", "ru": "вдовец", "tags": ["family"], "en": ["widower (man whose wife has died)"]}
+{"key": "kabinet|mi", "ru": "кабинет", "tags": ["room"], "en": ["teacher's office", "cabinet (the group of ministers within the government respon"]}
+{"key": "zastavení|n", "ru": "остановка", "tags": ["abstract"], "en": []}
+{"key": "celek|mi", "ru": "целое", "tags": ["abstract"], "en": ["whole"]}
+{"key": "postižení|n", "ru": "инвалидность", "tags": ["body"], "en": ["disability"]}
+{"key": "improvizace|f", "ru": "импровизация", "tags": ["abstract"], "en": ["improvisation"]}
+{"key": "náhled|mi", "ru": "предпросмотр", "tags": ["abstract"], "en": ["preview", "thumbnail (of an image)"]}
+{"key": "sádlo|n", "ru": "сало", "tags": ["food"], "en": ["lard (fat from the abdomen of a pig)", "tallow (fat from the abdomen of other animals)"]}
+{"key": "Australan|ma", "ru": "австралиец", "tags": ["person"], "en": ["Australian"]}
+{"key": "tyfus|mi", "ru": "тиф", "tags": ["body"], "en": ["typhus"]}
+{"key": "krmení|n", "ru": "кормление", "tags": ["abstract"], "en": ["fodder (food for animals)"]}
+{"key": "zasedání|n", "ru": "заседание", "tags": ["event"], "en": ["session (meeting of a council, court, or legislative body)"]}
+{"key": "svícen|mi", "ru": "подсвечник", "tags": ["object"], "en": ["candlestick"]}
+{"key": "zoom|mi", "ru": "зум", "tags": ["tool"], "en": []}
+{"key": "mák|mi", "ru": "мак", "tags": ["nature"], "en": ["poppy, poppy seed"]}
+{"key": "kvítko|n", "ru": "цветочек", "tags": ["nature"], "en": []}
+{"key": "průvan|mi", "ru": "сквозняк", "tags": ["nature"], "en": ["draft, draught (current of air)"]}
+{"key": "hašiš|mi", "ru": "гашиш", "tags": ["material"], "en": []}
+{"key": "lemur|ma", "ru": "лемур", "tags": ["animal"], "en": ["lemur"]}
+{"key": "ubrus|mi", "ru": "скатерть", "tags": ["object"], "en": ["tablecloth"]}
+{"key": "špenát|mi", "ru": "шпинат", "tags": ["food"], "en": ["spinach"]}
+{"key": "svinčík|mi", "ru": "свинарник", "tags": ["building"], "en": ["pigsty, pigpen (enclosure where pigs are kept)", "mess"]}
+{"key": "výpad|mi", "ru": "выпад", "tags": ["event"], "en": ["lunge (physical exercise)"]}
+{"key": "parka|f", "ru": "парка", "tags": ["clothing"], "en": ["parka"]}
+{"key": "průmysl|mi", "ru": "промышленность", "tags": ["abstract"], "en": ["industry"]}
+{"key": "ukončení|n", "ru": "окончание", "tags": ["abstract"], "en": ["end, ending, termination, cessation"]}
+{"key": "audit|mi", "ru": "аудит", "tags": ["abstract"], "en": ["audit (independent review and examination of records and act"]}
+{"key": "beran|ma", "ru": "баран", "tags": ["animal"], "en": ["ram (male sheep)", "stubborn person"]}
+{"key": "špalek|mi", "ru": "чурбан", "tags": ["object"], "en": ["log (piece of wood)"]}
+{"key": "sezona|f", "ru": "сезон", "tags": ["time"], "en": []}
+{"key": "věnec|mi", "ru": "венок", "tags": ["object"], "en": ["wreath, garland"]}
+{"key": "flétna|f", "ru": "флейта", "tags": ["tool"], "en": ["flute"]}
+{"key": "domovník|ma", "ru": "дворник", "tags": ["profession"], "en": ["caretaker, janitor"]}
+{"key": "čtvrtka|f", "ru": "четвертушка", "tags": ["object"], "en": ["quarter; fourth", "paperboard"]}
+{"key": "šéfredaktor|ma", "ru": "главный редактор", "tags": ["profession"], "en": ["editor-in-chief"]}
+{"key": "tělocvik|mi", "ru": "физкультура", "tags": ["abstract"], "en": ["physical education", "gym (physical education class)"]}
+{"key": "bačkora|f", "ru": "тапочка", "tags": ["clothing"], "en": ["slipper"]}
+{"key": "dým|mi", "ru": "дым", "tags": ["nature"], "en": ["smoke"]}
+{"key": "labyrint|mi", "ru": "лабиринт", "tags": ["place"], "en": []}
+{"key": "poslech|mi", "ru": "прослушивание", "tags": ["abstract"], "en": ["listening, listen (an act by which something or somebody is "]}
+{"key": "duel|mi", "ru": "дуэль", "tags": ["event"], "en": []}
+{"key": "nočník|mi", "ru": "горшок", "tags": ["object"], "en": ["potty, chamber pot"]}
+{"key": "chřest|mi", "ru": "спаржа", "tags": ["food"], "en": ["rattling (sound)", "asparagus"]}
+{"key": "provokace|f", "ru": "провокация", "tags": ["event"], "en": ["provocation"]}
+{"key": "Tibet|mi", "ru": "Тибет", "tags": ["geo"], "en": ["Tibet (a geographic region in Central Asia, the homeland of ", "Tibet (an autonomous region of China)"]}
+{"key": "čerpadlo|n", "ru": "насос", "tags": ["tool"], "en": ["pump (device for moving liquid or gas)"]}
+{"key": "holubice|f", "ru": "голубка", "tags": ["animal"], "en": ["female dove or pigeon"]}
+{"key": "průnik|mi", "ru": "пересечение", "tags": ["abstract"], "en": ["intersection"]}
+{"key": "intervence|f", "ru": "вмешательство", "tags": ["event"], "en": ["intervention"]}
+{"key": "Vancouver|mi", "ru": "Ванкувер", "tags": ["geo"], "en": []}
+{"key": "fez|mi", "ru": "феска", "tags": ["clothing"], "en": ["fez"]}
+{"key": "švih|mi", "ru": "взмах", "tags": ["event"], "en": []}
+{"key": "otčím|ma", "ru": "отчим", "tags": ["family"], "en": ["stepfather"]}
+{"key": "mys|mi", "ru": "мыс", "tags": ["nature"], "en": ["cape (headland)"]}
+{"key": "švanda|f", "ru": "веселье", "tags": ["abstract"], "en": ["fun"]}
+{"key": "edice|f", "ru": "издание", "tags": ["document"], "en": ["edition"]}
+{"key": "kampus|mi", "ru": "кампус", "tags": ["place"], "en": ["campus (grounds or property of an organization, often includ"]}
+{"key": "páčidlo|n", "ru": "лом", "tags": ["tool"], "en": ["crowbar", "jemmy, jimmy"]}
+{"key": "šik|mi", "ru": "строй", "tags": ["event"], "en": ["array, rank"]}
+{"key": "Venezuela|f", "ru": "Венесуэла", "tags": ["geo"], "en": ["Venezuela (a country in South America)"]}
+{"key": "asfalt|mi", "ru": "асфальт", "tags": ["material"], "en": ["asphalt concrete, asphalt"]}
+{"key": "sabotér|ma", "ru": "диверсант", "tags": ["person"], "en": ["saboteur"]}
+{"key": "září|n", "ru": "сентябрь", "tags": ["time"], "en": ["September"]}
+{"key": "sprint|mi", "ru": "спринт", "tags": ["event"], "en": ["sprint"]}
+{"key": "trust|mi", "ru": "трест", "tags": ["institution"], "en": []}
+{"key": "vzdor|mi", "ru": "упрямство", "tags": ["abstract"], "en": ["defiance"]}
+{"key": "spot|mi", "ru": "ролик", "tags": ["object"], "en": []}
+{"key": "oprávnění|n", "ru": "разрешение", "tags": ["abstract"], "en": ["authorization"]}
+{"key": "parník|mi", "ru": "пароход", "tags": ["vehicle"], "en": ["steamboat, steamship"]}
+{"key": "třes|mi", "ru": "дрожь", "tags": ["body"], "en": ["tremor, shake"]}
+{"key": "font|mi", "ru": "шрифт", "tags": ["object"], "en": ["font (computer file containing the code used to draw and com"]}
+{"key": "perník|mi", "ru": "пряник", "tags": ["food"], "en": ["gingerbread", "meth, methamphetamine"]}
+{"key": "reference|f", "ru": "рекомендация", "tags": ["document"], "en": ["reference", "recommendation"]}
+{"key": "rozloučení|n", "ru": "прощание", "tags": ["event"], "en": ["farewell"]}
+{"key": "monolog|mi", "ru": "монолог", "tags": ["abstract"], "en": ["monolog, monologue"]}
+{"key": "viola|f", "ru": "альт", "tags": ["tool"], "en": ["viola (musical instrument of the violin family)"]}
+{"key": "dělání|n", "ru": "делание", "tags": ["abstract"], "en": ["making, doing, making of", "work"]}
+{"key": "ocenění|n", "ru": "награда, признание", "tags": ["abstract"], "en": ["award (trophy or medal)", "appreciation (of a great deed or a personal trait)"]}
+{"key": "tweet|mi", "ru": "твит", "tags": ["document"], "en": []}
+{"key": "areál|mi", "ru": "территория", "tags": ["place"], "en": ["campus (grounds or property of an organization, often includ"]}
+{"key": "opat|ma", "ru": "аббат", "tags": ["profession"], "en": ["abbot"]}
+{"key": "guláš|mi", "ru": "гуляш", "tags": ["food"], "en": ["goulash"]}
+{"key": "lokomotiva|f", "ru": "локомотив", "tags": ["vehicle"], "en": ["engine, locomotive"]}
+{"key": "stěhování|n", "ru": "переезд", "tags": ["event"], "en": ["moving, relocation"]}
+{"key": "sumec|ma", "ru": "сом", "tags": ["animal"], "en": ["catfish"]}
+{"key": "řízek|mi", "ru": "шницель", "tags": ["food"], "en": ["schnitzel, escalope, cutlet (slice of meat)", "cutting, (leaf, stem, branch, or root removed from a plant a"]}
+{"key": "soudek|mi", "ru": "бочонок", "tags": ["object"], "en": []}
+{"key": "silvestr|mi", "ru": "новогодняя ночь", "tags": ["time"], "en": ["New Year's Eve"]}
+{"key": "encyklopedie|f", "ru": "энциклопедия", "tags": ["document"], "en": ["encyclopedia"]}
+{"key": "pizzerie|f", "ru": "пиццерия", "tags": ["place"], "en": ["pizzeria, pizza parlor (US)"]}
+{"key": "prognóza|f", "ru": "прогноз", "tags": ["abstract"], "en": ["forecast (estimation of a future state; used in economics, n", "prognosis (a forecast of the future course of a disease or d"]}
+{"key": "mrňous|ma", "ru": "малыш", "tags": ["person"], "en": []}
+{"key": "bavič|ma", "ru": "развлекатель", "tags": ["profession"], "en": ["entertainer"]}
+{"key": "věštkyně|f", "ru": "предсказательница", "tags": ["profession"], "en": ["female seer, clairvoyant, fortune-teller"]}
+{"key": "podání|n", "ru": "подача", "tags": ["abstract"], "en": ["delivery (of a drug)", "service"]}
+{"key": "rozšíření|n", "ru": "расширение", "tags": ["abstract"], "en": ["widening", "enlargement, expansion"]}
+{"key": "akcent|mi", "ru": "акцент", "tags": ["abstract"], "en": []}
+{"key": "lehátko|n", "ru": "шезлонг", "tags": ["furniture"], "en": ["deck chair, sunlounger"]}
+{"key": "nesouhlas|mi", "ru": "несогласие", "tags": ["abstract"], "en": ["disagreement, opposition"]}
+{"key": "chips|mi", "ru": "чипсы", "tags": ["food"], "en": []}
+{"key": "cappuccino|n", "ru": "капучино", "tags": ["drink"], "en": []}
+{"key": "silo|n", "ru": "силос", "tags": ["building"], "en": ["silo (vertical building for storing grain)"]}
+{"key": "šepot|mi", "ru": "шёпот", "tags": ["abstract"], "en": ["whisper"]}
+{"key": "cédéčko|n", "ru": "компакт-диск", "tags": ["object"], "en": ["CD (compact disc)"]}
+{"key": "patrona|f", "ru": "патрон", "tags": ["object"], "en": ["cartridge, shell"]}
+{"key": "zrušení|n", "ru": "отмена", "tags": ["abstract"], "en": ["cancellation"]}
+{"key": "krámek|mi", "ru": "лавочка", "tags": ["place"], "en": []}
+{"key": "barvivo|n", "ru": "краситель", "tags": ["material"], "en": ["dye, colourant", "pigment"]}
+{"key": "švadlena|f", "ru": "швея", "tags": ["profession"], "en": ["seamstress, dressmaker"]}
+{"key": "žal|mi", "ru": "горе", "tags": ["abstract"], "en": ["grief"]}
+{"key": "Izraelec|ma", "ru": "израильтянин", "tags": ["person"], "en": ["Israeli (person)"]}
+{"key": "svíce|f", "ru": "свеча", "tags": ["object"], "en": ["candle (a light source, usually of wax)"]}
+{"key": "ubytování|n", "ru": "жильё", "tags": ["place"], "en": ["lodging, accommodation"]}
+{"key": "tygřice|f", "ru": "тигрица", "tags": ["animal"], "en": ["tigress"]}
+{"key": "hrozen|mi", "ru": "гроздь", "tags": ["nature"], "en": ["bunch of grapes (bunch of small, round, smooth-skinned edibl"]}
+{"key": "pakt|mi", "ru": "пакт", "tags": ["document"], "en": ["pact"]}
+{"key": "tampón|mi", "ru": "тампон", "tags": ["object"], "en": ["tampon (plug of cotton or other absorbent material)"]}
+{"key": "ohlas|mi", "ru": "отклик", "tags": ["abstract"], "en": ["response, reaction"]}
+{"key": "tuberkulóza|f", "ru": "туберкулёз", "tags": ["body", "abstract"], "en": ["tuberculosis"]}
+{"key": "exkurze|f", "ru": "экскурсия", "tags": ["event"], "en": ["field trip"]}
+{"key": "teploměr|mi", "ru": "термометр", "tags": ["tool"], "en": ["thermometer"]}
+{"key": "poleno|n", "ru": "полено", "tags": ["object"], "en": ["log"]}
+{"key": "volej|mi", "ru": "удар с лёта", "tags": ["event"], "en": ["volley (a shot in which the ball is played before it hits th"]}
+{"key": "defekt|mi", "ru": "дефект", "tags": ["abstract"], "en": ["defect"]}
+{"key": "šampon|mi", "ru": "шампунь", "tags": ["object"], "en": []}
+{"key": "brouček|ma", "ru": "дружок", "tags": ["person"], "en": ["sweetie, honey, darling"]}
+{"key": "intelekt|mi", "ru": "интеллект", "tags": ["abstract"], "en": []}
+{"key": "manifest|mi", "ru": "манифест", "tags": ["document"], "en": ["manifesto"]}
+{"key": "masér|ma", "ru": "массажист", "tags": ["profession"], "en": ["masseur"]}
+{"key": "metabolismus|mi", "ru": "обмен веществ", "tags": ["body"], "en": ["metabolism"]}
+{"key": "párátko|n", "ru": "зубочистка", "tags": ["object"], "en": ["toothpick", "weakling, beanpole (thin person)"]}
+{"key": "finta|f", "ru": "финт", "tags": ["abstract"], "en": ["feint, trick"]}
+{"key": "hornina|f", "ru": "горная порода", "tags": ["nature"], "en": ["rock (aggregate of solid mineral matter)"]}
+{"key": "porozumění|n", "ru": "понимание", "tags": ["abstract"], "en": ["comprehension", "understanding"]}
+{"key": "zlepšení|n", "ru": "улучшение", "tags": ["abstract"], "en": ["improvement"]}
+{"key": "filosofie|f", "ru": "философия", "tags": ["abstract"], "en": ["alternative form of filozofie"]}
+{"key": "Bělehrad|mi", "ru": "Белград", "tags": ["geo"], "en": ["Belgrade (the capital city of Serbia)"]}
+{"key": "kimono|n", "ru": "кимоно", "tags": ["clothing"], "en": ["kimono (traditional Japanese clothing that is worn in formal"]}
+{"key": "nebožtík|ma", "ru": "покойник", "tags": ["person"], "en": ["deceased (a dead person)"]}
+{"key": "kobereček|mi", "ru": "коврик", "tags": ["furniture"], "en": []}
+{"key": "shluk|mi", "ru": "скопление", "tags": ["abstract"], "en": ["cluster"]}
+{"key": "buvol|ma", "ru": "буйвол", "tags": ["animal"], "en": ["buffalo"]}
+{"key": "gramofon|mi", "ru": "граммофон", "tags": ["tool"], "en": ["phonograph, gramophone"]}
+{"key": "horoskop|mi", "ru": "гороскоп", "tags": ["document"], "en": ["horoscope (forecast)"]}
+{"key": "suterén|mi", "ru": "подвал", "tags": ["room"], "en": ["basement"]}
+{"key": "nácvik|mi", "ru": "тренировка", "tags": ["event"], "en": ["practice, drill, rehearsal"]}
+{"key": "páter|ma", "ru": "патер", "tags": ["profession"], "en": ["priest, father"]}
+{"key": "kopí|n", "ru": "копьё", "tags": ["object"], "en": ["spear"]}
+{"key": "pita|f", "ru": "пита", "tags": ["food"], "en": ["pita"]}
+{"key": "farnost|f", "ru": "приход", "tags": ["institution"], "en": ["parish (part of a diocese)"]}
+{"key": "pádlo|n", "ru": "весло", "tags": ["tool"], "en": ["paddle (oar not fastened to the vessel)"]}
+{"key": "destička|f", "ru": "дощечка", "tags": ["object"], "en": []}
+{"key": "baletka|f", "ru": "балетка", "tags": ["clothing"], "en": ["ballerina"]}
+{"key": "penzion|mi", "ru": "пансион", "tags": ["building"], "en": ["pension (boarding house)"]}
+{"key": "rovinka|f", "ru": "прямой участок", "tags": ["place"], "en": ["straight (of a road, track)"]}
+{"key": "veletrh|mi", "ru": "ярмарка", "tags": ["event"], "en": ["trade fair"]}
+{"key": "zrno|n", "ru": "зерно", "tags": ["food"], "en": ["grain (harvested seeds of various grass-related food crops)", "grain (single seed of grain)"]}
+{"key": "školník|ma", "ru": "школьный сторож", "tags": ["profession"], "en": ["school janitor", "student, pupil"]}
+{"key": "chlopeň|f", "ru": "клапан", "tags": ["body"], "en": ["valve"]}
+{"key": "lilek|mi", "ru": "баклажан", "tags": ["food"], "en": ["plant of the genus Solanum", "aubergine, eggplant"]}
+{"key": "dirigent|ma", "ru": "дирижёр", "tags": ["profession"], "en": ["conductor (person who conducts an orchestra, choir or other "]}
+{"key": "opakování|n", "ru": "повторение", "tags": ["abstract"], "en": ["repetition"]}
+{"key": "venkov|mi", "ru": "сельская местность", "tags": ["place"], "en": ["country (rural area)"]}
+{"key": "harmonika|f", "ru": "гармонь", "tags": ["tool"], "en": ["harmonica", "accordion"]}
+{"key": "zkumavka|f", "ru": "пробирка", "tags": ["tool"], "en": ["test tube"]}
+{"key": "debut|mi", "ru": "дебют", "tags": ["event"], "en": ["debut"]}
+{"key": "papa|ma", "ru": "папа", "tags": ["family"], "en": []}
+{"key": "hyena|f", "ru": "гиена", "tags": ["animal"], "en": ["hyena (large carnivore)"]}
+{"key": "ještěr|ma", "ru": "ящерица", "tags": ["animal"], "en": ["lizard, lacertilian"]}
+{"key": "dlaždice|f", "ru": "плитка", "tags": ["object"], "en": ["floor tile"]}
+{"key": "jojo|n", "ru": "йо-йо", "tags": ["object"], "en": ["yo-yo"]}
+{"key": "monarchie|f", "ru": "монархия", "tags": ["abstract"], "en": ["monarchy"]}
+{"key": "nutkání|n", "ru": "позыв", "tags": ["abstract"], "en": ["compulsion (irrational need to perform some action)"]}
+{"key": "zhroucení|n", "ru": "срыв", "tags": ["event"], "en": ["collapse, breakdown"]}
+{"key": "Japonka|f", "ru": "японка", "tags": ["person"], "en": ["Japanese (female person)"]}
+{"key": "citace|f", "ru": "цитата", "tags": ["abstract"], "en": ["citation (reference to a published source)", "quotation"]}
+{"key": "stíhání|n", "ru": "преследование", "tags": ["event"], "en": ["pursuit, chase", "prosecution, legal action (against somebody)"]}
+{"key": "šmouha|f", "ru": "пятно", "tags": ["object"], "en": ["blur, smudge, smear, daub, smirch"]}
+{"key": "lubrikant|mi", "ru": "смазка", "tags": ["material"], "en": ["lubricant"]}
+{"key": "okoun|ma", "ru": "окунь", "tags": ["animal"], "en": ["perch"]}
+{"key": "kamufláž|f", "ru": "маскировка", "tags": ["abstract"], "en": ["camouflage (disguise)"]}
+{"key": "market|mi", "ru": "супермаркет", "tags": ["place"], "en": []}
+{"key": "jídelníček|mi", "ru": "меню", "tags": ["document"], "en": ["menu (in a restaurant etc)"]}
+{"key": "kongres|mi", "ru": "конгресс", "tags": ["event"], "en": ["congress (political body in the U.S.)", "congress (gathering or assembly; a conference)"]}
+{"key": "mozeček|mi", "ru": "мозжечок", "tags": ["body"], "en": ["cerebellum (part of the hindbrain in vertebrates)"]}
+{"key": "žloutenka|f", "ru": "желтуха", "tags": ["body", "abstract"], "en": ["jaundice"]}
+{"key": "evidence|f", "ru": "учёт", "tags": ["abstract"], "en": ["records", "registry, repository"]}
+{"key": "stadión|mi", "ru": "стадион", "tags": ["building"], "en": ["stadium (venue where sporting events are held)"]}
+{"key": "pediatr|ma", "ru": "педиатр", "tags": ["profession"], "en": ["pediatrician"]}
+{"key": "jitro|n", "ru": "утро", "tags": ["time"], "en": ["early morning", "old unit of measurement of land"]}
+{"key": "těleso|n", "ru": "тело", "tags": ["object"], "en": ["body (physical object)", "division ring"]}
+{"key": "ruch|mi", "ru": "движение", "tags": ["abstract"], "en": ["movement, especially brisk, quick movement of many people", "traffic"]}
+{"key": "sodovka|f", "ru": "газировка", "tags": ["drink"], "en": []}
+{"key": "chřestýš|ma", "ru": "гремучая змея", "tags": ["animal"], "en": ["rattlesnake"]}
+{"key": "veto|n", "ru": "вето", "tags": ["abstract"], "en": ["veto"]}
+{"key": "plnění|n", "ru": "заполнение", "tags": ["abstract"], "en": []}
+{"key": "škorpion|ma", "ru": "скорпион", "tags": ["animal"], "en": []}
+{"key": "páv|ma", "ru": "павлин", "tags": ["animal"], "en": ["peacock"]}
+{"key": "hlasatel|ma", "ru": "диктор", "tags": ["profession"], "en": ["newsreader", "proponent, exponent, apostle"]}
+{"key": "pravák|ma", "ru": "правша", "tags": ["person"], "en": ["righty, right-hander", "some mushrooms of the genus Boletus with a trama that does n"]}
+{"key": "Afričan|ma", "ru": "африканец", "tags": ["person"], "en": ["African"]}
+{"key": "katolička|f", "ru": "католичка", "tags": ["person"], "en": ["female Catholic (member of a Catholic church)"]}
+{"key": "převzetí|n", "ru": "принятие", "tags": ["event"], "en": []}
+{"key": "rušení|n", "ru": "помехи", "tags": ["abstract"], "en": ["disturbance"]}
+{"key": "biolog|ma", "ru": "биолог", "tags": ["profession"], "en": ["biologist"]}
+{"key": "Edinburgh|mi", "ru": "Эдинбург", "tags": ["geo"], "en": ["Edinburgh (the capital city of Scotland)", "Edinburgh, Edinburgh (a council area of Scotland)"]}
+{"key": "snížení|n", "ru": "снижение", "tags": ["abstract"], "en": ["reduction, lowering"]}
+{"key": "specifikace|f", "ru": "спецификация", "tags": ["document"], "en": ["specification (exact statement of requirements)"]}
+{"key": "prostitut|ma", "ru": "проститут", "tags": ["person"], "en": ["male prostitute"]}
+{"key": "fén|mi", "ru": "фен", "tags": ["tool"], "en": ["foehn", "hairdryer"]}
+{"key": "pytlák|ma", "ru": "браконьер", "tags": ["person"], "en": ["poacher (person who trespasses in order to take game illegal"]}
+{"key": "rozmanitost|f", "ru": "разнообразие", "tags": ["abstract"], "en": ["diversity"]}
+{"key": "diabetik|ma", "ru": "диабетик", "tags": ["person", "body"], "en": ["diabetic"]}
+{"key": "celer|mi", "ru": "сельдерей", "tags": ["food"], "en": ["celery"]}
+{"key": "lóže|f", "ru": "ложа", "tags": ["place"], "en": ["box, loge (for spectators)", "lodge (of a fraternity)"]}
+{"key": "vegan|ma", "ru": "веган", "tags": ["person"], "en": ["vegan (veganism supporter)"]}
+{"key": "kolize|f", "ru": "столкновение", "tags": ["event"], "en": []}
+{"key": "kořínek|mi", "ru": "корешок", "tags": ["nature"], "en": ["root (the part of a hair under the skin that holds the hair "]}
+{"key": "zeměpis|mi", "ru": "география", "tags": ["abstract"], "en": ["geography (study of physical structure and inhabitants of th", "geography course, geography class"]}
+{"key": "brak|mi", "ru": "брак", "tags": ["object"], "en": ["trash, leftovers, refuse (what is designated as bad; what is"]}
+{"key": "diktatura|f", "ru": "диктатура", "tags": ["abstract"], "en": ["dictatorship"]}
+{"key": "humus|mi", "ru": "гумус", "tags": ["nature"], "en": ["humus"]}
+{"key": "nápor|mi", "ru": "натиск", "tags": ["event"], "en": ["strain, thrust, pressure", "onslaught"]}
+{"key": "diesel|mi", "ru": "дизель", "tags": ["material"], "en": ["diesel"]}
+{"key": "dlouhán|ma", "ru": "дылда", "tags": ["person"], "en": ["long-legged person", "beanpole, string bean (tall person)"]}
+{"key": "přežití|n", "ru": "выживание", "tags": ["abstract"], "en": ["survival"]}
+{"key": "Angličanka|f", "ru": "англичанка", "tags": ["person"], "en": ["Englishwoman (person)"]}
+{"key": "burka|f", "ru": "паранджа", "tags": ["clothing"], "en": ["A dress made from felt or karakul (the short curly fur of yo", "burka (female garment that covers the whole body)"]}
+{"key": "žalář|mi", "ru": "тюрьма", "tags": ["building"], "en": ["jail, prison"]}
+{"key": "cucák|mi", "ru": "соска", "tags": ["object"], "en": ["dummy, pacifier"]}
+{"key": "hrouda|f", "ru": "ком", "tags": ["nature"], "en": ["clod (lump of something, especially of earth or clay)"]}
+{"key": "rizoto|n", "ru": "ризотто", "tags": ["food"], "en": ["risotto"]}
+{"key": "čudlík|mi", "ru": "кнопка", "tags": ["object"], "en": ["button (a mechanical device designed to be pressed with a fi", "knob (control switch)"]}
+{"key": "Němka|f", "ru": "немка", "tags": ["person"], "en": ["female German (female person)"]}
+{"key": "milování|n", "ru": "любовь", "tags": ["abstract"], "en": ["loving", "making love"]}
+{"key": "plemeno|n", "ru": "порода", "tags": ["animal"], "en": ["breed"]}
+{"key": "sarkofág|mi", "ru": "саркофаг", "tags": ["object"], "en": ["sarcophagus"]}
+{"key": "brloh|mi", "ru": "логово", "tags": ["place"], "en": ["den (home of certain animals)"]}
+{"key": "šmírák|ma", "ru": "подглядыватель", "tags": ["person"], "en": ["voyeur"]}
+{"key": "cynik|ma", "ru": "циник", "tags": ["person"], "en": ["cynic"]}
+{"key": "fotografka|f", "ru": "фотограф", "tags": ["profession"], "en": ["female photographer"]}
+{"key": "bit|mi", "ru": "бит", "tags": ["abstract"], "en": ["bit"]}
+{"key": "elektron|mi", "ru": "электрон", "tags": ["object"], "en": ["electron (elementary particle)", "electron (alloy of magnesium and aluminum)"]}
+{"key": "lékárnička|f", "ru": "аптечка", "tags": ["object"], "en": ["first aid kit"]}
+{"key": "aktualizace|f", "ru": "обновление", "tags": ["abstract"], "en": ["update"]}
+{"key": "epilepsie|f", "ru": "эпилепсия", "tags": ["body", "abstract"], "en": ["epilepsy"]}
+{"key": "kukačka|f", "ru": "кукушка", "tags": ["animal"], "en": ["cuckoo"]}
+{"key": "otvírák|mi", "ru": "открывалка", "tags": ["tool"], "en": ["opener"]}
+{"key": "pradědeček|ma", "ru": "прадедушка", "tags": ["family"], "en": ["great-grandfather"]}
+{"key": "tumor|mi", "ru": "опухоль", "tags": ["body"], "en": ["tumor"]}
+{"key": "vektor|mi", "ru": "вектор", "tags": ["abstract"], "en": ["vector"]}
+{"key": "vysočina|f", "ru": "возвышенность", "tags": ["nature"], "en": ["highland"]}
+{"key": "tanker|mi", "ru": "танкер", "tags": ["vehicle"], "en": []}
+{"key": "volejbal|mi", "ru": "волейбол", "tags": ["event"], "en": ["volleyball (sport or game)"]}
+{"key": "vydra|f", "ru": "выдра", "tags": ["animal"], "en": ["otter"]}
+{"key": "faraón|ma", "ru": "фараон", "tags": ["person"], "en": ["alternative form of faraon"]}
+{"key": "strážkyně|f", "ru": "охранница", "tags": ["profession"], "en": ["female guardian"]}
+{"key": "propojení|n", "ru": "соединение", "tags": ["abstract"], "en": ["interconnection, connection, link"]}
+{"key": "vesnička|f", "ru": "деревенька", "tags": ["place"], "en": []}
+{"key": "placenta|f", "ru": "плацента", "tags": ["body"], "en": ["placenta"]}
+{"key": "četník|ma", "ru": "жандарм", "tags": ["profession"], "en": ["a policeman", "a gendarme"]}
+{"key": "jehňátko|n", "ru": "ягнёнок", "tags": ["animal"], "en": []}
+{"key": "samotka|f", "ru": "одиночка", "tags": ["room"], "en": ["solitary, solitary confinement"]}
+{"key": "zločinnost|f", "ru": "преступность", "tags": ["abstract"], "en": ["crime, crime rate"]}
+{"key": "čakra|f", "ru": "чакра", "tags": ["abstract"], "en": ["chakra"]}
+{"key": "provedení|n", "ru": "исполнение, вариант", "tags": ["abstract"], "en": ["execution (act, manner, or style of executing)", "version, variant (specific form or variation of something)"]}
+{"key": "transparent|mi", "ru": "транспарант", "tags": ["object"], "en": ["banner or placard"]}
+{"key": "zájezd|mi", "ru": "тур, поездка", "tags": ["event"], "en": ["package tour, excursion"]}
+{"key": "anonym|ma", "ru": "аноним", "tags": ["person"], "en": []}
+{"key": "pronásledovatel|ma", "ru": "преследователь", "tags": ["person"], "en": ["pursuer, chaser, persecutor"]}
+{"key": "rachot|mi", "ru": "грохот", "tags": ["abstract"], "en": ["clatter"]}
+{"key": "stužka|f", "ru": "лента", "tags": ["object"], "en": []}
+{"key": "uvědomění|n", "ru": "осознание", "tags": ["abstract"], "en": ["consciousness, awareness"]}
+{"key": "věštba|f", "ru": "предсказание", "tags": ["abstract"], "en": ["divination"]}
+{"key": "hrb|mi", "ru": "горб", "tags": ["body"], "en": ["hump"]}
+{"key": "podporučík|ma", "ru": "подпоручик", "tags": ["profession"], "en": ["second lieutenant"]}
+{"key": "kuželka|f", "ru": "кегля", "tags": ["object"], "en": ["pin, skittle (target in bowling and skittles)"]}
+{"key": "outfit|mi", "ru": "наряд", "tags": ["clothing"], "en": []}
+{"key": "parodie|f", "ru": "пародия", "tags": ["abstract"], "en": ["parody"]}
+{"key": "vzácnost|f", "ru": "редкость", "tags": ["abstract"], "en": ["rarity, rareness"]}
+{"key": "zkrat|mi", "ru": "короткое замыкание", "tags": ["object"], "en": ["short circuit"]}
+{"key": "dialekt|mi", "ru": "диалект", "tags": ["abstract"], "en": ["dialect"]}
+{"key": "vědkyně|f", "ru": "учёная", "tags": ["profession"], "en": ["female scientist"]}
+{"key": "producentka|f", "ru": "продюсер", "tags": ["profession"], "en": []}
+{"key": "pavián|ma", "ru": "павиан", "tags": ["animal"], "en": ["baboon (any monkey in the genus Papio)"]}
+{"key": "plen|mi", "ru": "добыча, трофеи", "tags": ["object"], "en": ["plundering, looting (act of stealing or confiscating assets ", "loot, plunder, booty (assets taken by an army from unarmed e"]}
+{"key": "ovládání|n", "ru": "управление", "tags": ["abstract"], "en": ["control (method and means)"]}
+{"key": "amnestie|f", "ru": "амнистия", "tags": ["abstract"], "en": ["amnesty (act of the sovereign power)"]}
+{"key": "neurolog|ma", "ru": "невролог", "tags": ["profession"], "en": ["neurologist"]}
+{"key": "přepych|mi", "ru": "роскошь", "tags": ["abstract"], "en": ["luxury"]}
+{"key": "vyučování|n", "ru": "обучение, уроки", "tags": ["abstract"], "en": ["teaching, education", "class, classes"]}
+{"key": "eliminace|f", "ru": "устранение", "tags": ["abstract"], "en": ["elimination (the act of eliminating)"]}
+{"key": "kompetence|f", "ru": "компетенция", "tags": ["abstract"], "en": []}
+{"key": "kytička|f", "ru": "цветочек", "tags": ["nature"], "en": []}
+{"key": "obchodování|n", "ru": "торговля", "tags": ["abstract"], "en": []}
+{"key": "psycholožka|f", "ru": "психолог", "tags": ["profession"], "en": ["female psychologist"]}
+{"key": "sešívačka|f", "ru": "степлер", "tags": ["tool"], "en": ["stapler"]}
+{"key": "vizita|f", "ru": "обход", "tags": ["event"], "en": ["a visit by a doctor or team of doctors to the patient's beds", "visit"]}
+{"key": "lusk|mi", "ru": "стручок", "tags": ["nature"], "en": ["pod (of a leguminous plant)"]}
+{"key": "kabaret|mi", "ru": "кабаре", "tags": ["place"], "en": ["cabaret"]}
+{"key": "klaustrofobie|f", "ru": "клаустрофобия", "tags": ["body", "abstract"], "en": ["claustrophobia (fear of closed, tight places)"]}
+{"key": "knihovnice|f", "ru": "библиотекарша", "tags": ["profession"], "en": ["female librarian"]}
+{"key": "křesťanka|f", "ru": "христианка", "tags": ["person"], "en": ["female Christian"]}
+{"key": "otevření|n", "ru": "открытие", "tags": ["abstract"], "en": ["opening"]}
+{"key": "vápník|mi", "ru": "кальций", "tags": ["material"], "en": ["calcium"]}
+{"key": "čepička|f", "ru": "шапочка", "tags": ["clothing"], "en": ["condom"]}
+{"key": "žalm|mi", "ru": "псалом", "tags": ["document"], "en": ["psalm"]}
+{"key": "herpes|mi", "ru": "герпес", "tags": ["body"], "en": ["herpes"]}
+{"key": "klisna|f", "ru": "кобыла", "tags": ["animal"], "en": ["mare (female horse)"]}
+{"key": "obrubník|mi", "ru": "бордюр", "tags": ["object"], "en": ["curb, kerb (row of concrete)"]}
+{"key": "ovčák|ma", "ru": "чабан", "tags": ["profession"], "en": ["shepherd (person who tends sheep)", "shepherd (dog)"]}
+{"key": "valčík|mi", "ru": "вальс", "tags": ["event"], "en": ["a waltz"]}
+{"key": "oslavenec|ma", "ru": "именинник", "tags": ["person"], "en": []}
+{"key": "spoluviník|ma", "ru": "соучастник", "tags": ["person"], "en": ["accomplice (an associate in the commission of a crime)"]}
+{"key": "minerálka|f", "ru": "минералка", "tags": ["drink"], "en": ["water (mineral water)"]}
+{"key": "měsíček|mi", "ru": "ноготки", "tags": ["nature"], "en": ["an object of moon-like, especially crescent, shape", "a plant of the genus Calendula"]}
+{"key": "rozinka|f", "ru": "изюминка", "tags": ["food"], "en": ["raisin"]}
+{"key": "vrtačka|f", "ru": "дрель", "tags": ["tool"], "en": ["drill (tool)"]}
+{"key": "kontrolor|ma", "ru": "контролёр", "tags": ["profession"], "en": []}
+{"key": "kalich|mi", "ru": "чаша, чашечка", "tags": ["object"], "en": ["calyx", "major calyx"]}
+{"key": "odpočívadlo|n", "ru": "зона отдыха", "tags": ["place"], "en": ["rest area"]}
+{"key": "pečeně|f", "ru": "жаркое", "tags": ["food"], "en": ["roasted meat"]}
+{"key": "řidička|f", "ru": "водительница", "tags": ["profession"], "en": ["female driver (person)"]}
+{"key": "nadváha|f", "ru": "избыточный вес", "tags": ["body"], "en": []}
+{"key": "střídání|n", "ru": "смена, чередование", "tags": ["abstract"], "en": []}
+{"key": "vrba|f", "ru": "ива", "tags": ["nature"], "en": ["willow (tree or shrub)", "good confidant"]}
+{"key": "croissant|mi", "ru": "круассан", "tags": ["food"], "en": ["croissant"]}
+{"key": "inventura|f", "ru": "инвентаризация", "tags": ["abstract"], "en": ["inventory (process of creating a list)"]}
+{"key": "kozák|ma", "ru": "казак", "tags": ["person"], "en": ["Cossack", "goatherd (person who herds, tends goats)"]}
+{"key": "kremace|f", "ru": "кремация", "tags": ["event"], "en": ["cremation"]}
+{"key": "poklopec|mi", "ru": "крышка, ширинка", "tags": ["object"], "en": ["fly (on trousers)"]}
+{"key": "sled|mi", "ru": "след", "tags": ["abstract"], "en": ["sequence, succession"]}
+{"key": "služebna|f", "ru": "отделение", "tags": ["building"], "en": ["office, agency, station"]}
+{"key": "otazník|mi", "ru": "вопросительный знак", "tags": ["object"], "en": ["question mark"]}
+{"key": "Malta|f", "ru": "Мальта", "tags": ["geo"], "en": ["Malta (an archipelago and country in Southern Europe, in the", "Malta (the largest island in the Maltese Archipelago)"]}
+{"key": "gáza|f", "ru": "марля", "tags": ["material"], "en": ["gauze (cotton fabric)"]}
+{"key": "hrdlička|f", "ru": "горлица", "tags": ["animal"], "en": ["turtle dove"]}
+{"key": "mstitel|ma", "ru": "мститель", "tags": ["person"], "en": ["avenger"]}
+{"key": "neklid|mi", "ru": "беспокойство", "tags": ["abstract"], "en": ["unease, uneasiness, restlessness"]}
+{"key": "telepatie|f", "ru": "телепатия", "tags": ["abstract"], "en": ["telepathy"]}
+{"key": "velkoměsto|n", "ru": "мегаполис", "tags": ["place"], "en": ["metropolis"]}
+{"key": "puntík|mi", "ru": "точка", "tags": ["object"], "en": ["dot, spot"]}
+{"key": "rozptyl|mi", "ru": "дисперсия, рассеяние", "tags": ["abstract"], "en": ["variance", "scattering"]}
+{"key": "deformace|f", "ru": "деформация", "tags": ["abstract"], "en": ["deformation (act of deforming, or state of being deformed)"]}
+{"key": "draslík|mi", "ru": "калий", "tags": ["material"], "en": ["potassium"]}
+{"key": "aristokrat|ma", "ru": "аристократ", "tags": ["person"], "en": ["aristocrat (one of the aristocracy)"]}
+{"key": "Arktida|f", "ru": "Арктика", "tags": ["geo"], "en": ["Arctic (a continental region consisting of the portion of th"]}
+{"key": "gymnastka|f", "ru": "гимнастка", "tags": ["person"], "en": ["female gymnast"]}
+{"key": "hobit|ma", "ru": "хоббит", "tags": ["person"], "en": ["hobbit"]}
+{"key": "kazajka|f", "ru": "смирительная рубашка", "tags": ["clothing"], "en": ["jacket"]}
+{"key": "svár|mi", "ru": "раздор, ссора", "tags": ["abstract"], "en": ["strife"]}
+{"key": "televizor|mi", "ru": "телевизор", "tags": ["object"], "en": ["television (television set)"]}
+{"key": "Čech|ma", "ru": "чех", "tags": ["person"], "en": ["Czech (person)", "Bohemian (person)"]}
+{"key": "skautka|f", "ru": "скаутка", "tags": ["person"], "en": ["Girl Scout"]}
+{"key": "nakladatelství|n", "ru": "издательство", "tags": ["institution"], "en": ["publisher, publishing house"]}
+{"key": "displej|mi", "ru": "дисплей", "tags": ["object"], "en": ["display (electronic screen)"]}
+{"key": "holičství|n", "ru": "парикмахерская", "tags": ["place"], "en": ["barber's, barbershop"]}
+{"key": "korba|f", "ru": "кузов", "tags": ["vehicle"], "en": ["truckbed", "muscleman"]}
+{"key": "vaření|n", "ru": "приготовление", "tags": ["abstract"], "en": ["cooking"]}
+{"key": "zadostiučinění|n", "ru": "удовлетворение, компенсация", "tags": ["abstract"], "en": ["satisfaction"]}

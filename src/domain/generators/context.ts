@@ -10,6 +10,7 @@ import { isInterestingCell } from '../rules';
 import { pickWord, type WordContext } from '../scheduler';
 import type { Rng } from '../rng';
 import { chance } from '../rng';
+import { fitsTier, maxTierFor, type VocabSize } from '../vocab';
 
 export type StageId = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -28,8 +29,10 @@ export interface SessionConfig {
   level?: 'auto' | Level;
   /** tasks in the main part; 0 = unlimited (default: settings.sessionLength) */
   length?: number;
-  /** 0 = all words (default: settings.maxRank) */
+  /** 0 = all words (default: settings.maxRank; ignored — treated as 0 — when `vocab` is set) */
   maxRank?: number;
+  /** vocabulary size by `Noun.tier` (see vocab.ts); when set, the global settings.maxRank is not applied */
+  vocab?: VocabSize;
   includeIrregular?: boolean;
   /** stages 5–6 */
   triggers?: 'all' | 'prep' | 'verb' | 'quantity' | 'contrast';
@@ -129,7 +132,21 @@ export function vzorGender(v: Vzor): Gender {
 }
 
 export function cfgMaxRank(ctx: GenContext): number {
-  return ctx.config.maxRank ?? ctx.settings.maxRank;
+  return ctx.config.maxRank ?? (ctx.config.vocab ? 0 : ctx.settings.maxRank);
+}
+
+/** Highest allowed vocabulary tier (0 = no limit). */
+export function cfgMaxTier(ctx: GenContext): number {
+  return maxTierFor(ctx.config.vocab);
+}
+
+/** Apply the rank and tier limits; if nothing is left, the limits are relaxed (DECISIONS §15). */
+export function limitVocab<T extends Pick<Noun, 'rank' | 'tier'>>(ctx: GenContext, pool: T[]): T[] {
+  const maxRank = cfgMaxRank(ctx);
+  const maxTier = cfgMaxTier(ctx);
+  if (!maxRank && !maxTier) return pool;
+  const limited = pool.filter((w) => (!maxRank || w.rank <= maxRank) && fitsTier(w, maxTier));
+  return limited.length ? limited : pool;
 }
 
 export function cfgIncludeIrregular(ctx: GenContext): boolean {
@@ -200,10 +217,7 @@ export function wordPool(ctx: GenContext, vzor: Vzor, c: CaseNo, n: NumberKey): 
   const base = ctx.dict.byVzor[vzor].filter(
     (w) => (w.forms[n][c - 1]?.length ?? 0) > 0 && (irr || !w.irregular) && (!ids || ids.has(w.id)),
   );
-  const maxRank = cfgMaxRank(ctx);
-  if (!maxRank) return base;
-  const limited = base.filter((w) => w.rank <= maxRank);
-  return limited.length ? limited : base;
+  return limitVocab(ctx, base);
 }
 
 /** Choose a word for a cell (SPEC §7.3 steps 2–3), or null if none. */

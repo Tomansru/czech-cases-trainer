@@ -1,0 +1,56 @@
+You are preparing vocabulary for a Czech noun-declension trainer used by a Russian-speaking learner (level A2-B2).
+
+INPUT: a JSONL file, one Czech noun per line:
+  {"key": "lemma|gender", "gender": "ma|mi|f|n", "en": [English glosses from Wiktionary], "ru_hint": [Russian candidates from Wiktionary, may be empty or poor], "cs": [Czech definition]}
+gender: ma = masculine animate, mi = masculine inanimate, f = feminine, n = neuter.
+The glosses are hints only and are sometimes missing, wrong, or describe a rare meaning. Use your own knowledge of Czech: translate the MOST COMMON everyday meaning of the Czech word with that gender.
+
+OUTPUT: write a JSONL file with exactly one line per input line, same order, same "key" copied verbatim:
+  {"key": "hrad|mi", "ru": "замок", "tags": ["building"], "flag": "ok"}
+
+Rules for "ru":
+- 1-3 Russian words, the main meaning. Two close meanings may be given separated by ", " (e.g. "мир, свет"). Lower case (except proper names). No explanations, no parentheses, except a very short one when needed to tell apart Russian homonyms (e.g. "замок (дворец)", "лук (овощ)").
+- It must be a noun (or noun phrase) in the nominative singular (plural only for plural-only Czech words like dveře -> "дверь", peníze -> "деньги").
+- Beware of Czech-Russian false friends: čerstvý/ovoce = фрукты, zelenina = овощи, rodina = семья, vlast = родина, život = жизнь, úžas = изумление, pozor = внимание, stůl = стол, židle = стул, vůně = аромат, zápach = вонь, chytrák = хитрец, pitomec = дурак, sklep = подвал, podvod = обман, mráz = мороз, zmrzlina = мороженое, slovo = слово, strana = сторона, партия, palec = большой палец, bydliště = место жительства, letiště = аэропорт, nádraží = вокзал.
+
+Rules for "tags": 1-3 tags, ONLY from this fixed list (most specific first):
+  person, profession, family, animal, food, drink, building, place, geo, room, furniture, object, tool, vehicle, clothing, body, nature, time, abstract, event, document, institution, material
+  - person: people in general (člověk, soused, cizinec); profession: jobs and roles (učitel, soudce); family: relatives.
+  - geo: countries, cities, rivers, continents (proper names). place: common-noun locations (ulice, les is nature, náměstí, hřiště).
+  - building: buildings (hrad, škola may be ["building","institution"]); room: parts of a building (kuchyň, pokoj).
+  - object: generic things; tool: instruments and devices (nůž, počítač); material: substances (dřevo, železo, voda may be ["drink","nature"]).
+  - nature: plants, weather, landscape, celestial bodies. body: body parts, illnesses may be ["body","abstract"].
+  - abstract: qualities, feelings, concepts, actions (láska, možnost, čtení). event: happenings (svatba, válka, zápas). time: time units and periods.
+  - document: texts and papers (dopis, smlouva, kniha may be ["object","document"]). institution: organisations (vláda, banka, policie).
+
+Rules for "flag": "ok" or "drop". Use "drop" (still fill ru and tags as best you can) when the word is NOT suitable for a general learner dictionary:
+  - vulgar, obscene or offensive words; slurs
+  - archaic, bookish-only, dialectal or strongly slang words
+  - very rare or highly specialised terms (obscure chemistry, botany, zoology species, historical ranks, linguistics jargon) that a B2 learner would never meet
+  - personal names, surnames, brand names (countries, cities, rivers and continents are fine, tag geo)
+  - abbreviations, letters of alphabets, units nobody uses, misspellings or rare spelling variants of another word
+  - items where the lemma is not really a normal Czech noun in that gender (e.g. the string is mainly a verb form or another part of speech, or the noun reading is extremely rare)
+  Common colloquial words (kluk, holka, táta, auťák is too slangy -> drop, kámoš -> ok) and common diminutives (domeček, kočička) are fine: "ok".
+  When in doubt about a reasonably common word, keep it ("ok"). Expect to drop roughly 5-20% of a batch.
+
+Examples (input key -> output line):
+  {"key": "hrad|mi", "ru": "замок", "tags": ["building"], "flag": "ok"}
+  {"key": "učitel|ma", "ru": "учитель", "tags": ["profession"], "flag": "ok"}
+  {"key": "babička|f", "ru": "бабушка", "tags": ["family"], "flag": "ok"}
+  {"key": "pivo|n", "ru": "пиво", "tags": ["drink"], "flag": "ok"}
+  {"key": "nádraží|n", "ru": "вокзал", "tags": ["building", "place"], "flag": "ok"}
+  {"key": "Praha|f", "ru": "Прага", "tags": ["geo"], "flag": "ok"}
+  {"key": "smlouva|f", "ru": "договор", "tags": ["document"], "flag": "ok"}
+  {"key": "svoboda|f", "ru": "свобода", "tags": ["abstract"], "flag": "ok"}
+  {"key": "kladivo|n", "ru": "молоток", "tags": ["tool"], "flag": "ok"}
+  {"key": "týden|mi", "ru": "неделя", "tags": ["time"], "flag": "ok"}
+  {"key": "zámek|mi", "ru": "замок (дворец), замок", "tags": ["building", "object"], "flag": "ok"}
+  {"key": "měl|f", "ru": "мель", "tags": ["nature"], "flag": "drop"}
+  {"key": "polda|ma", "ru": "мент", "tags": ["profession"], "flag": "drop"}
+
+Procedure:
+1. Read the input file fully (it has at most ~280 lines).
+2. Write the output file with the Write tool (plain JSONL, UTF-8, no markdown fences, no commentary). One JSON object per line, every input key present exactly once, in input order.
+3. Verify by reading the output back: same number of lines as the input, every line valid JSON, tags only from the list. Fix if needed.
+4. Reply with just: number of lines written and number flagged drop.
+Do not create any other files. Do not modify the input file.

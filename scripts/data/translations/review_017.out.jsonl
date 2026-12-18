@@ -1,0 +1,16 @@
+{"key": "stařešina|f", "drop": true}
+{"key": "hrbol|mi", "ru_fix": "бугор"}
+{"key": "suť|f", "ru_fix": "строительный мусор"}
+{"key": "lampička|f", "ru_fix": "настольная лампа"}
+{"key": "nakupování|n", "ru_fix": "шопинг"}
+{"key": "sprška|f", "ru_fix": "короткий дождь"}
+{"key": "slunečník|mi", "ru_fix": "зонт от солнца"}
+{"key": "mlok|ma", "ru_fix": "саламандра"}
+{"key": "nestyda|f", "ru_fix": "бесстыдник", "tags_fix": ["person"]}
+{"key": "pohostinství|n", "ru_fix": "гостеприимство, общепит"}
+{"key": "přispění|n", "ru_fix": "содействие"}
+{"key": "apríl|mi", "ru_fix": "первоапрельская шутка", "tags_fix": ["event"]}
+{"key": "výron|mi", "ru_fix": "кровоизлияние"}
+{"key": "záložník|ma", "ru_fix": "резервист, полузащитник"}
+{"key": "větrník|mi", "ru_fix": "заварное пирожное", "tags_fix": ["food"]}
+{"key": "závitek|mi", "ru_fix": "рулетик"}

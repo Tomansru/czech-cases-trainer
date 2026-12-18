@@ -1,0 +1,17 @@
+{"key": "platnost|f", "ru_fix": "срок действия"}
+{"key": "vrak|mi", "ru_fix": "остов"}
+{"key": "příloha|f", "ru_fix": "приложение, гарнир"}
+{"key": "zácpa|f", "ru_fix": "запор, пробка"}
+{"key": "obora|f", "ru_fix": "заказник"}
+{"key": "motýlek|ma", "ru_fix": "бабочка", "tags_fix": ["animal"]}
+{"key": "smrad|mi", "ru_fix": "вонь"}
+{"key": "vnitřek|mi", "ru_fix": "внутренняя часть"}
+{"key": "markýza|f", "ru_fix": "навес, маркиза"}
+{"key": "džin|ma", "tags_fix": ["person"]}
+{"key": "poklop|mi", "ru_fix": "крышка, люк"}
+{"key": "víčko|n", "ru_fix": "крышка, веко"}
+{"key": "přepážka|f", "ru_fix": "окошко, перегородка"}
+{"key": "poddůstojník|ma", "ru_fix": "унтер-офицер"}
+{"key": "spodek|ma", "drop": true}
+{"key": "meloun|mi", "ru_fix": "арбуз, дыня"}
+{"key": "režie|f", "ru_fix": "режиссура, накладные расходы"}

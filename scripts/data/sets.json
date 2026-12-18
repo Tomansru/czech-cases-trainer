@@ -1,0 +1,285 @@
+{
+ "_comment": "Small semantic classes (\"sets\") for nouns and template slots. id -> [definition, examples]. Assigned by scripts (translations/sets_*.jsonl); first-name is set automatically from names.json.",
+ "sets": {
+  "person-adult": [
+   "generic adult person, not a relative, job or nationality",
+   "muž, žena, cizinec, host, dospělý, senior, turista, soused, občan"
+  ],
+  "relative": [
+   "family member / relative",
+   "otec, matka, bratr, sestra, babička, strýc, manžel, rodič, vnuk, příbuzný, teta"
+  ],
+  "acquaintance": [
+   "friend, colleague, neighbour, partner (social contact adult)",
+   "kamarád, kamarádka, přítel, kolega, soused, partner, spolužák, známý"
+  ],
+  "child": [
+   "child or young person",
+   "dítě, chlapec, dívka, holka, kluk, miminko, teenager, žák, student"
+  ],
+  "profession": [
+   "a job or occupational role (m/f)",
+   "lékař, učitel, kuchařka, policista, řidič, prodavačka, herec, inženýr"
+  ],
+  "first-name": [
+   "given first name",
+   "Jan, Marie, Petr (set automatically; do not assign)"
+  ],
+  "nationality": [
+   "nationality / inhabitant of a country or city",
+   "Čech, Němka, Rus, Američan, Pražan"
+  ],
+  "pet": [
+   "domestic pet animal",
+   "pes, kočka, králík, křeček, papoušek, rybička, štěně, kotě"
+  ],
+  "farm-animal": [
+   "farm / livestock animal",
+   "kráva, prase, ovce, kůň, slepice, kohout, koza, husa"
+  ],
+  "wild-animal": [
+   "wild or zoo mammal / large animal",
+   "vlk, medvěd, liška, lev, slon, jelen, opice, zajíc, veverka, had"
+  ],
+  "bird": [
+   "bird",
+   "pták, holub, orel, sova, vrána, kachna, čáp"
+  ],
+  "small-creature": [
+   "insect / spider / worm / small crawling creature",
+   "moucha, komár, včela, motýl, pavouk, mravenec, brouk"
+  ],
+  "dish": [
+   "prepared dish, meal item or cooked food",
+   "polévka, guláš, řízek, knedlík, salát, omáčka, palačinka, pizza"
+  ],
+  "ingredient": [
+   "cooking ingredient or basic food product (not fruit/veg, not bakery)",
+   "mouka, cukr, sůl, olej, vejce, máslo, sýr, maso, šunka, rýže, koření, med"
+  ],
+  "fruit-veg": [
+   "single fruit, vegetable or edible plant part",
+   "jablko, banán, mrkev, cibule, rajče, brambora, okurka, houba, jahoda"
+  ],
+  "bakery-sweet": [
+   "bread, pastry, cake, sweets, snack",
+   "chléb, rohlík, dort, koláč, čokoláda, bonbon, zmrzlina, sušenka, buchta"
+  ],
+  "drink-hot": [
+   "hot drink",
+   "káva, čaj, kakao, čaj s citronem, svařák"
+  ],
+  "drink-cold": [
+   "non-alcoholic cold drink or water",
+   "voda, mléko, džus, limonáda, cola, minerálka"
+  ],
+  "alcohol": [
+   "alcoholic drink",
+   "pivo, víno, vodka, rum, whisky, koktejl, slivovice"
+  ],
+  "meal": [
+   "a named meal of the day",
+   "snídaně, oběd, večeře, svačina"
+  ],
+  "shop": [
+   "a shop / store / market type where one buys things",
+   "obchod, supermarket, pekárna, řeznictví, trh, lékárna, knihkupectví, drogerie"
+  ],
+  "visitable-building": [
+   "place visited for culture/leisure: cinema, theatre, museum, church, castle, library, zoo",
+   "kino, divadlo, muzeum, kostel, hrad, zámek, galerie, knihovna, zoo, hřbitov"
+  ],
+  "institution-office": [
+   "office or public institution where one handles matters",
+   "úřad, pošta, banka, radnice, policie, soud, ambasáda, pojišťovna"
+  ],
+  "school": [
+   "educational institution",
+   "škola, univerzita, školka, gymnázium, fakulta, akademie, kurz"
+  ],
+  "health-place": [
+   "healthcare place",
+   "nemocnice, ordinace, poliklinika, lékárna, ambulance"
+  ],
+  "lodging": [
+   "accommodation place",
+   "hotel, penzion, hostel, kemp, ubytovna, chata"
+  ],
+  "eatery": [
+   "place to eat or drink",
+   "restaurace, kavárna, hospoda, bar, jídelna, bufet, kantýna"
+  ],
+  "city": [
+   "city or town (proper name)",
+   "Praha, Brno, Plzeň, Vídeň, Berlín, Paříž"
+  ],
+  "country": [
+   "country (proper name)",
+   "Česko, Německo, Francie, Itálie, Rusko, Japonsko"
+  ],
+  "geo-other": [
+   "other proper geographic name: continent, region, river, mountains, lake",
+   "Evropa, Morava, Vltava, Labe, Alpy, Šumava, Sibiř"
+  ],
+  "natural-place": [
+   "natural place or landscape feature (common noun)",
+   "les, hora, jezero, řeka, pláž, louka, moře, ostrov, kopec, údolí, pole"
+  ],
+  "room": [
+   "room or area inside a home or building",
+   "kuchyň, ložnice, koupelna, pokoj, předsíň, chodba, balkon, garáž, sklep"
+  ],
+  "dwelling": [
+   "residential building or home",
+   "dům, byt, chata, chalupa, vila, panelák, domov"
+  ],
+  "house-part": [
+   "structural part of a building",
+   "střecha, okno, dveře, zeď, podlaha, schody, strop, plot, věž"
+  ],
+  "urban-place": [
+   "public place in a town: street, square, park, stop, bridge, playground",
+   "ulice, náměstí, park, zastávka, most, hřiště, křižovatka, nádraží, letiště, přístav"
+  ],
+  "furniture": [
+   "furniture or large household fitting",
+   "stůl, židle, postel, skříň, gauč, křeslo, police, lampa, koberec"
+  ],
+  "container": [
+   "container, package or bag for carrying/holding",
+   "krabice, láhev, sklenice, kbelík, taška, batoh, kufr, pytel, balíček, hrnek"
+  ],
+  "tableware": [
+   "kitchen / dining utensil and dish",
+   "talíř, lžíce, vidlička, nůž, hrnec, pánev, hrnek, šálek, konvice"
+  ],
+  "readable": [
+   "something one reads",
+   "kniha, noviny, časopis, dopis, článek, román, mapa, jídelní lístek, učebnice"
+  ],
+  "writing-tool": [
+   "tool for writing/drawing/school desk",
+   "tužka, pero, propiska, křída, guma, sešit, pravítko, štětec"
+  ],
+  "hand-tool": [
+   "hand tool or workshop tool",
+   "kladivo, pila, šroub, kleště, vrtačka, lopata, žebřík, nůž"
+  ],
+  "wearable": [
+   "clothing, shoes, accessory worn on the body",
+   "košile, kalhoty, bunda, boty, čepice, šála, brýle, hodinky, prsten, kabát"
+  ],
+  "vehicle-ride": [
+   "vehicle one rides, drives or travels in",
+   "auto, autobus, tramvaj, vlak, kolo, letadlo, loď, taxi, metro, motorka"
+  ],
+  "device": [
+   "electric / electronic device or appliance",
+   "telefon, počítač, televize, lednice, pračka, rádio, kamera, tiskárna, vysavač"
+  ],
+  "gift-object": [
+   "typical gift or present item",
+   "dárek, květina, kniha, čokoláda, parfém, hračka, kytice, víno, pohlednice"
+  ],
+  "money": [
+   "money, price or payment concept",
+   "peníze, koruna, euro, cena, plat, sleva, účet, dluh, hotovost"
+  ],
+  "document": [
+   "official/paper document, ticket or card",
+   "pas, občanka, smlouva, lístek, vstupenka, jízdenka, formulář, vízum, průkaz, paragon"
+  ],
+  "body-part": [
+   "part of the human or animal body",
+   "hlava, ruka, noha, oko, ucho, zub, srdce, záda, prst, nos"
+  ],
+  "illness": [
+   "illness, pain or health problem",
+   "nemoc, chřipka, kašel, rýma, bolest, horečka, alergie, zranění, nachlazení"
+  ],
+  "medicine": [
+   "medicine or medical item",
+   "lék, tableta, prášek, injekce, obvaz, náplast, recept, teploměr"
+  ],
+  "weekday": [
+   "day of the week",
+   "pondělí, úterý, středa, čtvrtek, pátek, sobota, neděle"
+  ],
+  "month": [
+   "name of a month",
+   "leden, únor, březen, duben, květen, červen, srpen, září, říjen, prosinec"
+  ],
+  "season": [
+   "season of the year",
+   "jaro, léto, podzim, zima"
+  ],
+  "daypart": [
+   "part of the day",
+   "ráno, poledne, odpoledne, večer, noc, půlnoc, svítání"
+  ],
+  "time-unit": [
+   "unit or period of time",
+   "hodina, minuta, sekunda, den, týden, měsíc, rok, století, víkend"
+  ],
+  "holiday": [
+   "holiday, festive time, vacation",
+   "Vánoce, Velikonoce, svátek, prázdniny, dovolená, narozeniny, víkend"
+  ],
+  "event-attend": [
+   "event one attends or takes part in",
+   "koncert, svatba, oslava, výstava, schůzka, zápas, festival, přednáška, pohřeb, večírek"
+  ],
+  "school-subject": [
+   "school subject or study field",
+   "matematika, dějepis, fyzika, čeština, chemie, tělocvik, zeměpis, biologie"
+  ],
+  "study-item": [
+   "school task or study item",
+   "úkol, test, zkouška, lekce, známka, otázka, cvičení, přednáška, vysvědčení"
+  ],
+  "language": [
+   "a language",
+   "čeština, angličtina, němčina, ruština, španělština"
+  ],
+  "sport": [
+   "sport or sport activity",
+   "fotbal, hokej, tenis, plavání, lyžování, běh, volejbal, gymnastika"
+  ],
+  "hobby-activity": [
+   "leisure activity or hobby",
+   "čtení, malování, vaření, tanec, turistika, rybaření, zahrádkaření, fotografování"
+  ],
+  "instrument": [
+   "musical instrument",
+   "piano, kytara, housle, flétna, buben, saxofon, trumpeta, klavír"
+  ],
+  "media-work": [
+   "film, music, art or media work",
+   "film, seriál, píseň, obraz, fotografie, hra, pohádka, román, album"
+  ],
+  "weather": [
+   "weather phenomenon",
+   "déšť, sníh, vítr, bouře, mráz, mlha, slunce, led, povodeň, horko"
+  ],
+  "plant": [
+   "tree, flower or plant (not food)",
+   "strom, květina, tráva, růže, list, keř, kytka"
+  ],
+  "material": [
+   "material or substance",
+   "dřevo, železo, sklo, plast, papír, zlato, látka, kámen, písek, olej"
+  ],
+  "feeling": [
+   "feeling, emotion or mood",
+   "radost, smutek, strach, láska, štěstí, hněv, nálada, naděje, překvapení"
+  ],
+  "communication": [
+   "message, question or piece of communication",
+   "zpráva, odpověď, otázka, informace, nápad, rada, nabídka, pozvánka, názor, rozhovor"
+  ],
+  "company": [
+   "company, firm or workplace organisation",
+   "firma, podnik, továrna, kancelář, farma, společnost, organizace, banka"
+  ]
+ }
+}

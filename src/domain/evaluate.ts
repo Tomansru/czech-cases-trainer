@@ -390,7 +390,9 @@ export function evalSentence(
   const chain: ChainLink[] = [];
   if (vzStep || task.steps.includes('vzor'))
     chain.push({ label: `${task.lexeme.lemma} →`, value: task.lexeme.vzor, correct: vzStep ? vzStep.correct : null });
-  chain.push({ label: `${task.triggerKey.split(':')[1]} →`, value: `${task.cell.case}. pád`, correct: caseStep ? caseStep.correct : null });
+  // the trigger as written in this sentence (the trigger key may name a whole group, e.g. «sklenice» for containers)
+  const trgText = task.parts.filter((x) => x.trigger).map((x) => x.text).join('').replace(/\s+/g, ' ').trim();
+  chain.push({ label: `${trgText || task.triggerKey.split(':')[1]} →`, value: `${task.cell.case}. pád`, correct: caseStep ? caseStep.correct : null });
   if (task.steps.includes('form')) chain.push({ label: 'форма →', value: task.answers[0], correct: formOk });
   const status: Status = !allSteps || !formOk ? 'wrong' : form?.status ?? 'correct';
   return {

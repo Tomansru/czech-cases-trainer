@@ -1,0 +1,17 @@
+{"lemma":"brána","problem":"bogus-variant","cell":"sg7","was":["bránou/branou"],"should":["bránou"],"confidence":"medium","note":"Чередование á/a только в gen. pl. (bran); остальные формы с á, branou не даём"}
+{"lemma":"brána","problem":"bogus-variant","cell":"pl3","was":["bránám/branám"],"should":["bránám"],"confidence":"medium","note":"branám не норма; только bránám"}
+{"lemma":"brána","problem":"bogus-variant","cell":"pl6","was":["bránách/branách"],"should":["bránách"],"confidence":"medium","note":"branách не норма; только bránách"}
+{"lemma":"brána","problem":"bogus-variant","cell":"pl7","was":["bránami/branami"],"should":["bránami"],"confidence":"medium","note":"branami не норма; только bránami"}
+{"lemma":"mimozemšťan","problem":"primary-order","cell":"pl1","was":["mimozemšťani/mimozemšťané"],"should":["mimozemšťané","mimozemšťani"],"confidence":"medium","note":"У слов на -an основной вариант Nom. pl. -é (mimozemšťané)"}
+{"lemma":"mimozemšťan","problem":"primary-order","cell":"pl5","was":["mimozemšťani/mimozemšťané"],"should":["mimozemšťané","mimozemšťani"],"confidence":"medium","note":"Voc. pl. как Nom. pl.; основной -é"}
+{"lemma":"Němec","problem":"bogus-variant","cell":"pl1","was":["Němci/Němcové"],"should":["Němci"],"confidence":"low","note":"Němcové в современной норме не даётся; Němci"}
+{"lemma":"Němec","problem":"bogus-variant","cell":"pl5","was":["Němci/Němcové"],"should":["Němci"],"confidence":"low","note":"Němcové устарелое"}
+{"lemma":"balíček","problem":"primary-order","cell":"pl6","was":["balíčkách/balíčcích"],"should":["balíčcích"],"confidence":"medium","note":"Нормативно balíčcích (как páscích, trénincích); balíčkách разговорное"}
+{"lemma":"podpis","problem":"primary-order","cell":"sg6","was":["podpise/podpisu"],"should":["podpisu","podpise"],"confidence":"medium","note":"Loc. sg. основной -u (o podpisu); -e редкий"}
+{"lemma":"nenávist","problem":"bogus-variant","cell":"pl3","was":["nenávistem/nenávistím"],"should":["nenávistem"],"confidence":"low","note":"Образец kost: -em; -ím не норма"}
+{"lemma":"nenávist","problem":"bogus-variant","cell":"pl6","was":["nenávistech/nenávistích"],"should":["nenávistech"],"confidence":"low","note":"Образец kost: -ech"}
+{"lemma":"pás","problem":"bogus-variant","cell":"sg6","was":["páse/pase/pásu/pasu"],"should":["pásu","páse"],"confidence":"low","note":"Формы с pas- (pasu, pase) не даём: слишком много вариантов, в норме á сохраняется"}
+{"lemma":"pás","problem":"bogus-variant","cell":"sg2","was":["pásu/pasu"],"should":["pásu"],"confidence":"low","note":"Аналогично во всех клетках: варианты с pas- убрать (sg3, sg5, sg7, pl1-pl7)"}
+{"lemma":"jeskyně","problem":"bogus-variant","cell":"pl2","was":["jeskyní/jeskyň"],"should":["jeskyní"],"confidence":"low","note":"Основная норма jeskyní; jeskyň устарелое"}
+{"lemma":"odpoledne","problem":"wrong-form","cell":"pl6","was":["odpolednech"],"should":["odpoledních"],"confidence":"low","note":"Несогласованность: Dat. pl. odpoledním (как прилаг.), а Loc/Ins по město; слово почти не имеет мн. числа, формы сомнительны"}
+{"lemma":"odpoledne","problem":"wrong-form","cell":"pl7","was":["odpoledny"],"should":["odpoledními"],"confidence":"low","note":"См. pl6: смешение образцов"}

@@ -1,0 +1,14 @@
+{"lemma":"břemeno","problem":"wrong-form","cell":"sg6","was":["břemeně","břemenu"],"should":["břemeni","břemenu"],"confidence":"medium","note":"Loc sg: o břemeni/břemenu (ne -ě)"}
+{"lemma":"jasno","problem":"drop-candidate","cell":"-","was":["jasno"],"should":["jasno"],"confidence":"medium","note":"Предикатив/наречие, мн. число (jasen) искусственное; не годится для тренажёра"}
+{"lemma":"dotek","problem":"wrong-form","cell":"pl6","was":["dotycích","dotecích"],"should":["dotecích"],"confidence":"medium","note":"dotycích patří k lemmatu dotyk; u dotek je v dotecích"}
+{"lemma":"mechanik","problem":"bogus-variant","cell":"pl1","was":["mechanici","mechanikové"],"should":["mechanici"],"confidence":"low","note":"-ikové není pro -ik běžné"}
+{"lemma":"mechanik","problem":"bogus-variant","cell":"pl5","was":["mechanici","mechanikové"],"should":["mechanici"],"confidence":"low","note":"totéž pro vokativ"}
+{"lemma":"matematik","problem":"bogus-variant","cell":"pl1","was":["matematici","matematikové"],"should":["matematici"],"confidence":"low","note":"-ikové není pro -ik běžné"}
+{"lemma":"matematik","problem":"bogus-variant","cell":"pl5","was":["matematici","matematikové"],"should":["matematici"],"confidence":"low","note":"totéž pro vokativ"}
+{"lemma":"králíček","problem":"bogus-variant","cell":"pl1","was":["králíčci","králíčkové"],"should":["králíčci"],"confidence":"low","note":"-ové u zdrobnělin na -ek/-ček nenormální"}
+{"lemma":"králíček","problem":"bogus-variant","cell":"pl5","was":["králíčci","králíčkové"],"should":["králíčci"],"confidence":"low","note":"totéž pro vokativ"}
+{"lemma":"psycholog","problem":"missing-variant","cell":"pl6","was":["psycholozích"],"should":["psycholozích","psychologech"],"confidence":"low","note":"Loc pl i psychologech"}
+{"lemma":"avatar","problem":"wrong-gender","cell":"-","was":["ma"],"should":["mi"],"confidence":"low","note":"Современный аватар (компьютерный) неодушевлённый: avatary; текущие формы смешаны, Voc pl порядок несогласован"}
+{"lemma":"zaměstnavatel","problem":"missing-variant","cell":"sg3","was":["zaměstnavateli"],"should":["zaměstnavatelovi","zaměstnavateli"],"confidence":"medium","note":"Dat sg u osob na -tel: -ovi/-i (jako zakladatel)"}
+{"lemma":"zaměstnavatel","problem":"missing-variant","cell":"sg6","was":["zaměstnavateli"],"should":["zaměstnavatelovi","zaměstnavateli"],"confidence":"medium","note":"Loc sg: -ovi/-i"}
+{"lemma":"zaměstnavatel","problem":"primary-order","cell":"pl5","was":["zaměstnavateli","zaměstnavatelé"],"should":["zaměstnavatelé","zaměstnavateli"],"confidence":"low","note":"Voc pl = Nom pl, hlavní -é"}

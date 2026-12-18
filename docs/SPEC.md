@@ -455,6 +455,8 @@ interface Noun {
 | Поле | Тип | Назначение |
 |------|-----|------------|
 | `locPrep` | `"v" \| "na"` | Каким предлогом выражается «в/на» место: `na` для pošta, nádraží, letiště, náměstí, univerzita, koncert, zastávka, Slovensko, Morava. По умолчанию `v`. Позволяет не городить `exclude` в шаблонах |
+| `tier` | `1 \| 2 \| 3` | Уровень словаря: 1 — ядро A1–A2 (~1100 слов), 2 — следующие ~2500, 3 — остальное. Для режима «только ядро» и мягкого роста словаря (рядом с `rank`) |
+| `sets` | `string[]` (0–4) | Мелкие семантические классы слова (список и определения — `scripts/data/sets.json`: relative, profession, pet, dish, vehicle-ride, weekday, ...). Нет поля — слово ни в какой класс не входит. Используется слотами шаблонов (`slot.sets`) |
 | `num` | `"sg" \| "pl"` | Явная пометка singularia/pluralia tantum (альтернатива пустым клеткам) |
 | `note` | `string` | Короткая русская заметка к слову («мн. ч. — lidé») — показывается в обратной связи |
 
@@ -537,6 +539,8 @@ interface SlotConstraint {
   include?: string[];         // явный список лемм (тогда теги игнорируются)
   exclude?: string[];         // леммы, которые не подходят по смыслу
   locPrep?: "v" | "na";       // если в словаре есть поле locPrep
+  sets?: string[];            // классы слов (nouns.sets): слово подходит, если входит в include ИЛИ имеет хотя бы один из классов
+  maxTier?: 1 | 2 | 3;        // для слов, попавших по sets: ограничение nouns.tier (редкие слова не берём)
   maxRank?: number;           // ограничение по частотности
 }
 ```
@@ -579,8 +583,10 @@ interface SlotConstraint {
 ```
 generateSentence(template, nouns, rng, settings):
   1. candidates = nouns, удовлетворяющие template.slot:
-       - include задан → lemma ∈ include
-       - иначе: gender ∈ slot.gender (если задан)
+       - include задан → lemma ∈ include (род/теги для include-слов не проверяются)
+       - sets задан → слово с пересечением noun.sets ∩ slot.sets ≠ ∅ и tier ≤ slot.maxTier (если задан) проходит тоже (ИЛИ с include);
+         к таким словам применяются gender / vzor / locPrep / tagsAny слота
+       - иначе (нет ни include, ни sets): gender ∈ slot.gender (если задан)
                 ∧ пересечение tags с tagsAny непусто (если задан)
                 ∧ пересечение tags с tagsNone пусто
                 ∧ vzor ∈ slot.vzor (если задан)

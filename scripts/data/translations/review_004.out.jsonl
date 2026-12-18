@@ -1,0 +1,11 @@
+{"key": "pořadí|n", "ru_fix": "очерёдность"}
+{"key": "karma|f", "ru_fix": "карма"}
+{"key": "kolečko|n", "ru_fix": "колёсико"}
+{"key": "hlína|f", "ru_fix": "земля, глина"}
+{"key": "ptáček|mi", "drop": true}
+{"key": "káro|n", "ru_fix": "бубны, клетка"}
+{"key": "pasák|ma", "ru_fix": "сутенёр, пастух"}
+{"key": "tisíc|mi", "tags_fix": ["abstract"]}
+{"key": "volič|mi", "drop": true}
+{"key": "centr|ma", "drop": true}
+{"key": "zásuvka|f", "ru_fix": "ящик, розетка"}

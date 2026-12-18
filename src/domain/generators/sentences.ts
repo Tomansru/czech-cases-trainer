@@ -10,7 +10,7 @@ import { priority } from '../srs';
 import { pickUnit, wordWeight } from '../scheduler';
 import { expectedVzor } from '../consonants';
 import {
-  answerModeFor, cfgCases, cfgIncludeIrregular, cfgMaxRank, cfgNumbers, levelFor, supportsAt, wordCtx,
+  answerModeFor, cfgCases, cfgIncludeIrregular, cfgMaxRank, cfgMaxTier, cfgNumbers, levelFor, supportsAt, wordCtx,
   type GenContext, type GenMemo, type GenResult,
 } from './context';
 
@@ -46,7 +46,7 @@ function templateAllowed(ctx: GenContext, t: Template, level: Level): boolean {
 }
 
 function filterOpts(ctx: GenContext) {
-  return { maxRank: cfgMaxRank(ctx), includeIrregular: cfgIncludeIrregular(ctx) };
+  return { maxRank: cfgMaxRank(ctx), maxTier: cfgMaxTier(ctx), includeIrregular: cfgIncludeIrregular(ctx) };
 }
 
 function candidatesFor(ctx: GenContext, t: Template, vzor?: Vzor): Noun[] {
@@ -54,7 +54,8 @@ function candidatesFor(ctx: GenContext, t: Template, vzor?: Vzor): Noun[] {
   const ids = ctx.config.wordIds && ctx.config.wordIds.length ? new Set(ctx.config.wordIds) : null;
   const filter = (n: Noun) => (!vzor || n.vzor === vzor) && (!ids || ids.has(n.id));
   let c = slotCandidates(t, ctx.dict, filterOpts(ctx)).filter(filter);
-  if (c.length === 0 && cfgMaxRank(ctx)) c = slotCandidates(t, ctx.dict, { ...filterOpts(ctx), maxRank: 0 }).filter(filter);
+  if (c.length === 0 && (cfgMaxRank(ctx) || cfgMaxTier(ctx)))
+    c = slotCandidates(t, ctx.dict, { ...filterOpts(ctx), maxRank: 0, maxTier: 0 }).filter(filter);
   return c;
 }
 
@@ -89,10 +90,35 @@ function chooseNoun(ctx: GenContext, rng: Rng, t: Template, pool: Noun[], exclud
   });
 }
 
-function stepsFor(ctx: GenContext, level: Level, mode: SentenceTask['mode']): StepKind[] {
-  if (ctx.config.stage !== 6) return mode === 'caseOnly' ? ['case'] : ['form'];
-  if (ctx.config.exam) return ['form'];
+function stepsFor(stage: GenContext['config']['stage'], exam: boolean, level: Level, mode: SentenceTask['mode']): StepKind[] {
+  if (stage !== 6) return mode === 'caseOnly' ? ['case'] : ['form'];
+  if (exam) return ['form'];
   return level <= 4 ? ['vzor', 'form'] : ['vzor', 'case', 'form'];
+}
+
+/** Level-dependent fields of a sentence task (also used to re-apply a level chosen manually mid-task). */
+export function sentenceLevelFields(
+  stage: GenContext['config']['stage'],
+  exam: boolean,
+  level: Level,
+  mode: SentenceTask['mode'],
+  numberFromContext: boolean,
+  gender: SentenceTask['lexeme']['gender'],
+): Pick<SentenceTask, 'steps' | 'supports' | 'showNumber' | 'askNumber' | 'level' | 'vzorOptions' | 'exam'> {
+  const steps = stepsFor(stage, exam, level, mode);
+  const supports = supportsAt(level);
+  if (mode === 'caseOnly' || steps.includes('case')) supports.caseName = false;
+  if (steps.includes('vzor')) supports.vzor = false;
+  const showNumber = !(numberFromContext && level === 6);
+  return {
+    steps,
+    supports,
+    showNumber,
+    askNumber: steps.includes('case') && numberFromContext && !showNumber,
+    level,
+    vzorOptions: steps.includes('vzor') ? (level >= 6 ? [...VZORY] : VZORY_BY_GENDER[gender]) : undefined,
+    exam: stage === 6 && exam ? true : undefined,
+  };
 }
 
 export function buildSentenceTask(
@@ -116,12 +142,9 @@ export function buildSentenceTask(
     if (o) options = o;
     else mode = 'input';
   }
-  const steps = stepsFor(ctx, level, mode);
-  const supports = supportsAt(level);
-  if (mode === 'caseOnly' || steps.includes('case')) supports.caseName = false;
-  if (steps.includes('vzor')) supports.vzor = false;
   const numberFromContext = !!t.numberFromContext;
-  const showNumber = !(numberFromContext && level === 6);
+  const lf = sentenceLevelFields(ctx.config.stage, !!ctx.config.exam, level, mode, numberFromContext, noun.gender);
+  const { steps, supports, showNumber, askNumber } = lf;
   const ce = contrastExample(t, noun, set);
   const ex: ExerciseId =
     ctx.config.stage === 6 ? 'E6' : exercise === 'E5.4' ? 'E5.4' : mode === 'caseOnly' ? 'E5.3' : mode === 'choice' ? 'E5.1' : 'E5.2';
@@ -144,15 +167,15 @@ export function buildSentenceTask(
     mode,
     ...(options ? { options } : {}),
     steps,
-    ...(steps.includes('vzor') ? { vzorOptions: level >= 6 ? [...VZORY] : VZORY_BY_GENDER[noun.gender] } : {}),
+    ...(lf.vzorOptions ? { vzorOptions: lf.vzorOptions } : {}),
     numberFromContext,
     showNumber,
-    askNumber: steps.includes('case') && numberFromContext && !showNumber,
+    askNumber,
     level,
     supports,
     scope,
     before: r.before,
-    ...(ctx.config.stage === 6 && ctx.config.exam ? { exam: true } : {}),
+    ...(lf.exam ? { exam: true } : {}),
   };
 }
 

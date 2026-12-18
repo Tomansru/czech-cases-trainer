@@ -1,0 +1,3 @@
+{"lemma":"souřadnice","problem":"bogus-variant","cell":"pl2","was":["souřadnicí","souřadnic"],"should":["souřadnic"],"confidence":"high","note":"Gen. pl. u -ice je -ic (ulic, věznic); tvar souřadnicí není normativní"}
+{"lemma":"zombie","problem":"drop-candidate","cell":"-","was":["zombie [ma,soudce]"],"should":["zombie"],"confidence":"low","note":"Парадигма непоследовательна: Dat/Loc sg 'zombiemu/zombie', 'zombiem/zombie', pl 'zombiové/zombiů/zombiům/zombiích/zombii' смешаны; нормы для склонения нет, слово лучше убрать или считать несклоняемым"}
+{"lemma":"byznys","problem":"primary-order","cell":"sg6","was":["byznyse","byznysu"],"should":["byznysu","byznyse"],"confidence":"low","note":"V Loc. sg. je běžnější 'o byznysu'; -u dát na první místo"}

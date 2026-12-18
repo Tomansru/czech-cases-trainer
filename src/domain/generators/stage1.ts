@@ -8,7 +8,7 @@ import {
 import { GENDER_LABEL, VZORY_BY_GENDER } from '../cases';
 import { toLexeme } from '../lexeme';
 import type { Dictionary } from '../dictionary';
-import type { GenContext, GenResult } from './context';
+import { limitVocab, type GenContext, type GenResult } from './context';
 
 const TYPE_OPTIONS = (['hard', 'soft', 'ambiguous'] as ConsonantType[]).map((t) => ({ id: t, label: CONSONANT_LABEL[t] }));
 
@@ -94,10 +94,7 @@ function freshPick(ctx: GenContext, rng: Rng, pool: Noun[]): Noun {
 }
 
 function rankLimited(ctx: GenContext, pool: Noun[]): Noun[] {
-  const max = ctx.config.maxRank ?? ctx.settings.maxRank;
-  if (!max) return pool;
-  const l = pool.filter((n) => n.rank <= max);
-  return l.length ? l : pool;
+  return limitVocab(ctx, pool);
 }
 
 export function genE13(ctx: GenContext, rng: Rng): GenResult | null {
@@ -125,7 +122,19 @@ export function genE14(ctx: GenContext, rng: Rng): GenResult | null {
 }
 
 /** E1.5 pools: traps (naive rule fails) and ordinary words ending in the same letters. */
+const trapCache = new WeakMap<Dictionary, { traps: Noun[]; ordinary: Noun[] }>();
+
+/** E1.5 pools, computed once per dictionary (a full scan per task was O(tasks × words)). */
 export function trapPools(dict: Dictionary): { traps: Noun[]; ordinary: Noun[] } {
+  let r = trapCache.get(dict);
+  if (!r) {
+    r = computeTrapPools(dict);
+    trapCache.set(dict, r);
+  }
+  return r;
+}
+
+function computeTrapPools(dict: Dictionary): { traps: Noun[]; ordinary: Noun[] } {
   const inPair = (n: Noun) => VZOR_PAIRS.some((p) => p.gender === n.gender && p.pair.includes(n.vzor));
   const cands = dict.nouns.filter((n) => usable(n) && finalConsonant(n.lemma) && inPair(n));
   const traps = cands.filter((n) => expectedVzor(n.gender, n.lemma) !== n.vzor);

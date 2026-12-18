@@ -1,0 +1,8 @@
+{"lemma":"dinosaurus","problem":"primary-order","cell":"pl5","was":["dinosaurové","dinosauři"],"should":["dinosauři","dinosaurové"],"confidence":"high","note":"Вокатив мн. ч. должен совпадать с номинативом: основной dinosauři"}
+{"lemma":"malba","problem":"wrong-translation","cell":"-","was":["картина"],"should":["живопись"],"confidence":"medium","note":"malba = живопись; картина = obraz"}
+{"lemma":"tlusťoch","problem":"primary-order","cell":"pl1","was":["tlusťochové","tlusťoši"],"should":["tlusťoši","tlusťochové"],"confidence":"medium","note":"У слов на -ch (как mnich) основной вариант с чередованием ch>š"}
+{"lemma":"tlusťoch","problem":"primary-order","cell":"pl5","was":["tlusťochové","tlusťoši"],"should":["tlusťoši","tlusťochové"],"confidence":"medium","note":"Вокатив мн. = номинатив; основной tlusťoši"}
+{"lemma":"hrnek","problem":"bogus-variant","cell":"pl6","was":["hrnkách","hrncích"],"should":["hrncích"],"confidence":"medium","note":"Норма: k>c перед -ích (hrncích); hrnkách нелитературно, и порядок неверный"}
+{"lemma":"plavky","problem":"wrong-translation","cell":"-","was":["купальник"],"should":["плавки"],"confidence":"medium","note":"plavky (мн. ч.) = плавки / купальный костюм; купальник слишком узко и ед. ч."}
+{"lemma":"tác","problem":"bogus-variant","cell":"sg6","was":["táce","tácu"],"should":["tácu"],"confidence":"low","note":"Образец hrad (pl. tácech, gen. tácu): Loc sg tácu; táce сомнителен"}
+{"lemma":"mýtus","problem":"wrong-form","cell":"sg5","was":["mýte"],"should":["mýtuse"],"confidence":"low","note":"Вокатив у неодушевлённых на -us обычно -use (cirkuse); mýte сомнительно"}

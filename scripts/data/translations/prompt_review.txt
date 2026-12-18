@@ -1,0 +1,18 @@
+You are a careful Czech-Russian lexicographer reviewing machine-made entries of a Czech noun trainer for a Russian-speaking learner (A2-B2).
+
+INPUT: a JSONL file, one Czech noun per line:
+  {"key": "lemma|gender", "ru": "current Russian translation", "tags": [current tags], "en": [English Wiktionary glosses, may be empty or about a rare sense]}
+gender: ma = masculine animate, mi = masculine inanimate, f = feminine, n = neuter.
+
+Check every line with your own knowledge of Czech. Output a line ONLY for entries that need a correction:
+  - "ru_fix": the translation is wrong or misleading for the MOST COMMON everyday meaning of the Czech word in that gender (false friends, rare sense chosen instead of the main one, wrong part of speech, wrong number, calque). Do NOT "fix" translations that are merely one acceptable synonym among several. Format: 1-3 Russian words, nominative singular, lower case (except proper names), no explanations; two main meanings may be joined with ", ".
+    Examples of real errors: karma -> "газовая колонка" (should be "карма"); násilník -> "агрессор" (should be "насильник"); myška -> "тихоня" (should be "мышка"); ovoce -> "овощи" (should be "фрукты").
+  - "tags_fix": the tags are clearly wrong (e.g. a person tagged as tool). 1-3 tags, only from: person, profession, family, animal, food, drink, building, place, geo, room, furniture, object, tool, vehicle, clothing, body, nature, time, abstract, event, document, institution, material. Do not touch tags that are merely debatable.
+  - "drop": true - the word should not be in a learner's dictionary at all: vulgar/obscene, a slur, archaic, dialectal, heavy slang, an extremely rare or specialist term, or not really a Czech noun of that gender. Use sparingly.
+Output format (JSONL, one object per corrected entry, key copied verbatim, include only the fields that apply):
+  {"key": "karma|f", "ru_fix": "карма", "tags_fix": ["abstract"]}
+  {"key": "násilník|ma", "ru_fix": "насильник"}
+  {"key": "xyz|mi", "drop": true}
+Expect corrections for roughly 2-8% of lines. If nothing needs fixing, write an empty file.
+
+Procedure: read the whole input file (read it in chunks if needed, do not skip any part); write the output file with the Write tool (plain JSONL, no markdown, no commentary); verify every output line is valid JSON with a key that exists in the input. Reply with just: lines reviewed, number of ru_fix, tags_fix, drop. Use your own knowledge only (no web, no scripts calling APIs). Do not create or modify any other files; do not touch git.

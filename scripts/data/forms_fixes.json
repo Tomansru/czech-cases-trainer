@@ -1,0 +1,1167 @@
+{
+ "_comment": "Point fixes applied after build by apply_fixes.py. cells: id -> cell -> full variant list; ru: id -> translation; set: whole-paradigm replacement. From the forms review (translations/forms_review_*.jsonl), hand-checked.",
+ "cells": {
+  "život": {
+   "sg2": [
+    "života"
+   ]
+  },
+  "noha": {
+   "pl2": [
+    "noh",
+    "nohou"
+   ]
+  },
+  "loď": {
+   "sg2": [
+    "lodi"
+   ],
+   "pl1": [
+    "lodě",
+    "lodi"
+   ],
+   "pl4": [
+    "lodě",
+    "lodi"
+   ],
+   "pl5": [
+    "lodě",
+    "lodi"
+   ]
+  },
+  "chlápek": {
+   "pl5": [
+    "chlápci",
+    "chlápkové"
+   ]
+  },
+  "svědek": {
+   "pl1": [
+    "svědci"
+   ],
+   "pl5": [
+    "svědci"
+   ]
+  },
+  "sen": {
+   "sg2": [
+    "snu",
+    "sna"
+   ],
+   "sg3": [
+    "snu"
+   ],
+   "sg5": [
+    "sne"
+   ],
+   "sg6": [
+    "snu"
+   ],
+   "pl1": [
+    "sny"
+   ],
+   "pl2": [
+    "snů"
+   ],
+   "pl4": [
+    "sny"
+   ],
+   "pl5": [
+    "sny"
+   ],
+   "pl7": [
+    "sny"
+   ]
+  },
+  "nebe": {
+   "pl1": [
+    "nebesa"
+   ],
+   "pl2": [
+    "nebes"
+   ],
+   "pl3": [
+    "nebesům"
+   ],
+   "pl4": [
+    "nebesa"
+   ],
+   "pl5": [
+    "nebesa"
+   ],
+   "pl6": [
+    "nebesích"
+   ],
+   "pl7": [
+    "nebesy"
+   ]
+  },
+  "manžel": {
+   "pl1": [
+    "manželé",
+    "manželové"
+   ]
+  },
+  "host": {
+   "pl1": [
+    "hosté"
+   ],
+   "pl2": [
+    "hostů"
+   ],
+   "pl5": [
+    "hosté"
+   ]
+  },
+  "kousek": {
+   "sg2": [
+    "kousku"
+   ]
+  },
+  "pozice": {
+   "pl2": [
+    "pozic"
+   ]
+  },
+  "záchod": {
+   "sg2": [
+    "záchodu"
+   ]
+  },
+  "stop": {
+   "sg6": [
+    "stopu"
+   ]
+  },
+  "hotel": {
+   "pl6": [
+    "hotelech"
+   ]
+  },
+  "video": {
+   "pl6": [
+    "videích"
+   ],
+   "pl7": [
+    "videi"
+   ],
+   "pl3": [
+    "videím"
+   ]
+  },
+  "vítr": {
+   "sg5": [
+    "větře"
+   ]
+  },
+  "příkaz": {
+   "sg6": [
+    "příkazu",
+    "příkaze"
+   ]
+  },
+  "výraz": {
+   "sg6": [
+    "výrazu",
+    "výraze"
+   ]
+  },
+  "vzorek": {
+   "pl6": [
+    "vzorcích"
+   ]
+  },
+  "rameno": {
+   "sg2": [
+    "ramena"
+   ],
+   "sg3": [
+    "ramenu"
+   ],
+   "sg6": [
+    "ramenu"
+   ],
+   "pl2": [
+    "ramen"
+   ],
+   "pl6": [
+    "ramenech"
+   ]
+  },
+  "smích": {
+   "pl6": [
+    "smíších"
+   ]
+  },
+  "Žid": {
+   "pl1": [
+    "Židé",
+    "Židi"
+   ],
+   "pl5": [
+    "Židé",
+    "Židi"
+   ]
+  },
+  "národ": {
+   "sg2": [
+    "národa"
+   ]
+  },
+  "gang": {
+   "pl6": [
+    "gangech"
+   ]
+  },
+  "ples": {
+   "pl6": [
+    "plesech"
+   ]
+  },
+  "taxík": {
+   "sg2": [
+    "taxíku"
+   ],
+   "pl6": [
+    "taxících"
+   ]
+  },
+  "koleno": {
+   "sg2": [
+    "kolena"
+   ],
+   "sg3": [
+    "kolenu"
+   ],
+   "sg6": [
+    "kolenu"
+   ],
+   "pl2": [
+    "kolen"
+   ],
+   "pl6": [
+    "kolenech"
+   ]
+  },
+  "brána": {
+   "sg7": [
+    "bránou"
+   ],
+   "pl3": [
+    "bránám"
+   ],
+   "pl6": [
+    "bránách"
+   ],
+   "pl7": [
+    "bránami"
+   ]
+  },
+  "mimozemšťan": {
+   "pl1": [
+    "mimozemšťané",
+    "mimozemšťani"
+   ],
+   "pl5": [
+    "mimozemšťané",
+    "mimozemšťani"
+   ]
+  },
+  "Němec": {
+   "pl1": [
+    "Němci"
+   ],
+   "pl5": [
+    "Němci"
+   ]
+  },
+  "balíček": {
+   "pl6": [
+    "balíčcích"
+   ]
+  },
+  "podpis": {
+   "sg6": [
+    "podpisu",
+    "podpise"
+   ]
+  },
+  "nenávist": {
+   "pl3": [
+    "nenávistem"
+   ],
+   "pl6": [
+    "nenávistech"
+   ]
+  },
+  "jeskyně": {
+   "pl2": [
+    "jeskyní"
+   ]
+  },
+  "volno": {
+   "pl6": [
+    "volnech"
+   ]
+  },
+  "prostředek": {
+   "sg2": [
+    "prostředku",
+    "prostředka"
+   ]
+  },
+  "vrchol": {
+   "sg6": [
+    "vrcholu",
+    "vrchole"
+   ]
+  },
+  "nemoc": {
+   "pl3": [
+    "nemocem",
+    "nemocím"
+   ],
+   "pl6": [
+    "nemocech",
+    "nemocích"
+   ]
+  },
+  "balík": {
+   "pl6": [
+    "balících"
+   ]
+  },
+  "míček": {
+   "pl6": [
+    "míčcích"
+   ]
+  },
+  "hanba": {
+   "pl2": [
+    "haneb",
+    "hanb"
+   ]
+  },
+  "čtvrť": {
+   "sg2": [
+    "čtvrti"
+   ]
+  },
+  "souřadnice": {
+   "pl2": [
+    "souřadnic"
+   ]
+  },
+  "byznys": {
+   "sg6": [
+    "byznysu",
+    "byznyse"
+   ]
+  },
+  "svetr": {
+   "sg5": [
+    "svetře",
+    "svetre"
+   ]
+  },
+  "hadr": {
+   "sg5": [
+    "hadře",
+    "hadre"
+   ]
+  },
+  "kořist": {
+   "pl3": [
+    "kořistem"
+   ],
+   "pl6": [
+    "kořistech"
+   ]
+  },
+  "vůně": {
+   "sg1": [
+    "vůně"
+   ],
+   "sg2": [
+    "vůně"
+   ],
+   "sg5": [
+    "vůně"
+   ],
+   "pl1": [
+    "vůně"
+   ],
+   "pl4": [
+    "vůně"
+   ],
+   "pl5": [
+    "vůně"
+   ]
+  },
+  "Angličan-1": {
+   "pl1": [
+    "Angličané"
+   ]
+  },
+  "žíla": {
+   "sg7": [
+    "žílou"
+   ]
+  },
+  "pára": {
+   "sg7": [
+    "párou"
+   ]
+  },
+  "tráva": {
+   "sg7": [
+    "trávou"
+   ]
+  },
+  "vyšetřovatel": {
+   "sg3": [
+    "vyšetřovatelovi",
+    "vyšetřovateli"
+   ],
+   "sg6": [
+    "vyšetřovatelovi",
+    "vyšetřovateli"
+   ]
+  },
+  "stylus": {
+   "sg2": [
+    "stylusu"
+   ],
+   "sg3": [
+    "stylusu"
+   ],
+   "sg5": [
+    "styluse"
+   ],
+   "sg6": [
+    "stylusu"
+   ],
+   "sg7": [
+    "stylusem"
+   ],
+   "pl1": [
+    "stylusy"
+   ],
+   "pl2": [
+    "stylusů"
+   ],
+   "pl3": [
+    "stylusům"
+   ],
+   "pl4": [
+    "stylusy"
+   ],
+   "pl5": [
+    "stylusy"
+   ],
+   "pl6": [
+    "stylusech"
+   ],
+   "pl7": [
+    "stylusy"
+   ]
+  },
+  "ret": {
+   "sg2": [
+    "rtu"
+   ],
+   "sg3": [
+    "rtu"
+   ],
+   "sg6": [
+    "rtu"
+   ],
+   "pl1": [
+    "rty"
+   ],
+   "pl2": [
+    "rtů"
+   ],
+   "pl4": [
+    "rty"
+   ],
+   "pl5": [
+    "rty"
+   ],
+   "pl7": [
+    "rty"
+   ]
+  },
+  "neděle": {
+   "pl2": [
+    "neděl"
+   ]
+  },
+  "sklep": {
+   "pl6": [
+    "sklepech"
+   ]
+  },
+  "hranolky": {
+   "pl6": [
+    "hranolcích"
+   ]
+  },
+  "pravomoc": {
+   "sg2": [
+    "pravomoci"
+   ]
+  },
+  "kůže": {
+   "sg7": [
+    "kůží"
+   ],
+   "pl2": [
+    "kůží"
+   ]
+  },
+  "ego": {
+   "pl6": [
+    "egech"
+   ]
+  },
+  "dráha": {
+   "sg7": [
+    "dráhou"
+   ],
+   "pl3": [
+    "dráhám"
+   ],
+   "pl6": [
+    "dráhách"
+   ],
+   "pl7": [
+    "dráhami"
+   ]
+  },
+  "sud": {
+   "sg6": [
+    "sudu",
+    "sudě"
+   ]
+  },
+  "padouch": {
+   "pl1": [
+    "padouši",
+    "padouchové"
+   ],
+   "pl5": [
+    "padouši",
+    "padouchové"
+   ]
+  },
+  "astronaut": {
+   "pl1": [
+    "astronauti"
+   ],
+   "pl5": [
+    "astronauti"
+   ]
+  },
+  "ocel": {
+   "sg2": [
+    "oceli",
+    "ocele"
+   ],
+   "pl1": [
+    "oceli",
+    "ocele"
+   ],
+   "pl4": [
+    "oceli",
+    "ocele"
+   ],
+   "pl5": [
+    "oceli",
+    "ocele"
+   ]
+  },
+  "sáček": {
+   "pl6": [
+    "sáčcích"
+   ]
+  },
+  "dok": {
+   "pl6": [
+    "docích"
+   ]
+  },
+  "burger": {
+   "sg5": [
+    "burgere"
+   ]
+  },
+  "včerejšek": {
+   "sg2": [
+    "včerejška",
+    "včerejšku"
+   ]
+  },
+  "dinosaurus": {
+   "pl5": [
+    "dinosauři",
+    "dinosaurové"
+   ]
+  },
+  "tlusťoch": {
+   "pl1": [
+    "tlusťoši",
+    "tlusťochové"
+   ],
+   "pl5": [
+    "tlusťoši",
+    "tlusťochové"
+   ]
+  },
+  "hrnek": {
+   "pl6": [
+    "hrncích"
+   ]
+  },
+  "paměť": {
+   "pl3": [
+    "pamětem",
+    "pamětím"
+   ],
+   "pl6": [
+    "pamětech",
+    "pamětích"
+   ],
+   "pl7": [
+    "pamětmi",
+    "paměťmi"
+   ]
+  },
+  "popel": {
+   "pl6": [
+    "popelech"
+   ]
+  },
+  "boss": {
+   "pl6": [
+    "bossech"
+   ]
+  },
+  "čára": {
+   "sg7": [
+    "čárou"
+   ],
+   "pl3": [
+    "čárám",
+    "čarám"
+   ],
+   "pl6": [
+    "čárách",
+    "čarách"
+   ],
+   "pl7": [
+    "čárami",
+    "čarami"
+   ]
+  },
+  "muzikant": {
+   "sg5": [
+    "muzikante"
+   ]
+  },
+  "klacek": {
+   "pl5": [
+    "klacci",
+    "klackové"
+   ]
+  },
+  "motel": {
+   "pl6": [
+    "motelech"
+   ]
+  },
+  "tenis": {
+   "sg6": [
+    "tenisu"
+   ]
+  },
+  "trávník": {
+   "sg6": [
+    "trávníku"
+   ]
+  },
+  "oblak": {
+   "pl6": [
+    "oblacích"
+   ]
+  },
+  "oříšek": {
+   "pl6": [
+    "oříšcích"
+   ]
+  },
+  "volant": {
+   "sg6": [
+    "volantu"
+   ]
+  },
+  "původ": {
+   "sg6": [
+    "původu"
+   ]
+  },
+  "průchod": {
+   "sg6": [
+    "průchodu"
+   ]
+  },
+  "inzerát": {
+   "sg6": [
+    "inzerátu"
+   ]
+  },
+  "meloun": {
+   "sg6": [
+    "melounu"
+   ]
+  },
+  "bistro": {
+   "sg6": [
+    "bistru"
+   ]
+  },
+  "břemeno": {
+   "sg6": [
+    "břemeni",
+    "břemenu"
+   ]
+  },
+  "dotek": {
+   "pl6": [
+    "dotecích"
+   ]
+  },
+  "mechanik": {
+   "pl1": [
+    "mechanici"
+   ],
+   "pl5": [
+    "mechanici"
+   ]
+  },
+  "matematik": {
+   "pl1": [
+    "matematici"
+   ],
+   "pl5": [
+    "matematici"
+   ]
+  },
+  "králíček": {
+   "pl1": [
+    "králíčci"
+   ],
+   "pl5": [
+    "králíčci"
+   ]
+  },
+  "psycholog": {
+   "pl6": [
+    "psycholozích",
+    "psychologech"
+   ]
+  },
+  "zaměstnavatel": {
+   "sg3": [
+    "zaměstnavatelovi",
+    "zaměstnavateli"
+   ],
+   "sg6": [
+    "zaměstnavatelovi",
+    "zaměstnavateli"
+   ],
+   "pl5": [
+    "zaměstnavatelé",
+    "zaměstnavateli"
+   ]
+  },
+  "hříšník": {
+   "sg5": [
+    "hříšníku"
+   ]
+  },
+  "románek": {
+   "pl6": [
+    "románcích"
+   ]
+  },
+  "vtípek": {
+   "pl6": [
+    "vtípcích"
+   ]
+  },
+  "vlast": {
+   "pl3": [
+    "vlastem"
+   ],
+   "pl6": [
+    "vlastech"
+   ]
+  },
+  "chudáček": {
+   "pl1": [
+    "chudáčci"
+   ],
+   "pl5": [
+    "chudáčci"
+   ]
+  },
+  "stromek": {
+   "pl6": [
+    "stromcích"
+   ]
+  },
+  "krůček": {
+   "pl6": [
+    "krůčcích"
+   ]
+  },
+  "převod": {
+   "sg6": [
+    "převodu",
+    "převodě"
+   ]
+  },
+  "příjezd": {
+   "sg6": [
+    "příjezdu",
+    "příjezdě"
+   ]
+  },
+  "stadion": {
+   "sg6": [
+    "stadionu",
+    "stadioně"
+   ]
+  },
+  "Madrid": {
+   "sg6": [
+    "Madridu",
+    "Madridě"
+   ]
+  },
+  "magnet": {
+   "sg6": [
+    "magnetu",
+    "magnetě"
+   ]
+  },
+  "basketbal": {
+   "sg6": [
+    "basketbalu",
+    "basketbale"
+   ]
+  },
+  "kompas": {
+   "sg6": [
+    "kompasu",
+    "kompase"
+   ]
+  },
+  "souhlas": {
+   "sg6": [
+    "souhlasu",
+    "souhlase"
+   ]
+  },
+  "servis": {
+   "sg6": [
+    "servisu",
+    "servise"
+   ]
+  },
+  "přesčas": {
+   "sg6": [
+    "přesčasu",
+    "přesčase"
+   ]
+  },
+  "hlavice": {
+   "pl2": [
+    "hlavic",
+    "hlavicí"
+   ]
+  },
+  "žrádlo": {
+   "pl2": [
+    "žrádel"
+   ]
+  },
+  "pudink": {
+   "sg2": [
+    "pudinku"
+   ]
+  },
+  "výpis": {
+   "sg6": [
+    "výpisu",
+    "výpise"
+   ]
+  },
+  "markýz": {
+   "pl6": [
+    "markýzech"
+   ]
+  },
+  "kadet": {
+   "sg6": [
+    "kadetovi",
+    "kadetu"
+   ]
+  },
+  "svitek": {
+   "pl6": [
+    "svitcích"
+   ]
+  },
+  "trojúhelník": {
+   "sg2": [
+    "trojúhelníku",
+    "trojúhelníka"
+   ]
+  },
+  "vnitřek": {
+   "sg2": [
+    "vnitřku"
+   ]
+  },
+  "mustang": {
+   "pl6": [
+    "mustangech"
+   ]
+  },
+  "půst": {
+   "sg2": [
+    "půstu"
+   ],
+   "sg3": [
+    "půstu"
+   ],
+   "sg4": [
+    "půst"
+   ],
+   "sg5": [
+    "půste"
+   ],
+   "sg6": [
+    "půstu"
+   ],
+   "sg7": [
+    "půstem"
+   ],
+   "pl1": [
+    "půsty"
+   ],
+   "pl2": [
+    "půstů"
+   ],
+   "pl3": [
+    "půstům"
+   ],
+   "pl4": [
+    "půsty"
+   ],
+   "pl5": [
+    "půsty"
+   ],
+   "pl6": [
+    "půstech"
+   ],
+   "pl7": [
+    "půsty"
+   ]
+  },
+  "džin": {
+   "sg5": [
+    "džine"
+   ]
+  },
+  "kelímek": {
+   "pl6": [
+    "kelímcích"
+   ]
+  },
+  "obchoďák": {
+   "pl6": [
+    "obchoďácích"
+   ]
+  },
+  "motýlek": {
+   "pl1": [
+    "motýlci"
+   ],
+   "pl5": [
+    "motýlci"
+   ]
+  },
+  "rozpis": {
+   "sg6": [
+    "rozpisu"
+   ]
+  },
+  "kanón": {
+   "sg2": [
+    "kanónu"
+   ]
+  },
+  "dvorek": {
+   "sg2": [
+    "dvorku"
+   ]
+  },
+  "kožich": {
+   "sg6": [
+    "kožichu"
+   ]
+  },
+  "řetízek": {
+   "pl6": [
+    "řetízcích"
+   ]
+  },
+  "kbelík": {
+   "pl6": [
+    "kbelících"
+   ]
+  },
+  "trať": {
+   "sg2": [
+    "tratě"
+   ],
+   "pl1": [
+    "tratě"
+   ],
+   "pl4": [
+    "tratě"
+   ],
+   "pl5": [
+    "tratě"
+   ]
+  },
+  "vrána": {
+   "pl3": [
+    "vránám"
+   ],
+   "pl6": [
+    "vránách"
+   ],
+   "pl7": [
+    "vránami"
+   ]
+  },
+  "magazín": {
+   "sg6": [
+    "magazínu"
+   ]
+  },
+  "stromeček": {
+   "pl6": [
+    "stromečcích"
+   ]
+  },
+  "malíček": {
+   "pl6": [
+    "malíčcích"
+   ]
+  },
+  "Velikonoce": {
+   "pl3": [
+    "Velikonocím"
+   ]
+  },
+  "tchyně": {
+   "pl2": [
+    "tchyní"
+   ]
+  },
+  "pás": {
+   "sg2": [
+    "pásu"
+   ],
+   "sg3": [
+    "pásu"
+   ],
+   "sg5": [
+    "páse"
+   ],
+   "sg6": [
+    "páse",
+    "pásu"
+   ],
+   "sg7": [
+    "pásem"
+   ],
+   "pl1": [
+    "pásy"
+   ],
+   "pl2": [
+    "pásů"
+   ],
+   "pl3": [
+    "pásům"
+   ],
+   "pl4": [
+    "pásy"
+   ],
+   "pl5": [
+    "pásy"
+   ],
+   "pl6": [
+    "pásech"
+   ],
+   "pl7": [
+    "pásy"
+   ]
+  }
+ },
+ "ru": {
+  "osoba": "лицо, особа",
+  "stop": "стоп",
+  "paráda": "шик, класс",
+  "koníček": "хобби",
+  "malba": "живопись",
+  "plavky": "плавки",
+  "můstek": "мостик",
+  "lžička": "чайная ложка",
+  "bradavka": "бородавка, сосок",
+  "prezidentka": "женщина-президент",
+  "centrála": "штаб-квартира",
+  "kapitánka": "женщина-капитан",
+  "senátorka": "женщина-сенатор",
+  "skřítek": "домовой, эльф",
+  "hláška": "реплика",
+  "jednotlivec": "индивид",
+  "parketa": "паркетная планка",
+  "příchuť": "привкус",
+  "poplatek": "сбор, плата"
+ },
+ "set": {
+  "typ": {
+   "gender": "mi",
+   "vzor": "hrad",
+   "only": null,
+   "sg": "typ typu typu typ type typu/typě typem",
+   "pl": "typy typů typům typy typy typech typy"
+  },
+  "neštovice": {
+   "gender": "f",
+   "vzor": "růže",
+   "only": "pl",
+   "sg": "",
+   "pl": "neštovice neštovic neštovicím neštovice neštovice neštovicích neštovicemi"
+  }
+ },
+ "irregular": [
+  "video"
+ ]
+}

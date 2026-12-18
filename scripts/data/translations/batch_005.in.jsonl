@@ -1,0 +1,275 @@
+{"key": "trůn|mi", "gender": "mi", "en": ["throne"], "ru_hint": ["престол", "трон"], "cs": ["oficiální židle nebo křeslo, na kterém sedí monarcha při státních nebo slavnostních přílež"]}
+{"key": "objednávka|f", "gender": "f", "en": ["order (request for some product or service)"], "ru_hint": ["заказ"], "cs": ["pokyn, kterým někdo něco objednává, zadává"]}
+{"key": "vozík|mi", "gender": "mi", "en": ["cart, handcart, trolley", "carriage (the part of a typewriter supporting the paper)"], "ru_hint": [], "cs": ["vůz"]}
+{"key": "svátek|mi", "gender": "mi", "en": ["holiday, day off (including Sundays)", "public holiday", "name day"], "ru_hint": ["именины"], "cs": ["(svátek + genitiv) den, kdy se připomíná výročí významné události"]}
+{"key": "rock|mi", "gender": "mi", "en": ["rock (style of music)"], "ru_hint": [], "cs": ["hudební žánr s výrazným rytmem, vzniklý v padesátých letech dvacátého století"]}
+{"key": "velitelství|n", "gender": "n", "en": ["headquarters (the military installation from which troops are commanded and orders are iss"], "ru_hint": ["ставка"], "cs": ["velitel a skupina osob velící s ním"]}
+{"key": "reportér|ma", "gender": "ma", "en": ["reporter, correspondent"], "ru_hint": [], "cs": ["osoba, která podává zprávy z určitého místa"]}
+{"key": "kravata|f", "gender": "f", "en": ["tie, necktie", "chokehold, headlock"], "ru_hint": ["галстук"], "cs": ["zvláštním způsobem tvarovaný pruh látky, který se uvazuje okolo krku"]}
+{"key": "poradce|ma", "gender": "ma", "en": ["advisor"], "ru_hint": [], "cs": ["osoba, pověřená raděním"]}
+{"key": "bezdomovec|ma", "gender": "ma", "en": ["homeless person"], "ru_hint": ["бомж", "бездомный"], "cs": ["člověk nemající stálé ubytování (zpravidla kvůli neuspokojivé finanční situaci)"]}
+{"key": "muzeum|n", "gender": "n", "en": ["museum"], "ru_hint": ["музей"], "cs": ["ústav shromažďující a vystavující sbírky předmětů"]}
+{"key": "zastávka|f", "gender": "f", "en": ["stop, tram stop, train or bus stop", "stand, taxi stand"], "ru_hint": ["остановка"], "cs": ["místo, kde pravidelně zastavují veřejné pozemní dopravní prostředky za účelem nastupování "]}
+{"key": "frekvence|f", "gender": "f", "en": ["frequency (the number of vibrations or oscillations in a time period)", "frequency (the number of occurrences of something)"], "ru_hint": ["частота"], "cs": ["veličina udávající počet opakování periodického jevu za jednotku času (obvykle za sekundu)"]}
+{"key": "daň|f", "gender": "f", "en": ["tax"], "ru_hint": ["налог"], "cs": ["zákonem uložená povinná platba do veřejného rozpočtu"]}
+{"key": "skříň|f", "gender": "f", "en": ["cabinet", "cupboard"], "ru_hint": [], "cs": ["uzavíratelný, většinou hranolovitý kus nábytku sloužící k uložení šatstva, knih, nádobí ap"]}
+{"key": "mnich|ma", "gender": "ma", "en": ["monk"], "ru_hint": [], "cs": ["člen náboženského řádu žijící v klášteře"]}
+{"key": "civilista|ma", "gender": "ma", "en": ["civilian (non-military person)"], "ru_hint": [], "cs": ["ten, kdo není voják; nevoják"]}
+{"key": "památka|f", "gender": "f", "en": ["relic, monument (any enduring memorable object, regardless whether manmade or natural)"], "ru_hint": ["память", "сувенир"], "cs": ["stav kdy se lidé upomínají na určitou událost či osobnost"]}
+{"key": "kabát|mi", "gender": "mi", "en": ["coat"], "ru_hint": ["пальто"], "cs": ["oděv z pevné látky zakrývající většinu těla, určený k nošení v chladném nebo nevlídném poč"]}
+{"key": "věčnost|f", "gender": "f", "en": ["eternity"], "ru_hint": [], "cs": ["vlastnost toho, co existuje navěky, bez časového omezení"]}
+{"key": "fantazie|f", "gender": "f", "en": ["imagination, fancy"], "ru_hint": [], "cs": ["schopnost představit si objekty, jedince či situace, zejména neexistující"]}
+{"key": "šíp|mi", "gender": "mi", "en": ["arrow (projectile)"], "ru_hint": ["стрела"], "cs": ["střela vystřelovaná z luku nebo kuše"]}
+{"key": "přísaha|f", "gender": "f", "en": ["oath"], "ru_hint": [], "cs": ["stvrzení nějakého závazku"]}
+{"key": "úder|mi", "gender": "mi", "en": ["hit, blow, stroke"], "ru_hint": [], "cs": ["prudký náraz předmětu nebo nástroje, zpravidla doprovázený krátkotrvajícím hlukem"]}
+{"key": "výslech|mi", "gender": "mi", "en": ["interrogation, questioning"], "ru_hint": [], "cs": ["obvykle úřední zjišťování informací kladením otázek"]}
+{"key": "okraj|mi", "gender": "mi", "en": ["periphery", "margin"], "ru_hint": [], "cs": ["část předmětu či oblasti poblíž místa, kde končí"]}
+{"key": "postup|mi", "gender": "mi", "en": ["procedure (particular method for performing a task)", "promotion (in rank)", "advancement, progress"], "ru_hint": ["метод"], "cs": ["sled akcí vedoucí k určitému cíli"]}
+{"key": "Moskva|f", "gender": "f", "en": ["Moscow (a federal city, the capital of Russia)"], "ru_hint": ["Москва"], "cs": ["hlavní město Ruska"]}
+{"key": "laskavost|f", "gender": "f", "en": ["kindness (property)", "favor, kindness (deed)"], "ru_hint": ["любезность", "ласковость"], "cs": ["laskavý čin"]}
+{"key": "šlapka|f", "gender": "f", "en": ["pedal", "sole", "hooker, slut"], "ru_hint": [], "cs": ["spodní část nohy, na kterou se našlapuje"]}
+{"key": "králík|ma", "gender": "ma", "en": ["rabbit", "rabbit fur"], "ru_hint": ["кролик"], "cs": ["menší savec s dlouhýma ušima příbuzný zajícům"]}
+{"key": "ponorka|f", "gender": "f", "en": ["submarine, sub", "cabin fever"], "ru_hint": ["подводная лодка", "подлодка", "подводная лодка, подлодка"], "cs": ["plavidlo schopné plavby pod vodou"]}
+{"key": "strategie|f", "gender": "f", "en": ["strategy"], "ru_hint": ["стратегия"], "cs": ["propracovaný plán činností sledující určitý cíl"]}
+{"key": "zápěstí|n", "gender": "n", "en": ["wrist"], "ru_hint": [], "cs": ["část ruky mezi dlaní a předloktím"]}
+{"key": "email|mi", "gender": "mi", "en": ["enamel", "email (electronic communication)"], "ru_hint": [], "cs": ["lesklá nátěrová hmota"]}
+{"key": "nouze|f", "gender": "f", "en": ["necessity (condition of being needy or necessitous; pressing need)"], "ru_hint": [], "cs": ["stav, kdy někdo nemá možnost uspokojit svoje základní potřeby"]}
+{"key": "kůl|mi", "gender": "mi", "en": ["stake, post (pointed, long, slender piece of wood)", "stake (timber to which a martyr was affixed to be burned)", "post supporting the net"], "ru_hint": ["свая", "кол"], "cs": ["silnější zašpičatělá tyč, umisťovaná zpravidla svisle"]}
+{"key": "civilizace|f", "gender": "f", "en": ["civilization"], "ru_hint": [], "cs": ["stupeň ve vývoji lidské společnosti vyznačující se určitou úrovní v organizaci, technice a"]}
+{"key": "sladkost|f", "gender": "f", "en": ["candy (US), sweet (UK)", "sweetness (condition of being sweet or sugary)"], "ru_hint": [], "cs": ["cukrátko, cukrovinka"]}
+{"key": "špička|f", "gender": "f", "en": ["tip, point", "tiptoe (chiefly in plural)"], "ru_hint": [], "cs": ["vyčnívající úzká a postupně se zužující část předmětu, často ostrá"]}
+{"key": "informátor|ma", "gender": "ma", "en": ["informant"], "ru_hint": [], "cs": ["osoba poskytující někomu cíleně informace"]}
+{"key": "baseball|mi", "gender": "mi", "en": ["baseball"], "ru_hint": [], "cs": ["sport založený na odpalování míčku pálkou"]}
+{"key": "lampa|f", "gender": "f", "en": ["lamp"], "ru_hint": [], "cs": ["předmět ke svícení"]}
+{"key": "vesmír|mi", "gender": "mi", "en": ["space, outer space", "universe"], "ru_hint": ["вселенная", "космос"], "cs": ["všechno, co fyzicky existuje; celý časoprostor s veškerou hmotou a energií"]}
+{"key": "kec|mi", "gender": "mi", "en": ["piffle, rubbish, nonsense"], "ru_hint": [], "cs": []}
+{"key": "pracovník|ma", "gender": "ma", "en": ["male worker"], "ru_hint": [], "cs": ["osoba vykonávající určitou práci jako povolání"]}
+{"key": "západ|mi", "gender": "mi", "en": ["sunset", "west (compass point)"], "ru_hint": ["запад", "заход"], "cs": ["světová strana směrem k obzoru, kam zapadá Slunce"]}
+{"key": "matematika|f", "gender": "f", "en": ["mathematics"], "ru_hint": ["математика"], "cs": ["nauka o vtazích mezi přesně definovanými abstraktními objekty, zejm. čísly a tvary"]}
+{"key": "klik|mi", "gender": "mi", "en": ["push-up"], "ru_hint": [], "cs": ["cvik, při kterém se tělo opírá o špičky nohou a napjaté paže, jež se poté skrčí a znovu na"]}
+{"key": "kriminálník|ma", "gender": "ma", "en": ["criminal"], "ru_hint": [], "cs": ["člověk který je nebo byl ve vězení"]}
+{"key": "prostora|f", "gender": "f", "en": ["alternative form of prostor"], "ru_hint": [], "cs": ["místo resp. prostředí vymezené dvěma či třemi rozměry, popř. účelem"]}
+{"key": "červenec|mi", "gender": "mi", "en": ["July"], "ru_hint": ["июль"], "cs": ["sedmý měsíc v roce"]}
+{"key": "plášť|mi", "gender": "mi", "en": ["cloak"], "ru_hint": ["шина"], "cs": ["svrchní část oblečení s dlouhými rukávy, sahající od ramen pod pás"]}
+{"key": "turnaj|mi", "gender": "mi", "en": ["tournament"], "ru_hint": ["турнир"], "cs": ["série sportovních utkání mezi více účastníky, z nichž vychází vítěz"]}
+{"key": "prase|n", "gender": "n", "en": ["pig", "pig (person who does disgusting things)"], "ru_hint": ["свинья"], "cs": ["rod nebo jednotlivec z čeledi prasatovitých"]}
+{"key": "kšeft|mi", "gender": "mi", "en": ["deal (instance of buying or selling)", "shop"], "ru_hint": [], "cs": ["obchod, obchodování (transakce), často nečistý, nekalý"]}
+{"key": "kostka|f", "gender": "f", "en": ["die (polyhedron used in games of chance)", "cube (object more or less in the form of a cube)"], "ru_hint": ["кость"], "cs": ["hrací pomůcka ve tvaru mnohostěnu, jehož stěny nesou symbol a jehož vržením a zpozorováním"]}
+{"key": "trasa|f", "gender": "f", "en": ["route"], "ru_hint": [], "cs": ["soubor míst na povrchu a spojnic mezi nimi, odpovídající pohybu určitého objektu"]}
+{"key": "klinika|f", "gender": "f", "en": [], "ru_hint": ["клиника"], "cs": ["zdravotnické zařízení specializované na určitý lékařský obor"]}
+{"key": "hala|f", "gender": "f", "en": ["hall"], "ru_hint": [], "cs": ["velká vstupní místnost v domě resp. bytu"]}
+{"key": "link|mi", "gender": "mi", "en": ["link, hyperlink"], "ru_hint": [], "cs": []}
+{"key": "poprava|f", "gender": "f", "en": ["execution (putting to death)"], "ru_hint": ["казнь"], "cs": ["akt vykonání trestu smrti"]}
+{"key": "sklenice|f", "gender": "f", "en": ["glass (drinking vessel)", "glass jar"], "ru_hint": ["стакан"], "cs": ["nádoba k servírování nápojů, vyrobená ze skla"]}
+{"key": "deník|mi", "gender": "mi", "en": ["diary, journal", "journal, newspaper"], "ru_hint": ["ежедневная газета", "дневник"], "cs": ["periodikum vycházející denně"]}
+{"key": "debata|f", "gender": "f", "en": ["debate, discussion"], "ru_hint": ["дискуссия", "дебаты", "прения"], "cs": ["výměna názorů"]}
+{"key": "lítost|f", "gender": "f", "en": ["regret", "remorse, repentance (a feeling of regret or remorse for doing wrong)"], "ru_hint": [], "cs": ["zármutek vyvolaný dřívější událostí"]}
+{"key": "ošetřovna|f", "gender": "f", "en": ["first-aid station, infirmary, treatment room"], "ru_hint": [], "cs": ["zdravotnické zařízení určené k ošetřování méně závažných úrazů a nemocí, často jako součás"]}
+{"key": "vajíčko|n", "gender": "n", "en": ["ovum", "tuck (A tied, forward-lean position, in which a skier squats, used for fast downhill runs."], "ru_hint": [], "cs": ["jednobuněčný zárodek, z nějž může vzniknout nový jedinec"]}
+{"key": "rostlina|f", "gender": "f", "en": ["plant"], "ru_hint": ["растение"], "cs": ["organismus, zpravidla s listy a květy schopný fotosyntézy, získávající výživu z půdy nebo "]}
+{"key": "kravina|f", "gender": "f", "en": ["bullshit (nonsense)", "cowhide, cowskin"], "ru_hint": [], "cs": ["kravská kůže"]}
+{"key": "lež|f", "gender": "f", "en": ["lie (not a truth)"], "ru_hint": ["ложь", "неправда", "враньё"], "cs": ["tvrzení, které vědomě či úmyslně neodpovídá skutečnosti"]}
+{"key": "touha|f", "gender": "f", "en": ["desire"], "ru_hint": [], "cs": ["(touha po + lokál) intenzivní, hluboké přání něčeho dosáhnout nebo něco mít"]}
+{"key": "zklamání|n", "gender": "n", "en": ["disappointment"], "ru_hint": [], "cs": ["pocit nespokojenosti, vyvolaný nesplněnými očekáváními"]}
+{"key": "fyzika|f", "gender": "f", "en": ["physics"], "ru_hint": ["физика"], "cs": ["věda zkoumající přírodní jevy a obecné zákony, kterými se tyto jevy řídí, zejména vlastnos"]}
+{"key": "infekce|f", "gender": "f", "en": ["infection"], "ru_hint": ["инфекция"], "cs": ["vniknutí choroboplodných zárodků do těla a jejich rozmnožení"]}
+{"key": "automat|mi", "gender": "mi", "en": ["automaton", "vending machine, automat", "gambling machine, slot machine, fruit machine"], "ru_hint": [], "cs": ["zařízení vykonávající autonomně určitou činnost"]}
+{"key": "koláček|mi", "gender": "mi", "en": [], "ru_hint": [], "cs": ["pečivo z jemného těsta a sladké náplně na povrchu ve tvaru malých okrouhlých koláčů"]}
+{"key": "konflikt|mi", "gender": "mi", "en": ["conflict"], "ru_hint": ["конфликт"], "cs": ["událost, při které dvě či více stran jsou ve vzájemné neshodě a útočí na sebe"]}
+{"key": "kolonie|f", "gender": "f", "en": ["colony"], "ru_hint": [], "cs": ["podrobené území"]}
+{"key": "motiv|mi", "gender": "mi", "en": ["motive (incentive to act)", "motif"], "ru_hint": [], "cs": ["pocit resp. názor pociťovaný jako důvod určitého jednání"]}
+{"key": "mariňák|ma", "gender": "ma", "en": ["sailor, seaman, mariner"], "ru_hint": [], "cs": []}
+{"key": "benzín|mi", "gender": "mi", "en": ["gasoline, petrol, benzine"], "ru_hint": [], "cs": ["kapalina ropného původu používaná hlavně jako palivo v zážehových spalovacích motorech"]}
+{"key": "obrazovka|f", "gender": "f", "en": ["screen (viewing area of electronic output devices)"], "ru_hint": ["экран"], "cs": ["technické zařízení pro zobrazování dvojrozměrného obrazu"]}
+{"key": "slyšení|n", "gender": "n", "en": ["hearing (public affairs)"], "ru_hint": [], "cs": []}
+{"key": "vlastnost|f", "gender": "f", "en": ["property (quality)", "quality (property)", "attribute"], "ru_hint": ["свойство", "качество", "качество, свойство", "способность"], "cs": ["podstatný znak věci nebo jevu"]}
+{"key": "červen|mi", "gender": "mi", "en": ["June"], "ru_hint": ["июнь"], "cs": ["šestý měsíc v roce"]}
+{"key": "spiknutí|n", "gender": "n", "en": ["conspiracy"], "ru_hint": ["заговор", "комплот"], "cs": ["tajná, skrývaná dohoda několika či více účastníků směřující ke společnému cíli, zpravidla "]}
+{"key": "paže|f", "gender": "f", "en": ["arm (portion of the upper limb)"], "ru_hint": ["рука"], "cs": ["lidská horní končetina"]}
+{"key": "poslání|n", "gender": "n", "en": ["mission"], "ru_hint": [], "cs": ["akce, kterou se předmět či informace vydávají na cestu k adresátovi"]}
+{"key": "vetřelec|ma", "gender": "ma", "en": ["intruder", "alien"], "ru_hint": [], "cs": ["kdo se vetřel"]}
+{"key": "vloupání|n", "gender": "n", "en": ["burglary"], "ru_hint": [], "cs": ["nedovolené, často násilné vniknutí do uzavřeného prostoru, spojené zpravidla s odcizením v"]}
+{"key": "ropa|f", "gender": "f", "en": ["petroleum (crude)"], "ru_hint": ["нефть"], "cs": ["hustá žlutohnědá až černá směs plynných, tekutých i tuhých látek pocházející zpod zemského"]}
+{"key": "Kanada|f", "gender": "f", "en": ["Canada (a country in North America)"], "ru_hint": ["Канада"], "cs": ["nejsevernější stát Ameriky"]}
+{"key": "vazba|f", "gender": "f", "en": ["bond", "bond (a specific pattern of bricklaying)", "coupling"], "ru_hint": [], "cs": ["příčinný vztah mezi entitami"]}
+{"key": "přistání|n", "gender": "n", "en": ["landing (coming to earth, as of an airplane)"], "ru_hint": ["приземление"], "cs": ["děj, při němž plavidlo dorazí blízko pevniny v místě určení"]}
+{"key": "farmář|ma", "gender": "ma", "en": ["farmer (a person who works the land or who keeps livestock, especially on a farm)"], "ru_hint": [], "cs": ["majitel nebo nájemce farmy"]}
+{"key": "víla|f", "gender": "f", "en": ["vila (Slavic mythology)", "fairy (mythical being)"], "ru_hint": [], "cs": ["nadpřirozená bytost, zpravidla v podobě krásné ženy"]}
+{"key": "vrstva|f", "gender": "f", "en": ["layer"], "ru_hint": ["слой", "пласт", "уровень", "класс"], "cs": ["předmět či jeho část vymezená dvěma navzájem blízko ležícími plochami"]}
+{"key": "sukně|f", "gender": "f", "en": ["skirt"], "ru_hint": ["юбка"], "cs": ["dolní část ženského oblečení, tvořená kusem látky obepínající boky"]}
+{"key": "útěk|mi", "gender": "mi", "en": ["flight (act of fleeing)", "escape"], "ru_hint": [], "cs": ["běh resp. rychlý pohyb pryč od určitého místa"]}
+{"key": "kavárna|f", "gender": "f", "en": ["café"], "ru_hint": [], "cs": ["veřejně přístupné restaurační zařízení nabízející kávu, další nápoje, popř. jiný sortiment"]}
+{"key": "talíř|mi", "gender": "mi", "en": ["plate (a serving dish)", "a thousand crowns (thousand units of Czech currency)"], "ru_hint": ["тарелка"], "cs": ["kuchyňská nádoba k servírování jídla"]}
+{"key": "koza|f", "gender": "f", "en": ["goat", "tit (woman's breast)", "sawhorse"], "ru_hint": ["коза", "сиська"], "cs": ["rod malých přežvýkavců; domácí zvíře chované pro mléko;"]}
+{"key": "kondom|mi", "gender": "mi", "en": ["condom"], "ru_hint": ["кондом"], "cs": ["ochranný a antikoncepční prostředek v podobě tenkého latexového návleku na penis"]}
+{"key": "celebrita|f", "gender": "f", "en": ["celebrity (famous person)"], "ru_hint": [], "cs": ["velmi známá osobnost, zejména mediálně"]}
+{"key": "huba|f", "gender": "f", "en": ["muzzle (the protruding part of many animal's head which includes nose, mouth and jaws)", "mouth (human mouth)"], "ru_hint": [], "cs": ["tlama zvířete"]}
+{"key": "nesmysl|mi", "gender": "mi", "en": ["nonsense (untrue statement)"], "ru_hint": ["ерунда"], "cs": ["něco, co nedává smysl; hloupost"]}
+{"key": "špion|ma", "gender": "ma", "en": ["spy"], "ru_hint": [], "cs": ["člověk mající za cíl získat utajované informace a předat je svému zaměstnavateli"]}
+{"key": "recept|mi", "gender": "mi", "en": ["recipe", "prescription (physician's written order)"], "ru_hint": [], "cs": ["návod na přípravu pokrmu nebo léku"]}
+{"key": "angličan|ma", "gender": "ma", "en": ["a goal with help of a goal post"], "ru_hint": [], "cs": []}
+{"key": "šatna|f", "gender": "f", "en": ["dressing room, changing room", "cloakroom (for leaving clothes temporarily)", "wardrobe (department in theater)"], "ru_hint": [], "cs": ["místnost určená k převlékání a ukládání šatstva"]}
+{"key": "maličkost|f", "gender": "f", "en": ["trifle, bagatelle (a detail or thing of little importance or worth)"], "ru_hint": [], "cs": ["vlastnost toho, co je maličké"]}
+{"key": "proud|mi", "gender": "mi", "en": ["current", "current"], "ru_hint": ["течение", "струя, поток", "перен. ручей"], "cs": ["směrový pohyb kapaliny, plynu či mnoha stejných objektů"]}
+{"key": "lednička|f", "gender": "f", "en": ["fridge"], "ru_hint": ["холодильник"], "cs": ["zařízení na uchovávání potravin při nízké teplotě (obvykle kolem 4 °C)"]}
+{"key": "rituál|mi", "gender": "mi", "en": ["ritual, rite"], "ru_hint": [], "cs": ["slavnostní obyčej, obřad"]}
+{"key": "luk|mi", "gender": "mi", "en": ["bow (weapon)"], "ru_hint": [], "cs": ["střelná zbraň skládající se z lučiště a tětivy"]}
+{"key": "rozvod|mi", "gender": "mi", "en": ["divorce (legal dissolution of a marriage)"], "ru_hint": [], "cs": ["soudní ukončení manželství"]}
+{"key": "bastard|mi", "gender": "mi", "en": [], "ru_hint": [], "cs": ["typ meče, který mohl být používán jednoručně i obouručně"]}
+{"key": "stodola|f", "gender": "f", "en": ["barn (building)"], "ru_hint": [], "cs": ["hospodářská budova sloužící k uskladnění některých zemědělských produktů, strojů apod."]}
+{"key": "kandidát|ma", "gender": "ma", "en": ["candidate"], "ru_hint": ["кандидат"], "cs": ["osoba ucházející se o určitou pozici či funkci"]}
+{"key": "ségra|f", "gender": "f", "en": ["sister"], "ru_hint": [], "cs": ["sestra (sourozenec)"]}
+{"key": "vir|mi", "gender": "mi", "en": ["alternative form of virus"], "ru_hint": [], "cs": ["struktura skládající se z jádra obsahujícího DNA nebo RNA, obklopeného bílkovinným obalem,"]}
+{"key": "pirát|ma", "gender": "ma", "en": ["pirate"], "ru_hint": [], "cs": ["námořní lupič; lupič přepádávající lodě, popř. loupící na pobřeží"]}
+{"key": "prezidentka|f", "gender": "f", "en": [], "ru_hint": [], "cs": ["hlava státu v republice (žena)"]}
+{"key": "zelenina|f", "gender": "f", "en": ["vegetable"], "ru_hint": ["овощ"], "cs": ["pěstované rostliny nepovažované za ovoce"]}
+{"key": "producent|ma", "gender": "ma", "en": ["producer", "producer"], "ru_hint": [], "cs": ["osoba resp. organizace zajišťující financování a úspěšné provedení určitého uměleckého pře"]}
+{"key": "útes|mi", "gender": "mi", "en": ["cliff", "reef"], "ru_hint": ["утёс, скала, риф"], "cs": ["vyvýšený skalnatý výběžek"]}
+{"key": "helikoptéra|f", "gender": "f", "en": ["helicopter"], "ru_hint": [], "cs": ["letadlo nadnášené vrtulí se svislou osou otáčení"]}
+{"key": "mlha|f", "gender": "f", "en": ["fog, mist"], "ru_hint": ["туман"], "cs": ["rozsáhlý hustý oblak drobných kapiček ve vzduchu snižující viditelnost"]}
+{"key": "pověst|f", "gender": "f", "en": ["legend (story)", "reputation", "fame"], "ru_hint": [], "cs": ["historický příběh, který je částečně založen na pravdě"]}
+{"key": "květen|mi", "gender": "mi", "en": ["May"], "ru_hint": ["май"], "cs": ["pátý měsíc v roce"]}
+{"key": "autor|ma", "gender": "ma", "en": ["author"], "ru_hint": ["автор"], "cs": ["osoba která vytvořila určité dílo či myšlenku nebo vyslovila výrok"]}
+{"key": "spěch|mi", "gender": "mi", "en": ["haste, hurry"], "ru_hint": [], "cs": ["postoj, kdy se někdo snaží postupovat rychle, aby co nejdříve dosáhl cíle"]}
+{"key": "veličenstvo|n", "gender": "n", "en": ["Majesty"], "ru_hint": [], "cs": []}
+{"key": "budoucno|n", "gender": "n", "en": ["future"], "ru_hint": ["будущее"], "cs": ["časové období, které teprve nastane"]}
+{"key": "mana|f", "gender": "f", "en": ["manna"], "ru_hint": [], "cs": ["bájný pokrm padající z nebe"]}
+{"key": "žíla|f", "gender": "f", "en": ["vein"], "ru_hint": ["вена", "жила", "прожилка"], "cs": ["céva vedoucí krev k srdci"]}
+{"key": "ubožák|ma", "gender": "ma", "en": ["poor man, wretch", "moral cripple"], "ru_hint": [], "cs": ["ten, kdo je ubohý, nešťastný, trpící"]}
+{"key": "magor|ma", "gender": "ma", "en": ["fool"], "ru_hint": [], "cs": ["blázen"]}
+{"key": "profesionál|ma", "gender": "ma", "en": ["professional (a person who earns his living from a specified activity)"], "ru_hint": [], "cs": ["(zejména zkušený) člověk školený pro určitou činnost"]}
+{"key": "tragédie|f", "gender": "f", "en": ["tragedy"], "ru_hint": ["трагедия", "театр. трагедия", "перен. трагедия (беда, несчастье)"], "cs": ["divadelní hra s nesmiřitelným konfliktem a truchlivým koncem"]}
+{"key": "úprava|f", "gender": "f", "en": ["modification"], "ru_hint": [], "cs": ["malá, nikoliv zásadní, změna vlastností či stavu entity"]}
+{"key": "dvojče|n", "gender": "n", "en": ["twin"], "ru_hint": ["близнец", "двойняшка"], "cs": ["jedno ze dvou dětí sdílejících dělohu a narozených při jednom porodu"]}
+{"key": "žák|ma", "gender": "ma", "en": ["pupil (in school)", "disciple"], "ru_hint": ["ученик", "ученик, школьник"], "cs": ["chlapec či muž, který od někoho systematicky získává znalosti"]}
+{"key": "příchod|mi", "gender": "mi", "en": ["coming, arrival"], "ru_hint": [], "cs": ["událost při které někdo přijde na určité místo"]}
+{"key": "litr|mi", "gender": "mi", "en": ["liter (US), litre (UK)", "a thousand crowns (Czech currency)"], "ru_hint": ["литр"], "cs": []}
+{"key": "řetěz|mi", "gender": "mi", "en": ["chain (of rings or links)"], "ru_hint": ["цепь"], "cs": ["předmět sloužící pro upevňování či přenos síly, tvořený navzájem spojenými pevnými články"]}
+{"key": "tygr|ma", "gender": "ma", "en": ["tiger"], "ru_hint": ["тигр"], "cs": ["velká kočkovitá šelma s typickými tmavými pruhy po těle"]}
+{"key": "krabička|f", "gender": "f", "en": [], "ru_hint": ["коробочка"], "cs": ["krabice"]}
+{"key": "ocas|mi", "gender": "mi", "en": ["tail", "penis"], "ru_hint": ["хвост"], "cs": ["výrůstek některých živočichů na zadním konci těla, pokračování páteře"]}
+{"key": "pozadí|n", "gender": "n", "en": ["background (part of picture)", "background (relevant information)"], "ru_hint": [], "cs": ["část prostoru vzdálená od pozorovatele více než jiné blízké objekty"]}
+{"key": "struktura|f", "gender": "f", "en": ["structure"], "ru_hint": ["структура"], "cs": ["způsob uspořádání resp. vlastnosti celku na úrovni jeho složek"]}
+{"key": "představivost|f", "gender": "f", "en": ["imagination"], "ru_hint": [], "cs": ["schopnost něco si představit"]}
+{"key": "dobytek|mi", "gender": "mi", "en": ["livestock, cattle"], "ru_hint": ["с.-х. скотина, скот"], "cs": ["hospodářské zvířectvo (chované zpravidla pro maso, mléko aj.)"]}
+{"key": "mříž|f", "gender": "f", "en": ["latticework", "lattice"], "ru_hint": ["решётка"], "cs": ["železná konstrukce vymezující určitý prostor"]}
+{"key": "sekretářka|f", "gender": "f", "en": ["secretary (person who handles general clerical work)"], "ru_hint": [], "cs": ["žena, jejíž náplní práce je poskytování administrativní podpory svému nadřízenému a plnění"]}
+{"key": "dědictví|n", "gender": "n", "en": ["heritage"], "ru_hint": [], "cs": ["hmotné i nehmotné statky, které zůstanou po zemřelé osobě"]}
+{"key": "finance|f", "gender": "f", "en": ["finances"], "ru_hint": [], "cs": ["peněžní prostředky"]}
+{"key": "zodpovědnost|f", "gender": "f", "en": ["responsibility"], "ru_hint": [], "cs": ["(zodpovědnost vůči + dativ) postoj jednotlivce, vycházející z morálních principů, že by se"]}
+{"key": "úhel|mi", "gender": "mi", "en": ["angle (figure formed by two rays)"], "ru_hint": ["угол"], "cs": ["část roviny vymezená dvěma polopřímkami se společným počátkem"]}
+{"key": "slabost|f", "gender": "f", "en": ["weakness"], "ru_hint": ["слабость"], "cs": ["nízká schopnost překonávat určitou zátěž"]}
+{"key": "číšník|ma", "gender": "ma", "en": ["waiter (male attendant who serves customers in a restaurant, cafe or similar)", "cupbearer"], "ru_hint": ["официант"], "cs": ["osoba obsluhující v restauraci u stolu"]}
+{"key": "asistentka|f", "gender": "f", "en": ["female assistant (a person who assists or helps someone else)"], "ru_hint": [], "cs": ["žena, která někomu pomáhá"]}
+{"key": "popis|mi", "gender": "mi", "en": ["description"], "ru_hint": ["описание"], "cs": ["(popis + genitiv nebo bez vazby) seznam vlastností určité entity"]}
+{"key": "vojsko|n", "gender": "n", "en": ["army"], "ru_hint": ["армия"], "cs": ["ozbrojená organizace schopná bojovat zbraněmi o území"]}
+{"key": "ponětí|n", "gender": "n", "en": ["acquaintance, knowledge, understanding, clue, idea"], "ru_hint": [], "cs": ["(ponětí o něčem) dílčí povědomí, základní znalosti"]}
+{"key": "deka|f", "gender": "f", "en": ["blanket (cloth)", "mullet (hairstyle)"], "ru_hint": [], "cs": ["druh pokrývky"]}
+{"key": "list|mi", "gender": "mi", "en": ["leaf (green and flat organ of vegetative plants)", "letter (written message)", "sheet (sheet of paper)"], "ru_hint": [], "cs": ["zelený plochý útvar na rostlině, ve kterém probíhá fotosyntéza"]}
+{"key": "tekutina|f", "gender": "f", "en": ["fluid, liquid"], "ru_hint": ["жидкость"], "cs": ["látka, která teče a nemá vlastní tvar"]}
+{"key": "cent|mi", "gender": "mi", "en": [], "ru_hint": [], "cs": ["měnová jednotka rovnající se setině dolaru"]}
+{"key": "vyšetřovatel|ma", "gender": "ma", "en": ["investigator"], "ru_hint": [], "cs": ["někdo, kdo vyšetřuje"]}
+{"key": "sousedství|n", "gender": "n", "en": ["neighbourhood (UK), neighborhood (US)"], "ru_hint": [], "cs": ["bezprostřední okolí"]}
+{"key": "prádlo|n", "gender": "n", "en": ["laundry (things to be laundered)"], "ru_hint": [], "cs": ["výrobky ze tkanin, které se perou"]}
+{"key": "vesta|f", "gender": "f", "en": ["vest (US), waistcoat (UK)"], "ru_hint": [], "cs": ["svrchní oděv bez rukávů"]}
+{"key": "padák|mi", "gender": "mi", "en": ["parachute", "firing (the dismissal of someone from a job)"], "ru_hint": ["парашють"], "cs": ["pomůcka, tvořená vrchlíkem z textilie, určená pro zpomalení volného pádu osob či předmětů"]}
+{"key": "soupeř|ma", "gender": "ma", "en": ["rival"], "ru_hint": [], "cs": ["osoba, proti které daná osoba bojuje"]}
+{"key": "šéfka|f", "gender": "f", "en": ["female boss"], "ru_hint": [], "cs": ["vedoucí pracovnice, nadřízená"]}
+{"key": "trojka|f", "gender": "f", "en": ["three (digit or figure)"], "ru_hint": ["тройка"], "cs": ["číslice 3"]}
+{"key": "víkend|mi", "gender": "mi", "en": ["weekend"], "ru_hint": [], "cs": ["sobota a neděle"]}
+{"key": "lázeň|f", "gender": "f", "en": ["bath"], "ru_hint": [], "cs": ["kapalina určená pro vnoření osob či určitých objektů"]}
+{"key": "překážka|f", "gender": "f", "en": ["obstacle", "impediment, hindrance", "hazard"], "ru_hint": ["препятствие", "барьер"], "cs": ["předmět (či jiná entita), který vadí v pohybu či postupu, stojí v cestě"]}
+{"key": "earl|ma", "gender": "ma", "en": [], "ru_hint": [], "cs": ["příslušník britské šlechty třetího stupně, nižší než markýz a vyšší nežli vikomt; ekvivale"]}
+{"key": "stylus|mi", "gender": "mi", "en": ["stylus (small plastic stick used as a pen for writing on the touch sensitive screen of an ", "stylus (instrument for writing on wax tablets)", "pedicel"], "ru_hint": [], "cs": []}
+{"key": "oceán|mi", "gender": "mi", "en": ["ocean"], "ru_hint": ["океан"], "cs": ["velká vodní masa ležící mezi pevninami"]}
+{"key": "váha|f", "gender": "f", "en": ["weight", "scale, scales, weighing scale"], "ru_hint": ["вес", "весы"], "cs": ["velikost gravitační síly, působící na určitý objekt"]}
+{"key": "ret|mi", "gender": "mi", "en": ["lip"], "ru_hint": ["губа"], "cs": ["orgán zakončující ústní dutinu člověka a některých savců"]}
+{"key": "plakát|mi", "gender": "mi", "en": ["poster, bill (advertisement to be posted on a pole or wall)", "poster (picture of celebrity etc., to be posted on a wall)"], "ru_hint": [], "cs": ["rozměrné veřejně vyvěšené upozornění sloužící k reklamě nebo ozdobě"]}
+{"key": "senzor|mi", "gender": "mi", "en": ["sensor"], "ru_hint": ["датчик"], "cs": ["zařízení, které měří určitou technickou či fyzikální veličinu a převádí ji na elektrický s"]}
+{"key": "škoda|f", "gender": "f", "en": ["pity, shame", "harm, damage"], "ru_hint": [], "cs": ["újma na majetku (rozdíl v hodnotě majetku před a po vzniku škodné události)"]}
+{"key": "slanina|f", "gender": "f", "en": ["bacon"], "ru_hint": [], "cs": ["nasolené a vyuzené vepřové sádlo, často prorostlé masem"]}
+{"key": "stařík|ma", "gender": "ma", "en": ["old man"], "ru_hint": [], "cs": ["starý muž"]}
+{"key": "tělocvična|f", "gender": "f", "en": ["gym, gymnasium (sporting facility specialized for exercise (but not for weightlifting))"], "ru_hint": ["гимнастический зал", "тренажёрный зал", "качалка"], "cs": ["místnost resp. budova určená pro cvičení resp. provozování sportu"]}
+{"key": "miláček|ma", "gender": "ma", "en": ["darling, sweetheart"], "ru_hint": [], "cs": ["osoba citově velmi blízká"]}
+{"key": "provaz|mi", "gender": "mi", "en": ["rope, cord", "the splits"], "ru_hint": [], "cs": ["dlouhý, tenký a ohebný předmět vyrobený spletením mnoha vláken"]}
+{"key": "kletba|f", "gender": "f", "en": ["curse (supernatural detriment)"], "ru_hint": ["проклятие"], "cs": ["verbální seslání zla na jinou osobu"]}
+{"key": "odplata|f", "gender": "f", "en": ["retribution", "revenge, payback"], "ru_hint": [], "cs": []}
+{"key": "říjen|mi", "gender": "mi", "en": ["October"], "ru_hint": ["октябрь"], "cs": ["desátý měsíc v roce"]}
+{"key": "hnutí|n", "gender": "n", "en": ["movement (social)"], "ru_hint": [], "cs": ["změna polohy"]}
+{"key": "zítřek|mi", "gender": "mi", "en": ["tomorrow"], "ru_hint": [], "cs": ["(jen singulár) den následující po daném dni"]}
+{"key": "sport|mi", "gender": "mi", "en": ["sport"], "ru_hint": [], "cs": ["pohybová aktivita s určitými pravidly, vykonávaná pro potěšení či za účelem udržení, resp."]}
+{"key": "sleva|f", "gender": "f", "en": ["discount (reduction in price)"], "ru_hint": ["скидка"], "cs": ["snížení ceny"]}
+{"key": "jak|ma", "gender": "ma", "en": ["yak (mammal)"], "ru_hint": ["як", "зоол. як"], "cs": ["tibetský horský skot s dlouhou srstí, často ochočený"]}
+{"key": "porážka|f", "gender": "f", "en": ["defeat"], "ru_hint": ["разгром", "поражение", "убой"], "cs": ["výsledek zápasu pro toho, kdo podlehne svým soupeřům"]}
+{"key": "pocta|f", "gender": "f", "en": [], "ru_hint": [], "cs": ["projev úcty"]}
+{"key": "křeslo|n", "gender": "n", "en": ["armchair"], "ru_hint": [], "cs": ["typ sedacího nábytku s opěradly"]}
+{"key": "steak|mi", "gender": "mi", "en": ["steak"], "ru_hint": [], "cs": ["rychle upečený plátek masa"]}
+{"key": "návštěvník|ma", "gender": "ma", "en": ["visitor"], "ru_hint": ["гость", "посетитель"], "cs": ["osoba, která je někde na návštěvě"]}
+{"key": "přestávka|f", "gender": "f", "en": ["break, pause"], "ru_hint": ["пауза", "перерыв", "перемена"], "cs": ["doba, kdy něco je přerušeno; přechodné opuštění, vynechání činnosti"]}
+{"key": "kino|n", "gender": "n", "en": ["cinema"], "ru_hint": ["кинотеатр"], "cs": ["místo určené k hromadnému sledování filmových představení"]}
+{"key": "morálka|f", "gender": "f", "en": ["morals, morality", "morale"], "ru_hint": [], "cs": ["soubor pravidel určité skupiny stanovující, co je dobré a co špatné"]}
+{"key": "Vietnam|mi", "gender": "mi", "en": ["Vietnam (a country in Southeast Asia)"], "ru_hint": ["Вьетнам"], "cs": ["stát v jihovýchodní Asii"]}
+{"key": "fyzik|ma", "gender": "ma", "en": ["physicist", "physician"], "ru_hint": ["физик"], "cs": ["vědec, odborník v oblasti fyziky"]}
+{"key": "úmrtí|n", "gender": "n", "en": ["death"], "ru_hint": ["смерть"], "cs": ["smrt"]}
+{"key": "studentka|f", "gender": "f", "en": ["student"], "ru_hint": ["студентка"], "cs": ["dívka či žena, která studuje střední či vysokou školu"]}
+{"key": "rebel|ma", "gender": "ma", "en": ["rebel"], "ru_hint": [], "cs": ["ozbrojenec prosazující zájmy určité nevolené skupiny na území vlastního státu"]}
+{"key": "sada|f", "gender": "f", "en": ["set (collection of similar things)", "set"], "ru_hint": [], "cs": ["soubor různých předmětů, určený k nějakému účelu"]}
+{"key": "záloha|f", "gender": "f", "en": ["advance (amount of money)", "backup (reserve, substitute)", "backup"], "ru_hint": ["засада"], "cs": ["skupina objektů připravených pro případ neobvyklé potřeby"]}
+{"key": "loutka|f", "gender": "f", "en": ["puppet (for theater)"], "ru_hint": [], "cs": ["objekt v podobě lidské nebo zvířecí postavy, jejíž pohyby aktivně ovládá nějaká osoba"]}
+{"key": "kytka|f", "gender": "f", "en": ["flower (a plant that bears flowers, especially a plant that is small and lacks wood)", "bouquet"], "ru_hint": [], "cs": ["bylina"]}
+{"key": "máslo|n", "gender": "n", "en": ["butter (foodstuff)"], "ru_hint": ["масло"], "cs": ["jedlý živočišný tuk vyráběný stloukáním smetany"]}
+{"key": "kokain|mi", "gender": "mi", "en": ["cocaine"], "ru_hint": ["кокаин"], "cs": ["alkaloid z rostliny koka užívaný jako lék i droga"]}
+{"key": "džungle|f", "gender": "f", "en": ["jungle"], "ru_hint": ["джунгли"], "cs": ["těžko prostupné porosty stromů, keřů a travin v tropických krajinách"]}
+{"key": "rito|n", "gender": "n", "en": [], "ru_hint": [], "cs": ["(placená) jízda taxíkem; dříve též drožkou"]}
+{"key": "obvod|mi", "gender": "mi", "en": ["circumference (length)", "perimeter", "circuit (electrical circuit)"], "ru_hint": ["периметр", "схема", "цепь"], "cs": ["část rovinného předmětu poblíž okraje"]}
+{"key": "pláč|mi", "gender": "mi", "en": ["weeping, crying"], "ru_hint": [], "cs": ["projev silného citového pohnutí (nebo reakce na bolest) doprovázený slzami, popřípadě i ná"]}
+{"key": "průzkum|mi", "gender": "mi", "en": ["exploration", "research", "survey"], "ru_hint": [], "cs": ["podrobné zjišťování skutečností, zvláště na více místech"]}
+{"key": "dovednost|f", "gender": "f", "en": ["skill, prowess, proficiency", "ability (also figurative)"], "ru_hint": [], "cs": ["schopnost v určitém oboru odvést kvalitní práci"]}
+{"key": "sanitka|f", "gender": "f", "en": ["ambulance (emergency vehicle)"], "ru_hint": ["скорая помощь", "скорая", "неотложка"], "cs": ["automobil, vybavený pro převoz pacientů a pro poskytování první pomoci"]}
+{"key": "strop|mi", "gender": "mi", "en": ["ceiling"], "ru_hint": [], "cs": ["horní stěna místnosti nebo jiného uzavřeného prostoru"]}
+{"key": "chrám|mi", "gender": "mi", "en": ["temple (place of worship)"], "ru_hint": ["храм"], "cs": ["stavba, ve které se konají náboženské obřady"]}
+{"key": "ovoce|n", "gender": "n", "en": ["fruit"], "ru_hint": ["фрукт", "мн. ч. фрукты", "перен. плоды"], "cs": ["jedlé plody, plodenství nebo semena víceletých semenných rostlin, nejčastěji dřevin"]}
+{"key": "plyn|mi", "gender": "mi", "en": ["gas (state of matter)", "gas (fuel)", "gas pedal"], "ru_hint": ["газ"], "cs": ["snadno stlačitelná látka nestálého tvaru, jejíž objem je dán objemem nádoby"]}
+{"key": "náruč|f", "gender": "f", "en": [], "ru_hint": [], "cs": ["rozpřažené paže připravené k objetí"]}
+{"key": "rosa|f", "gender": "f", "en": ["dew"], "ru_hint": ["роса"], "cs": ["malé vodní kapky vznikající kondenzací vlhkosti vzduchu ve volném terénu"]}
+{"key": "krajina|f", "gender": "f", "en": ["landscape, scenery", "region, area", "landscape (painting)"], "ru_hint": ["местность", "пейзаж", "край, страна"], "cs": ["území se zřetelem k přírodnímu utváření"]}
+{"key": "poplatek|mi", "gender": "mi", "en": ["fee"], "ru_hint": [], "cs": ["peněžní částka za určitou službu"]}
+{"key": "kořist|f", "gender": "f", "en": ["prey", "plunder, spoil"], "ru_hint": ["добыча", "трофей"], "cs": ["objekt získaný díky použití násilí či lsti"]}
+{"key": "kabel|mi", "gender": "mi", "en": ["cable"], "ru_hint": ["кабель"], "cs": ["izolovaný vodič nebo více jednotlivě izolovaných vodičů uvnitř společného pláště"]}
+{"key": "ironie|f", "gender": "f", "en": ["irony"], "ru_hint": ["ирония"], "cs": ["výrok nebo výroky vyjadřující opak jejich skutečného významu používané při vtipkování nebo"]}
+{"key": "koktejl|mi", "gender": "mi", "en": ["cocktail", "milkshake"], "ru_hint": [], "cs": ["alkoholický nápoj připravený smícháním více druhů lihovin"]}
+{"key": "cela|f", "gender": "f", "en": ["cell (room in a prison for containing inmates)"], "ru_hint": [], "cs": ["malá místnost s prostým zařízením, určená k ubytování vězňů resp. mnichů"]}
+{"key": "dobro|n", "gender": "n", "en": ["good"], "ru_hint": [], "cs": ["filosofický pojem – opak zla"]}
+{"key": "formulář|mi", "gender": "mi", "en": ["form (document to be filled)"], "ru_hint": [], "cs": ["listinný dokument, ve kterém je předtištěn text a další pomocné grafické údaje"]}
+{"key": "centrála|f", "gender": "f", "en": ["headquarters (the center of an organization's operations or administration)"], "ru_hint": [], "cs": []}
+{"key": "vína|f", "gender": "f", "en": [], "ru_hint": [], "cs": ["indický hudební nástroj"]}
+{"key": "sad|mi", "gender": "mi", "en": ["orchard"], "ru_hint": ["сад"], "cs": ["zahrada nebo pozemek s vysázenými ovocnými nebo okrasnými stromy nebo keři"]}
+{"key": "šampión|ma", "gender": "ma", "en": ["a champion (in a competition)"], "ru_hint": [], "cs": []}
+{"key": "půjčka|f", "gender": "f", "en": ["loan"], "ru_hint": ["ссуда", "заем"], "cs": ["akt, děj spočívající v tom, že někdo někomu něco půjčil/půjčí"]}
+{"key": "foťák|mi", "gender": "mi", "en": ["camera (for still images)"], "ru_hint": [], "cs": ["zařízení sloužící k pořizování a zaznamenání fotografií"]}
+{"key": "gangster|ma", "gender": "ma", "en": ["gangster"], "ru_hint": [], "cs": []}
+{"key": "teplota|f", "gender": "f", "en": ["temperature (measure of cold or heat)", "low-grade fever, temperature (elevated body temperature)"], "ru_hint": ["температура", "жар"], "cs": ["veličina odpovídající energii vnitřního pohybu částic látky, kterou hmota může předat chla"]}
+{"key": "trouba|f", "gender": "f", "en": ["oven", "pipe (hollow tube)"], "ru_hint": [], "cs": ["uzavřený prostor s vytápěním, určený pro přípravu jídla"]}
+{"key": "charita|f", "gender": "f", "en": ["charity (organization)"], "ru_hint": [], "cs": ["láska k bližnímu, dobročinnost, lidumilnost"]}
+{"key": "zkáza|f", "gender": "f", "en": ["destruction"], "ru_hint": [], "cs": ["zničení, pohroma, škoda velkého rozsahu"]}
+{"key": "cukr|mi", "gender": "mi", "en": ["sugar"], "ru_hint": ["сахар"], "cs": ["sladidlo z cukrové řepy"]}
+{"key": "duben|mi", "gender": "mi", "en": ["April"], "ru_hint": ["апрель"], "cs": ["čtvrtý měsíc v roce"]}
+{"key": "líbánky|f", "gender": "f", "en": ["honeymoon (period after marriage)"], "ru_hint": [], "cs": ["období po svatbě"]}
+{"key": "poloha|f", "gender": "f", "en": ["location, position", "position (arrangement of body)"], "ru_hint": [], "cs": ["vzájemné umístění a orientace jednotlivých částí souvislého celku"]}
+{"key": "náboj|mi", "gender": "mi", "en": ["cartridge (firearms)", "charge (physics)", "hub (of a wheel)"], "ru_hint": ["заряд", "патрон", "втулка"], "cs": ["vlastnost hmoty, vytvářející elektrické a magnetické jevy"]}
+{"key": "vládce|ma", "gender": "ma", "en": ["ruler (monarch)"], "ru_hint": ["правитель"], "cs": ["ten, kdo vládne, zpravidla ve státě"]}
+{"key": "vévoda|ma", "gender": "ma", "en": ["duke"], "ru_hint": ["герцог"], "cs": ["panovnický titul"]}
+{"key": "výmluva|f", "gender": "f", "en": ["excuse"], "ru_hint": [], "cs": ["vymyšlený důvod"]}
+{"key": "zeď|f", "gender": "f", "en": ["wall (in a building, around a city)"], "ru_hint": ["стена", "стена, стенка", "забор, ограда"], "cs": ["pevná konstrukce se svislou plochou, zabraňující pohybu z jedné strany na druhou"]}
+{"key": "předpoklad|mi", "gender": "mi", "en": ["assumption, supposition", "premise"], "ru_hint": [], "cs": ["nutná či důležitá podmínka existence resp. realizace něčeho"]}
+{"key": "těhotenství|n", "gender": "n", "en": ["pregnancy"], "ru_hint": ["беременность"], "cs": ["období začínající početím dítěte a končící porodem či potratem"]}
+{"key": "závislost|f", "gender": "f", "en": ["dependence", "addiction"], "ru_hint": [], "cs": ["stav, kdy má člověk nebo zvíře fyzickou nebo psychickou potřebu něco konkrétního konat neb"]}
+{"key": "věrnost|f", "gender": "f", "en": ["faithfulness"], "ru_hint": [], "cs": ["vlastnost toho, kdo je věrný nebo co je věrné"]}
+{"key": "olej|mi", "gender": "mi", "en": ["oil"], "ru_hint": ["масло"], "cs": ["jedlý tuk v kapalném skupenství nemísitelný s vodou používaná v teplé i studené kuchyni"]}
+{"key": "mafie|f", "gender": "f", "en": ["the Mafia"], "ru_hint": ["мафия"], "cs": ["tajná společnost vzniklá v polovině 19. století na Sicílii"]}
+{"key": "čaj|mi", "gender": "mi", "en": ["tea (the dried leaves or buds of the tea plant, Camellia sinensis)", "tea (the drink made by infusing these dried leaves or buds in hot water)", "tea (a variety of the tea plant)"], "ru_hint": ["чай"], "cs": ["nápoj připravovaný louhováním původně lístků čajovníku čínského, dnes i jiných bylin, v ho"]}
+{"key": "balík|mi", "gender": "mi", "en": ["parcel, package", "hick", "bundle (package wrapped or tied up for carrying)"], "ru_hint": [], "cs": ["zabalené nebo svázané věci uzpůsobené k snazšímu přenášení"]}
+{"key": "četa|f", "gender": "f", "en": ["a platoon", "a squad, team, gang, crew"], "ru_hint": [], "cs": ["vojenská jednotka zahrnující několik desítek mužů"]}
+{"key": "pozvánka|f", "gender": "f", "en": ["invitation, invitation card"], "ru_hint": ["приглашение"], "cs": ["písemné sdělení, vyjadřující pozvání"]}
+{"key": "býk|ma", "gender": "ma", "en": ["bull"], "ru_hint": ["бык"], "cs": ["samec tura domácího"]}
+{"key": "prvek|mi", "gender": "mi", "en": ["element", "element"], "ru_hint": ["элемент", "компонент", "деталь", "элемент, компонент, деталь"], "cs": ["nejjednodušší, základní část celku"]}

@@ -4,6 +4,7 @@ import { isVocPrep, vocalize, type VocPrep } from './vocalize';
 import { capitalize } from './normalize';
 import { CASES, GENDERS, cellKey, isGender, isVzor } from './cases';
 import type { Dictionary } from './dictionary';
+import { fitsTier, nounTier } from './vocab';
 
 // ---------------------------------------------------------------- tokens
 
@@ -124,46 +125,68 @@ export function buildTemplateSet(file: TemplatesFile): TemplateSet {
 export interface SlotFilterOptions {
   /** 0 / undefined = no limit */
   maxRank?: number;
+  /** highest vocabulary tier (vocab.ts); 0 / undefined = no limit. Like maxRank, not applied to `include` */
+  maxTier?: number;
   includeIrregular?: boolean;
 }
 
+/** maxTier applied to words that came through `slot.sets` when the slot does not set its own. */
+export const DEFAULT_SET_MAX_TIER = 2;
+
 /**
- * Slot filter (SPEC §5.3.4 + `sets` extension):
- * the word fits if it is in `include` OR matches the semantic selectors (`tagsAny` / `sets`; any of them),
- * AND it is not excluded and passes gender / vzor / locPrep / number / irregular constraints.
- * Words matched only through tags/sets additionally obey `tagsNone` and the rank limits;
- * explicitly included words ignore the global rank limit (see docs/DECISIONS.md).
+ * Slot filter (SPEC §5.3.4; reference implementation: scripts/validate-templates.mjs `candidates`):
+ *  - a word listed in `include` fits regardless of gender / tags / vzor / locPrep;
+ *  - else, if `sets` is given: the word must share a class with the slot, have tier ≤ `maxTier`
+ *    (default DEFAULT_SET_MAX_TIER) and pass gender / vzor / locPrep / tagsAny;
+ *  - else, if only `include` is given: nothing else fits;
+ *  - else: gender / tagsAny / vzor / locPrep.
+ * Then for every word: tagsNone, exclude, slot.maxRank, non-empty cell (and `only`).
+ * Session options (global rank / tier limits, irregular) apply to words not explicitly included
+ * (docs/DECISIONS.md §7–8).
  */
 export function nounFitsSlot(t: Template, noun: Noun, opts: SlotFilterOptions = {}): boolean {
   const s = t.slot ?? {};
   const cell = noun.forms[t.number]?.[t.case - 1];
-  if (!cell || cell.length === 0) return false;
+  if (!cell || cell.length === 0 || !cell[0]) return false;
   if (noun.only && noun.only !== t.number) return false;
-  if (opts.includeIrregular === false && noun.irregular) return false;
-  if (s.exclude && s.exclude.includes(noun.lemma)) return false;
-  if (s.gender && !s.gender.includes(noun.gender)) return false;
-  if (s.vzor && !s.vzor.includes(noun.vzor)) return false;
-  if (s.locPrep && (noun.locPrep ?? 'v') !== s.locPrep) return false;
-
-  const hasInclude = !!s.include && s.include.length > 0;
-  const hasTags = !!s.tagsAny && s.tagsAny.length > 0;
-  const hasSets = !!s.sets && s.sets.length > 0;
-  if (hasInclude && s.include!.includes(noun.lemma)) {
-    return !(s.maxRank && noun.rank > s.maxRank);
-  }
-  if (hasInclude && !hasTags && !hasSets) return false;
-  if (hasTags || hasSets) {
-    const byTag = hasTags && s.tagsAny!.some((x) => noun.tags.includes(x));
-    const bySet = hasSets && !!noun.sets && s.sets!.some((x) => noun.sets!.includes(x));
-    if (!byTag && !bySet) return false;
+  const included = !!s.include && s.include.includes(noun.lemma);
+  const basic = () =>
+    (!s.gender || s.gender.includes(noun.gender)) &&
+    (!s.tagsAny || s.tagsAny.some((x) => noun.tags.includes(x))) &&
+    (!s.vzor || s.vzor.includes(noun.vzor)) &&
+    (!s.locPrep || (noun.locPrep ?? 'v') === s.locPrep);
+  if (!included) {
+    if (s.sets && s.sets.length) {
+      if (!noun.sets || !s.sets.some((x) => noun.sets!.includes(x))) return false;
+      if (nounTier(noun) > (s.maxTier ?? DEFAULT_SET_MAX_TIER)) return false;
+      if (!basic()) return false;
+    } else if (s.include && s.include.length) return false;
+    else if (!basic()) return false;
+    if (opts.includeIrregular === false && noun.irregular) return false;
+    if (opts.maxRank && noun.rank > opts.maxRank) return false;
+    if (!fitsTier(noun, opts.maxTier)) return false;
   }
   if (s.tagsNone && s.tagsNone.some((x) => noun.tags.includes(x))) return false;
-  const limits = [s.maxRank, opts.maxRank].filter((x): x is number => !!x && x > 0);
-  if (limits.length && noun.rank > Math.min(...limits)) return false;
+  if (s.exclude && s.exclude.includes(noun.lemma)) return false;
+  if (s.maxRank && noun.rank > s.maxRank) return false;
   return true;
 }
 
+const candCache = new WeakMap<Dictionary, WeakMap<Template, Map<string, Noun[]>>>();
+
+/** Words fitting a slot; cached per (dictionary, template, options) — sets-slots scan the whole dictionary. */
 export function slotCandidates(t: Template, dict: Dictionary, opts: SlotFilterOptions = {}): Noun[] {
+  let byT = candCache.get(dict);
+  if (!byT) candCache.set(dict, (byT = new WeakMap()));
+  let byOpts = byT.get(t);
+  if (!byOpts) byT.set(t, (byOpts = new Map()));
+  const key = `${opts.maxRank ?? 0}|${opts.maxTier ?? 0}|${opts.includeIrregular ?? ''}`;
+  let r = byOpts.get(key);
+  if (!r) byOpts.set(key, (r = computeSlotCandidates(t, dict, opts)));
+  return r;
+}
+
+function computeSlotCandidates(t: Template, dict: Dictionary, opts: SlotFilterOptions): Noun[] {
   const s = t.slot ?? {};
   const hasSel = (s.include?.length ?? 0) + (s.tagsAny?.length ?? 0) + (s.sets?.length ?? 0) > 0;
   let pool: Iterable<Noun> = dict.nouns;

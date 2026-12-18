@@ -1,0 +1,358 @@
+{
+ "_comment": "Hand-built entries for words missing or filtered out in the kaikki dumps. Cells: Nom Gen Dat Acc Voc Loc Ins, variants joined by '/'. Skipped if the lemma|gender is already built from the dumps.",
+ "extra": [
+  {
+   "lemma": "chleba",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "хлеб",
+   "tags": [
+    "food"
+   ],
+   "sg": "chleba chleba chlebu chleba chleba chlebu chlebem",
+   "pl": "",
+   "irregular": true,
+   "only": "sg"
+  },
+  {
+   "lemma": "bramborák",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "картофельный драник",
+   "tags": [
+    "food"
+   ],
+   "sg": "bramborák bramboráku bramboráku bramborák bramboráku bramboráku bramborákem",
+   "pl": "bramboráky bramboráků bramborákům bramboráky bramboráky bramborácích/bramborákách bramboráky",
+   "irregular": false
+  },
+  {
+   "lemma": "hrášek",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "горошек",
+   "tags": [
+    "food"
+   ],
+   "sg": "hrášek hrášku hrášku hrášek hrášku hrášku hráškem",
+   "pl": "",
+   "irregular": false,
+   "only": "sg"
+  },
+  {
+   "lemma": "kartáček",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "щётка",
+   "tags": [
+    "tool"
+   ],
+   "sg": "kartáček kartáčku kartáčku kartáček kartáčku kartáčku kartáčkem",
+   "pl": "kartáčky kartáčků kartáčkům kartáčky kartáčky kartáčkách/kartáčcích kartáčky",
+   "irregular": false
+  },
+  {
+   "lemma": "řetízek",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "цепочка",
+   "tags": [
+    "object"
+   ],
+   "sg": "řetízek řetízku řetízku řetízek řetízku řetízku řetízkem",
+   "pl": "řetízky řetízků řetízkům řetízky řetízky řetízcích/řetízkách řetízky",
+   "irregular": false
+  },
+  {
+   "lemma": "hostel",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "хостел",
+   "tags": [
+    "building"
+   ],
+   "sg": "hostel hostelu hostelu hostel hostelu hostelu hostelem",
+   "pl": "hostely hostelů hostelům hostely hostely hostelech hostely",
+   "irregular": false,
+   "locPrep": "v"
+  },
+  {
+   "lemma": "pramen",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "источник, родник",
+   "tags": [
+    "nature"
+   ],
+   "sg": "pramen pramenu pramenu pramen prameni pramenu pramenem",
+   "pl": "prameny pramenů pramenům prameny prameny pramenech prameny",
+   "irregular": false
+  },
+  {
+   "lemma": "trajekt",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "паром",
+   "tags": [
+    "vehicle"
+   ],
+   "sg": "trajekt trajektu trajektu trajekt trajekte trajektu trajektem",
+   "pl": "trajekty trajektů trajektům trajekty trajekty trajektech trajekty",
+   "irregular": false
+  },
+  {
+   "lemma": "loket",
+   "gender": "mi",
+   "vzor": "stroj",
+   "ru": "локоть",
+   "tags": [
+    "body"
+   ],
+   "sg": "loket lokte/loktu lokti/loktu loket lokti lokti/loktu loktem",
+   "pl": "lokty loktů loktům lokty lokty loktech lokty",
+   "irregular": true
+  },
+  {
+   "lemma": "úterý",
+   "gender": "n",
+   "vzor": "stavení",
+   "ru": "вторник",
+   "tags": [
+    "time"
+   ],
+   "sg": "úterý úterý úterý úterý úterý úterý úterým",
+   "pl": "",
+   "irregular": true,
+   "only": "sg"
+  },
+  {
+   "lemma": "svátky",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "праздники",
+   "tags": [
+    "event"
+   ],
+   "sg": "",
+   "pl": "svátky svátků svátkům svátky svátky svátcích svátky",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "Vánoce",
+   "gender": "f",
+   "vzor": "růže",
+   "ru": "Рождество",
+   "tags": [
+    "event"
+   ],
+   "sg": "",
+   "pl": "Vánoce Vánoc Vánocům Vánoce Vánoce Vánocích Vánocemi",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "Velikonoce",
+   "gender": "f",
+   "vzor": "růže",
+   "ru": "Пасха",
+   "tags": [
+    "event"
+   ],
+   "sg": "",
+   "pl": "Velikonoce Velikonoc Velikonocům Velikonoce Velikonoce Velikonocích Velikonocemi",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "paragon",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "чек",
+   "tags": [
+    "document"
+   ],
+   "sg": "paragon paragonu paragonu paragon paragone paragonu paragonem",
+   "pl": "paragony paragonů paragonům paragony paragony paragonech paragony",
+   "irregular": false
+  },
+  {
+   "lemma": "schody",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "лестница, ступени",
+   "tags": [
+    "building"
+   ],
+   "sg": "",
+   "pl": "schody schodů schodům schody schody schodech schody",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "sandál",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "сандалия",
+   "tags": [
+    "clothing"
+   ],
+   "sg": "sandál sandálu sandálu sandál sandále sandálu sandálem",
+   "pl": "sandály sandálů sandálům sandály sandály sandálech sandály",
+   "irregular": false
+  },
+  {
+   "lemma": "teniska",
+   "gender": "f",
+   "vzor": "žena",
+   "ru": "кроссовка",
+   "tags": [
+    "clothing"
+   ],
+   "sg": "teniska tenisky tenisce tenisku tenisko tenisce teniskou",
+   "pl": "tenisky tenisek teniskám tenisky tenisky teniskách teniskami",
+   "irregular": false
+  },
+  {
+   "lemma": "pantofle",
+   "gender": "f",
+   "vzor": "růže",
+   "ru": "тапочки",
+   "tags": [
+    "clothing"
+   ],
+   "sg": "",
+   "pl": "pantofle pantoflí pantoflím pantofle pantofle pantoflích pantoflemi",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "hranolky",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "картофель фри",
+   "tags": [
+    "food"
+   ],
+   "sg": "",
+   "pl": "hranolky hranolků hranolkům hranolky hranolky hranolkách/hranolcích hranolky",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "těstoviny",
+   "gender": "f",
+   "vzor": "žena",
+   "ru": "макароны, паста",
+   "tags": [
+    "food"
+   ],
+   "sg": "",
+   "pl": "těstoviny těstovin těstovinám těstoviny těstoviny těstovinách těstovinami",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "špagety",
+   "gender": "f",
+   "vzor": "žena",
+   "ru": "спагетти",
+   "tags": [
+    "food"
+   ],
+   "sg": "",
+   "pl": "špagety špaget špagetám špagety špagety špagetách špagetami",
+   "irregular": false,
+   "only": "pl"
+  },
+  {
+   "lemma": "kakao",
+   "gender": "n",
+   "vzor": "město",
+   "ru": "какао",
+   "tags": [
+    "drink"
+   ],
+   "sg": "kakao kakaa kakau kakao kakao kakau kakaem",
+   "pl": "",
+   "irregular": true,
+   "only": "sg"
+  },
+  {
+   "lemma": "buben",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "барабан",
+   "tags": [
+    "object"
+   ],
+   "sg": "buben bubnu bubnu buben bubne bubnu bubnem",
+   "pl": "bubny bubnů bubnům bubny bubny bubnech bubny",
+   "irregular": false
+  },
+  {
+   "lemma": "sluchátko",
+   "gender": "n",
+   "vzor": "město",
+   "ru": "наушник, трубка",
+   "tags": [
+    "object"
+   ],
+   "sg": "sluchátko sluchátka sluchátku sluchátko sluchátko sluchátku sluchátkem",
+   "pl": "sluchátka sluchátek sluchátkům sluchátka sluchátka sluchátkách/sluchátcích sluchátky",
+   "irregular": false
+  },
+  {
+   "lemma": "lyžování",
+   "gender": "n",
+   "vzor": "stavení",
+   "ru": "катание на лыжах",
+   "tags": [
+    "abstract"
+   ],
+   "sg": "lyžování lyžování lyžování lyžování lyžování lyžování lyžováním",
+   "pl": "",
+   "irregular": false,
+   "only": "sg"
+  },
+  {
+   "lemma": "kreslení",
+   "gender": "n",
+   "vzor": "stavení",
+   "ru": "рисование",
+   "tags": [
+    "abstract"
+   ],
+   "sg": "kreslení kreslení kreslení kreslení kreslení kreslení kreslením",
+   "pl": "",
+   "irregular": false,
+   "only": "sg"
+  },
+  {
+   "lemma": "rybaření",
+   "gender": "n",
+   "vzor": "stavení",
+   "ru": "рыбалка",
+   "tags": [
+    "abstract"
+   ],
+   "sg": "rybaření rybaření rybaření rybaření rybaření rybaření rybařením",
+   "pl": "",
+   "irregular": false,
+   "only": "sg"
+  },
+  {
+   "lemma": "vlasy",
+   "gender": "mi",
+   "vzor": "hrad",
+   "ru": "волосы",
+   "tags": [
+    "body"
+   ],
+   "sg": "",
+   "pl": "vlasy vlasů vlasům vlasy vlasy vlasech vlasy",
+   "irregular": false,
+   "only": "pl"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+/* Home, stage, setup and summary screens (design «Главная», «Этап», «Настройка», «Итог»). */
+.container > * + * { margin-top: var(--space-4); }
+.container > .section-title { margin-top: var(--space-6); }
+.grow { flex: 1; min-width: 0; }
+
+/* ---------- Главная ---------- */
+.day { display: flex; gap: var(--space-4); align-items: center; }
+.day-title { font-size: var(--fs-xl); }
+.resume { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; border-color: var(--primary); }
+.resume > svg { color: var(--primary); flex: none; }
+.resume-text { flex: 1; min-width: 180px; display: grid; gap: 2px; }
+button.card-link { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.card.errors-card { display: flex; gap: var(--space-3); align-items: center; }
+.errors-card:disabled { opacity: .6; cursor: default; }
+.errors-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.section-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.roadmap { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.stage { display: flex; gap: var(--space-3); text-decoration: none; color: inherit; padding: var(--space-3) var(--space-4); }
+.stage:hover { border-color: var(--border-strong); }
+.stage-num { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: var(--fw-bold); background: var(--surface-2); }
+.stage-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.stage-top { display: flex; gap: var(--space-2); align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.stage-state { font-size: var(--fs-xs); font-weight: var(--fw-semibold); display: inline-flex; gap: 4px; align-items: center; color: var(--text-muted); }
+.stage.st-done .stage-num { background: var(--ok-soft); color: var(--ok); }
+.stage.st-done .stage-state { color: var(--ok); }
+.stage.st-rec { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.stage.st-rec .stage-num { background: var(--primary); color: var(--on-primary); }
+.stage.st-rec .stage-state { color: var(--primary); }
+.st-done .bar > span { background: var(--ok); }
+.mini-heat { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; margin-top: var(--space-3); }
+.mini-heat i { aspect-ratio: 1; border-radius: 2px; }
+
+/* ---------- Этап ---------- */
+.how > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-weight: var(--fw-semibold); }
+.how-body { margin-top: var(--space-2); }
+.stage-row-main { flex: 1; min-width: 180px; }
+.stage-row-title { font-size: var(--fs-lg); }
+.stage-row-bar { margin-top: 6px; max-width: 280px; }
+.list.card { padding-top: 0; padding-bottom: 0; }
+
+/* ---------- Настройка ---------- */
+.setup-form { padding-top: 0; padding-bottom: 0; }
+.sticky-start { position: sticky; bottom: 0; padding: var(--space-3) 0 calc(var(--space-3) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); z-index: 5; }
+@media (max-width: 639px) { .sticky-start { bottom: calc(var(--bottom-nav-h, 64px)); } }
+.start-note { margin-top: var(--space-2); }
+.start-note.err { color: var(--err); }
+
+/* ---------- Итог ---------- */
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.kpi { text-align: center; padding: var(--space-3) var(--space-2); }
+.kpi b { display: block; font-size: var(--fs-2xl); }
+.kpi small { color: var(--text-muted); }

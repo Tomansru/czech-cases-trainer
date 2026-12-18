@@ -1,0 +1,9 @@
+{"key": "paroháč|ma", "ru_fix": "рогоносец", "tags_fix": ["person"]}
+{"key": "pěšec|ma", "ru_fix": "пешеход, пешка", "tags_fix": ["person"]}
+{"key": "šíje|f", "ru_fix": "загривок"}
+{"key": "ufon|ma", "ru_fix": "инопланетянин", "tags_fix": ["person"]}
+{"key": "čípek|mi", "ru_fix": "свеча, колбочка"}
+{"key": "běda|f", "drop": true}
+{"key": "ptákovina|f", "drop": true}
+{"key": "ležák|ma", "drop": true}
+{"key": "nauka|f", "ru_fix": "учение"}

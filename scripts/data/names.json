@@ -1,0 +1,481 @@
+{
+"_comment": "Common Czech first names with hand-built singular paradigms (for vocative drills). Each: [lemma, gender, vzor, ru, 'Nom Gen Dat Acc Voc Loc Ins' with '/' between variants]. Generated once by rule and checked by eye; edit freely.",
+"names": [
+[
+"Petr",
+"ma",
+"pán",
+"Пётр",
+"Petr Petra Petrovi/Petru Petra Petře Petrovi/Petru Petrem"
+],
+[
+"Jan",
+"ma",
+"pán",
+"Ян",
+"Jan Jana Janovi/Janu Jana Jane Janovi/Janu Janem"
+],
+[
+"Jakub",
+"ma",
+"pán",
+"Якуб",
+"Jakub Jakuba Jakubovi/Jakubu Jakuba Jakube Jakubovi/Jakubu Jakubem"
+],
+[
+"Martin",
+"ma",
+"pán",
+"Мартин",
+"Martin Martina Martinovi/Martinu Martina Martine Martinovi/Martinu Martinem"
+],
+[
+"Josef",
+"ma",
+"pán",
+"Йозеф",
+"Josef Josefa Josefovi/Josefu Josefa Josefe Josefovi/Josefu Josefem"
+],
+[
+"Jaroslav",
+"ma",
+"pán",
+"Ярослав",
+"Jaroslav Jaroslava Jaroslavovi/Jaroslavu Jaroslava Jaroslave Jaroslavovi/Jaroslavu Jaroslavem"
+],
+[
+"Miroslav",
+"ma",
+"pán",
+"Мирослав",
+"Miroslav Miroslava Miroslavovi/Miroslavu Miroslava Miroslave Miroslavovi/Miroslavu Miroslavem"
+],
+[
+"Václav",
+"ma",
+"pán",
+"Вацлав",
+"Václav Václava Václavovi/Václavu Václava Václave Václavovi/Václavu Václavem"
+],
+[
+"Stanislav",
+"ma",
+"pán",
+"Станислав",
+"Stanislav Stanislava Stanislavovi/Stanislavu Stanislava Stanislave Stanislavovi/Stanislavu Stanislavem"
+],
+[
+"Michal",
+"ma",
+"pán",
+"Михал",
+"Michal Michala Michalovi/Michalu Michala Michale Michalovi/Michalu Michalem"
+],
+[
+"Milan",
+"ma",
+"pán",
+"Милан",
+"Milan Milana Milanovi/Milanu Milana Milane Milanovi/Milanu Milanem"
+],
+[
+"David",
+"ma",
+"pán",
+"Давид",
+"David Davida Davidovi/Davidu Davida Davide Davidovi/Davidu Davidem"
+],
+[
+"Vojtěch",
+"ma",
+"pán",
+"Войтех",
+"Vojtěch Vojtěcha Vojtěchovi/Vojtěchu Vojtěcha Vojtěchu Vojtěchovi/Vojtěchu Vojtěchem"
+],
+[
+"Adam",
+"ma",
+"pán",
+"Адам",
+"Adam Adama Adamovi/Adamu Adama Adame Adamovi/Adamu Adamem"
+],
+[
+"Filip",
+"ma",
+"pán",
+"Филип",
+"Filip Filipa Filipovi/Filipu Filipa Filipe Filipovi/Filipu Filipem"
+],
+[
+"Roman",
+"ma",
+"pán",
+"Роман",
+"Roman Romana Romanovi/Romanu Romana Romane Romanovi/Romanu Romanem"
+],
+[
+"Vladimír",
+"ma",
+"pán",
+"Владимир",
+"Vladimír Vladimíra Vladimírovi/Vladimíru Vladimíra Vladimíre Vladimírovi/Vladimíru Vladimírem"
+],
+[
+"Antonín",
+"ma",
+"pán",
+"Антонин",
+"Antonín Antonína Antonínovi/Antonínu Antonína Antoníne Antonínovi/Antonínu Antonínem"
+],
+[
+"Ladislav",
+"ma",
+"pán",
+"Ладислав",
+"Ladislav Ladislava Ladislavovi/Ladislavu Ladislava Ladislave Ladislavovi/Ladislavu Ladislavem"
+],
+[
+"Dominik",
+"ma",
+"pán",
+"Доминик",
+"Dominik Dominika Dominikovi/Dominiku Dominika Dominiku Dominikovi/Dominiku Dominikem"
+],
+[
+"Patrik",
+"ma",
+"pán",
+"Патрик",
+"Patrik Patrika Patrikovi/Patriku Patrika Patriku Patrikovi/Patriku Patrikem"
+],
+[
+"Štěpán",
+"ma",
+"pán",
+"Штепан",
+"Štěpán Štěpána Štěpánovi/Štěpánu Štěpána Štěpáne Štěpánovi/Štěpánu Štěpánem"
+],
+[
+"Viktor",
+"ma",
+"pán",
+"Виктор",
+"Viktor Viktora Viktorovi/Viktoru Viktora Viktore Viktorovi/Viktoru Viktorem"
+],
+[
+"Robert",
+"ma",
+"pán",
+"Роберт",
+"Robert Roberta Robertovi/Robertu Roberta Roberte Robertovi/Robertu Robertem"
+],
+[
+"Daniel",
+"ma",
+"pán",
+"Даниэль",
+"Daniel Daniela Danielovi/Danielu Daniela Danieli/Daniele Danielovi/Danielu Danielem"
+],
+[
+"Pavel",
+"ma",
+"pán",
+"Павел",
+"Pavel Pavla Pavlovi/Pavlu Pavla Pavle Pavlovi/Pavlu Pavlem"
+],
+[
+"Karel",
+"ma",
+"pán",
+"Карел",
+"Karel Karla Karlovi/Karlu Karla Karle Karlovi/Karlu Karlem"
+],
+[
+"Marek",
+"ma",
+"pán",
+"Марек",
+"Marek Marka Markovi/Marku Marka Marku Markovi/Marku Markem"
+],
+[
+"Radek",
+"ma",
+"pán",
+"Радек",
+"Radek Radka Radkovi/Radku Radka Radku Radkovi/Radku Radkem"
+],
+[
+"Zdeněk",
+"ma",
+"pán",
+"Зденек",
+"Zdeněk Zdeňka Zdeňkovi/Zdeňku Zdeňka Zdeňku Zdeňkovi/Zdeňku Zdeňkem"
+],
+[
+"František",
+"ma",
+"pán",
+"Франтишек",
+"František Františka Františkovi/Františku Františka Františku Františkovi/Františku Františkem"
+],
+[
+"Tomáš",
+"ma",
+"muž",
+"Томаш",
+"Tomáš Tomáše Tomášovi/Tomáši Tomáše Tomáši Tomášovi/Tomáši Tomášem"
+],
+[
+"Lukáš",
+"ma",
+"muž",
+"Лукаш",
+"Lukáš Lukáše Lukášovi/Lukáši Lukáše Lukáši Lukášovi/Lukáši Lukášem"
+],
+[
+"Ondřej",
+"ma",
+"muž",
+"Ондржей",
+"Ondřej Ondřeje Ondřejovi/Ondřeji Ondřeje Ondřeji Ondřejovi/Ondřeji Ondřejem"
+],
+[
+"Matěj",
+"ma",
+"muž",
+"Матей",
+"Matěj Matěje Matějovi/Matěji Matěje Matěji Matějovi/Matěji Matějem"
+],
+[
+"Aleš",
+"ma",
+"muž",
+"Алеш",
+"Aleš Aleše Alešovi/Aleši Aleše Aleši Alešovi/Aleši Alešem"
+],
+[
+"Miloš",
+"ma",
+"muž",
+"Милош",
+"Miloš Miloše Milošovi/Miloši Miloše Miloši Milošovi/Miloši Milošem"
+],
+[
+"Honza",
+"ma",
+"předseda",
+"Гонза",
+"Honza Honzy Honzovi Honzu Honzo Honzovi Honzou"
+],
+[
+"Jirka",
+"ma",
+"předseda",
+"Йирка",
+"Jirka Jirky Jirkovi Jirku Jirko Jirkovi Jirkou"
+],
+[
+"Jana",
+"f",
+"žena",
+"Яна",
+"Jana Jany Janě Janu Jano Janě Janou"
+],
+[
+"Eva",
+"f",
+"žena",
+"Ева",
+"Eva Evy Evě Evu Evo Evě Evou"
+],
+[
+"Hana",
+"f",
+"žena",
+"Гана",
+"Hana Hany Haně Hanu Hano Haně Hanou"
+],
+[
+"Anna",
+"f",
+"žena",
+"Анна",
+"Anna Anny Anně Annu Anno Anně Annou"
+],
+[
+"Tereza",
+"f",
+"žena",
+"Тереза",
+"Tereza Terezy Tereze Terezu Terezo Tereze Terezou"
+],
+[
+"Lenka",
+"f",
+"žena",
+"Ленка",
+"Lenka Lenky Lence Lenku Lenko Lence Lenkou"
+],
+[
+"Kateřina",
+"f",
+"žena",
+"Катержина",
+"Kateřina Kateřiny Kateřině Kateřinu Kateřino Kateřině Kateřinou"
+],
+[
+"Petra",
+"f",
+"žena",
+"Петра",
+"Petra Petry Petře Petru Petro Petře Petrou"
+],
+[
+"Věra",
+"f",
+"žena",
+"Вера",
+"Věra Věry Věře Věru Věro Věře Věrou"
+],
+[
+"Alena",
+"f",
+"žena",
+"Алена",
+"Alena Aleny Aleně Alenu Aleno Aleně Alenou"
+],
+[
+"Martina",
+"f",
+"žena",
+"Мартина",
+"Martina Martiny Martině Martinu Martino Martině Martinou"
+],
+[
+"Veronika",
+"f",
+"žena",
+"Вероника",
+"Veronika Veroniky Veronice Veroniku Veroniko Veronice Veronikou"
+],
+[
+"Jitka",
+"f",
+"žena",
+"Йитка",
+"Jitka Jitky Jitce Jitku Jitko Jitce Jitkou"
+],
+[
+"Michaela",
+"f",
+"žena",
+"Михаэла",
+"Michaela Michaely Michaele Michaelu Michaelo Michaele Michaelou"
+],
+[
+"Helena",
+"f",
+"žena",
+"Гелена",
+"Helena Heleny Heleně Helenu Heleno Heleně Helenou"
+],
+[
+"Ivana",
+"f",
+"žena",
+"Ивана",
+"Ivana Ivany Ivaně Ivanu Ivano Ivaně Ivanou"
+],
+[
+"Monika",
+"f",
+"žena",
+"Моника",
+"Monika Moniky Monice Moniku Moniko Monice Monikou"
+],
+[
+"Barbora",
+"f",
+"žena",
+"Барбора",
+"Barbora Barbory Barboře Barboru Barboro Barboře Barborou"
+],
+[
+"Kristýna",
+"f",
+"žena",
+"Кристина",
+"Kristýna Kristýny Kristýně Kristýnu Kristýno Kristýně Kristýnou"
+],
+[
+"Markéta",
+"f",
+"žena",
+"Маркета",
+"Markéta Markéty Markétě Markétu Markéto Markétě Markétou"
+],
+[
+"Eliška",
+"f",
+"žena",
+"Элишка",
+"Eliška Elišky Elišce Elišku Eliško Elišce Eliškou"
+],
+[
+"Adéla",
+"f",
+"žena",
+"Адела",
+"Adéla Adély Adéle Adélu Adélo Adéle Adélou"
+],
+[
+"Karolína",
+"f",
+"žena",
+"Каролина",
+"Karolína Karolíny Karolíně Karolínu Karolíno Karolíně Karolínou"
+],
+[
+"Klára",
+"f",
+"žena",
+"Клара",
+"Klára Kláry Kláře Kláru Kláro Kláře Klárou"
+],
+[
+"Zuzana",
+"f",
+"žena",
+"Зузана",
+"Zuzana Zuzany Zuzaně Zuzanu Zuzano Zuzaně Zuzanou"
+],
+[
+"Pavla",
+"f",
+"žena",
+"Павла",
+"Pavla Pavly Pavle Pavlu Pavlo Pavle Pavlou"
+],
+[
+"Lucie",
+"f",
+"růže",
+"Люция",
+"Lucie Lucie Lucii Lucii Lucie Lucii Lucií"
+],
+[
+"Marie",
+"f",
+"růže",
+"Мария",
+"Marie Marie Marii Marii Marie Marii Marií"
+],
+[
+"Natálie",
+"f",
+"růže",
+"Наталия",
+"Natálie Natálie Natálii Natálii Natálie Natálii Natálií"
+]
+]
+}

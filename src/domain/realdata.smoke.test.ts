@@ -8,7 +8,8 @@ import { resolve } from 'node:path';
 import { buildDictionary } from './dictionary';
 import { buildTemplateSet, renderTemplate, slotCandidates } from './templates';
 import { createRng } from './rng';
-import type { ExerciseId, Task, TemplatesFile } from './types';
+import type { ExerciseId, Noun, Task, Template, TemplatesFile } from './types';
+import { nounTier } from './vocab';
 import { generateTask, type GenContext, type SessionConfig } from './generators';
 import { defaultSettings, emptyProgress } from './progress';
 import { createSession, answer, next } from './session';
@@ -153,5 +154,81 @@ describe.skipIf(!hasNouns || !hasTpl)('real templates.json', () => {
     }
     expect(s.phase).toBe('done');
     expect(s.records.every((r) => r.correct)).toBe(true);
+  });
+});
+
+/**
+ * Reference slot semantics, copied from scripts/validate-templates.mjs `candidates()`
+ * (keep in sync): the engine must produce exactly the same candidate set for every template.
+ */
+function validatorCandidates(t: Template, nouns: Noun[]): Set<string> {
+  const s = t.slot;
+  const inc = s.include && new Set(s.include);
+  const sets = s.sets?.length ? new Set(s.sets) : null;
+  const out = nouns.filter((n) => {
+    if (inc && inc.has(n.lemma)) {
+      /* explicit list */
+    } else if (sets) {
+      if (!n.sets?.some((x) => sets.has(x))) return false;
+      if ((n.tier ?? 3) > (s.maxTier ?? 2)) return false;
+      if (s.gender && !s.gender.includes(n.gender)) return false;
+      if (s.vzor && !s.vzor.includes(n.vzor)) return false;
+      if (s.locPrep && (n.locPrep ?? 'v') !== s.locPrep) return false;
+      if (s.tagsAny && !s.tagsAny.some((x) => n.tags.includes(x))) return false;
+    } else if (inc) return false;
+    else {
+      if (s.gender && !s.gender.includes(n.gender)) return false;
+      if (s.tagsAny && !s.tagsAny.some((x) => n.tags.includes(x))) return false;
+      if (s.vzor && !s.vzor.includes(n.vzor)) return false;
+      if (s.locPrep && (n.locPrep ?? 'v') !== s.locPrep) return false;
+    }
+    if (s.tagsNone && s.tagsNone.some((x) => n.tags.includes(x))) return false;
+    if (s.exclude?.includes(n.lemma)) return false;
+    if (s.maxRank && n.rank > s.maxRank) return false;
+    const cell = n.forms?.[t.number]?.[t.case - 1];
+    return Array.isArray(cell) && cell.length > 0 && !!cell[0];
+  });
+  return new Set(out.map((n) => n.id));
+}
+
+describe.skipIf(!hasNouns || !hasTpl)('slot semantics = scripts/validate-templates.mjs', () => {
+  it('every template: engine candidates == validator candidates', () => {
+    const diffs: string[] = [];
+    for (const t of templates!.templates) {
+      const want = validatorCandidates(t, dict!.nouns);
+      const got = new Set(slotCandidates(t, dict!, { maxRank: 0 }).map((n) => n.id));
+      const missing = [...want].filter((x) => !got.has(x));
+      const extra = [...got].filter((x) => !want.has(x));
+      if (missing.length || extra.length) diffs.push(`${t.id}: -${missing.slice(0, 3).join(',')} +${extra.slice(0, 3).join(',')}`);
+    }
+    expect(diffs).toEqual([]);
+  });
+
+  it('vocabulary «core» limits sentence words to tier 1 (except explicit include)', () => {
+    for (const t of templates!.templates.slice(0, 200)) {
+      for (const n of slotCandidates(t, dict!, { maxTier: 1 })) {
+        if (!t.slot.include?.includes(n.lemma)) expect(nounTier(n), `${t.id}/${n.lemma}`).toBe(1);
+      }
+    }
+  });
+
+  it('stage 3 with vocab «core» uses only tier-1 words', () => {
+    const rng = createRng(3);
+    for (let i = 0; i < 200; i++) {
+      const r = generateTask(ctxFor({ stage: 3, exercise: 'E3.2', vocab: 'core' }, i), rng);
+      const t = r!.task;
+      if (t.kind === 'form') expect(nounTier(dict!.byId.get(t.lexeme.id)!)).toBe(1);
+    }
+  });
+
+  it('parses and indexes the dictionary fast enough', () => {
+    const raw = JSON.parse(readFileSync(NOUNS, 'utf8'));
+    const t0 = performance.now();
+    const d = buildDictionary(raw);
+    const ms = performance.now() - t0;
+    expect(d.nouns.length).toBeGreaterThan(8000);
+    expect(d.warnings.filter((w) => !w.includes('unknown tags'))).toEqual([]);
+    console.info(`buildDictionary: ${d.nouns.length} nouns in ${ms.toFixed(0)} ms`);
+    expect(ms).toBeLessThan(1500);
   });
 });

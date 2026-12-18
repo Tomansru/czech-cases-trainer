@@ -1,0 +1,15 @@
+{"key": "komisařka|f", "ru_fix": "женщина-комиссар"}
+{"key": "chalupa|f", "ru_fix": "загородный дом"}
+{"key": "oddech|mi", "ru_fix": "отдых"}
+{"key": "vodič|mi", "ru_fix": "водитель, проводник"}
+{"key": "ranec|mi", "ru_fix": "ранец"}
+{"key": "sanita|f", "ru_fix": "скорая помощь"}
+{"key": "metál|mi", "ru_fix": "метал", "tags_fix": ["abstract"]}
+{"key": "spoluúčast|f", "ru_fix": "франшиза"}
+{"key": "vozíček|mi", "ru_fix": "коляска"}
+{"key": "cibule|f", "ru_fix": "лук"}
+{"key": "expozice|f", "ru_fix": "экспозиция, выставка"}
+{"key": "službička|f", "ru_fix": "услуга"}
+{"key": "vznášedlo|n", "ru_fix": "ховеркрафт"}
+{"key": "sameček|mi", "drop": true}
+{"key": "pařez|ma", "drop": true}

@@ -48,7 +48,8 @@ describe('templates (SPEC §5.3)', () => {
     expect(nounFitsSlot(T({ slot: { exclude: ['kluk'] } }), k)).toBe(false);
     expect(nounFitsSlot(T({ slot: { include: ['kluk'] } }), k)).toBe(true);
     expect(nounFitsSlot(T({ slot: { include: ['pes'] } }), k)).toBe(false);
-    expect(nounFitsSlot(T({ slot: { include: ['kluk'], gender: ['f'] } }), k)).toBe(false);
+    expect(nounFitsSlot(T({ slot: { include: ['kluk'], gender: ['f'] } }), k)).toBe(true); // include: gender/tags not checked (SPEC §5.3.4)
+    expect(nounFitsSlot(T({ slot: { include: ['pes'], tagsAny: ['person'] } }), k)).toBe(false); // include without sets: only listed words
     expect(nounFitsSlot(T({ slot: { maxRank: 100 } }), k)).toBe(false);
     expect(nounFitsSlot(T({}), k, { maxRank: 300 })).toBe(false);
     expect(nounFitsSlot(T({ slot: { include: ['kluk'] } }), k, { maxRank: 300 })).toBe(true); // include ignores the global rank

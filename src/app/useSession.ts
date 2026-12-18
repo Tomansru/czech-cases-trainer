@@ -10,12 +10,13 @@
  * Response time is measured from the moment a task (or step) becomes current.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { AnswerInput, Level } from '../domain/types';
+import type { AnswerInput, Level, Progress } from '../domain/types';
 import type { Dictionary } from '../domain/dictionary';
 import type { TemplateSet } from '../domain/templates';
 import {
-  answer as answerFn, createSession, finish as finishFn, hint as hintFn, next as nextFn, setLevel as setLevelFn,
-  summary as summaryFn, type SessionConfig, type SessionDeps, type SessionState,
+  answer as answerFn, createSession, repeatErrors as repeatErrorsFn, finish as finishFn, hint as hintFn, next as nextFn, setLevel as setLevelFn,
+  setSessionLevel as setSessionLevelFn, summary as summaryFn, type LevelChoice, type SessionConfig, type SessionDeps,
+  type SessionState,
 } from '../domain/session';
 import { useAppStore } from './store';
 
@@ -50,13 +51,18 @@ export function useSession(data: UseSessionData) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionProgress]);
 
+  /** Start a new session; returns the created state (phase 'done' + emptyReason when there is nothing to do). */
   const start = useCallback(
-    (config: SessionConfig) => {
+    (config: SessionConfig): SessionState => {
       const seed = config.seed ?? (Math.random() * 2 ** 32) >>> 0;
-      setState(createSession(config, progress, deps, seed));
+      const s = createSession(config, progress, deps, seed);
+      setState(s);
+      return s;
     },
     [progress, deps],
   );
+  /** Resume a saved (interrupted) session; its progress snapshot is replaced by the current progress. */
+  const restore = useCallback((saved: SessionState) => setState({ ...saved, progress }), [progress]);
   const answer = useCallback(
     (input: AnswerInput) => setState((s) => (s ? answerFn(s, input, deps, meta()) : s)),
     [deps],
@@ -67,9 +73,23 @@ export function useSession(data: UseSessionData) {
     (opts?: { skipErrors?: boolean }) => setState((s) => (s ? finishFn(s, deps, opts) : s)),
     [deps],
   );
+  const repeatErrors = useCallback(() => setState((s) => (s ? repeatErrorsFn(s, deps) : s)), [deps]);
   const setLevel = useCallback(
     (scope: string, level: Level | 'auto') => setState((s) => (s ? setLevelFn(s, scope, level) : s)),
     [],
+  );
+  /** Level chosen in the session header: L1–L6, 'auto' or 'exam' (stage 6). */
+  const setSessionLevel = useCallback(
+    (choice: LevelChoice) => setState((s) => (s ? setSessionLevelFn(s, choice) : s)),
+    [],
+  );
+  /** Change progress outside the engine during a session (e.g. «Трудное слово») without losing it on the next answer. */
+  const updateProgress = useCallback(
+    (fn: (p: Progress) => Progress) => {
+      if (state) setState((s) => (s ? { ...s, progress: fn(s.progress) } : s));
+      else setProgress(fn(progress));
+    },
+    [state, progress, setProgress],
   );
   const reset = useCallback(() => setState(null), []);
   const summary = useMemo(() => (state && state.phase === 'done' ? summaryFn(state) : null), [state]);
@@ -88,7 +108,11 @@ export function useSession(data: UseSessionData) {
     hint,
     next,
     finish,
+    repeatErrors,
     setLevel,
+    setSessionLevel,
+    restore,
+    updateProgress,
     reset,
   };
 }

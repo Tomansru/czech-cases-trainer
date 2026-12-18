@@ -1,0 +1,233 @@
+{"key": "Čechy|f", "ru": "Чехия", "tags": ["geo"], "flag": "ok"}
+{"key": "finalista|ma", "ru": "финалист", "tags": ["person"], "flag": "ok"}
+{"key": "zachránce|ma", "ru": "спаситель", "tags": ["person"], "flag": "ok"}
+{"key": "hinduista|ma", "ru": "индуист", "tags": ["person"], "flag": "ok"}
+{"key": "hlediště|n", "ru": "зрительный зал", "tags": ["room"], "flag": "ok"}
+{"key": "optimista|ma", "ru": "оптимист", "tags": ["person"], "flag": "ok"}
+{"key": "klučina|ma", "ru": "парень", "tags": ["person"], "flag": "ok"}
+{"key": "pískoviště|n", "ru": "песочница", "tags": ["place"], "flag": "ok"}
+{"key": "sídliště|n", "ru": "микрорайон", "tags": ["place", "building"], "flag": "ok"}
+{"key": "rodiště|n", "ru": "место рождения", "tags": ["place"], "flag": "ok"}
+{"key": "lobbista|ma", "ru": "лоббист", "tags": ["profession"], "flag": "ok"}
+{"key": "kapitalista|ma", "ru": "капиталист", "tags": ["person"], "flag": "ok"}
+{"key": "pohřebiště|n", "ru": "кладбище", "tags": ["place"], "flag": "ok"}
+{"key": "morče|n", "ru": "морская свинка", "tags": ["animal"], "flag": "ok"}
+{"key": "houslista|ma", "ru": "скрипач", "tags": ["profession"], "flag": "ok"}
+{"key": "realista|ma", "ru": "реалист", "tags": ["person"], "flag": "ok"}
+{"key": "nemluvně|n", "ru": "младенец", "tags": ["person"], "flag": "ok"}
+{"key": "internista|ma", "ru": "терапевт", "tags": ["profession"], "flag": "ok"}
+{"key": "hokejista|ma", "ru": "хоккеист", "tags": ["person"], "flag": "ok"}
+{"key": "spolubydla|ma", "ru": "сосед по комнате", "tags": ["person"], "flag": "ok"}
+{"key": "golfista|ma", "ru": "гольфист", "tags": ["person"], "flag": "ok"}
+{"key": "zákonodárce|ma", "ru": "законодатель", "tags": ["profession"], "flag": "ok"}
+{"key": "pacifista|ma", "ru": "пацифист", "tags": ["person"], "flag": "ok"}
+{"key": "baptista|ma", "ru": "баптист", "tags": ["person"], "flag": "ok"}
+{"key": "původce|ma", "ru": "создатель", "tags": ["person"], "flag": "ok"}
+{"key": "satanista|ma", "ru": "сатанист", "tags": ["person"], "flag": "ok"}
+{"key": "loviště|n", "ru": "охотничьи угодья", "tags": ["place"], "flag": "ok"}
+{"key": "Balkán|mi", "ru": "Балканы", "tags": ["geo"], "flag": "ok"}
+{"key": "prďola|ma", "ru": "пердун", "tags": ["person"], "flag": "drop"}
+{"key": "ara|ma", "ru": "ара", "tags": ["animal"], "flag": "ok"}
+{"key": "basketbalista|ma", "ru": "баскетболист", "tags": ["person"], "flag": "ok"}
+{"key": "buddhista|ma", "ru": "буддист", "tags": ["person"], "flag": "ok"}
+{"key": "hříbě|n", "ru": "жеребёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "parašutista|ma", "ru": "парашютист", "tags": ["person"], "flag": "ok"}
+{"key": "novorozeně|n", "ru": "новорождённый", "tags": ["person"], "flag": "ok"}
+{"key": "idealista|ma", "ru": "идеалист", "tags": ["person"], "flag": "ok"}
+{"key": "Rýn|mi", "ru": "Рейн", "tags": ["geo"], "flag": "ok"}
+{"key": "šikula|ma", "ru": "умелец", "tags": ["person"], "flag": "ok"}
+{"key": "Island|mi", "ru": "Исландия", "tags": ["geo"], "flag": "ok"}
+{"key": "nacionalista|ma", "ru": "националист", "tags": ["person"], "flag": "ok"}
+{"key": "vojevůdce|ma", "ru": "полководец", "tags": ["profession"], "flag": "ok"}
+{"key": "náfuka|ma", "ru": "зазнайка", "tags": ["person"], "flag": "drop"}
+{"key": "taťulda|ma", "ru": "папа", "tags": ["family"], "flag": "ok"}
+{"key": "dalajláma|ma", "ru": "Далай-лама", "tags": ["person"], "flag": "ok"}
+{"key": "láma|ma", "ru": "лама", "tags": ["person"], "flag": "ok"}
+{"key": "Litva|f", "ru": "Литва", "tags": ["geo"], "flag": "ok"}
+{"key": "extremista|ma", "ru": "экстремист", "tags": ["person"], "flag": "ok"}
+{"key": "těžiště|n", "ru": "центр тяжести", "tags": ["abstract"], "flag": "ok"}
+{"key": "řečiště|n", "ru": "русло", "tags": ["nature"], "flag": "ok"}
+{"key": "narcista|ma", "ru": "нарцисс", "tags": ["person"], "flag": "ok"}
+{"key": "publicista|ma", "ru": "публицист", "tags": ["profession"], "flag": "ok"}
+{"key": "nástupiště|n", "ru": "перрон", "tags": ["place"], "flag": "ok"}
+{"key": "ohniště|n", "ru": "очаг", "tags": ["place"], "flag": "ok"}
+{"key": "úložiště|n", "ru": "хранилище", "tags": ["place"], "flag": "ok"}
+{"key": "patriarcha|ma", "ru": "патриарх", "tags": ["person"], "flag": "ok"}
+{"key": "přednosta|ma", "ru": "начальник", "tags": ["profession"], "flag": "ok"}
+{"key": "Krakov|mi", "ru": "Краков", "tags": ["geo"], "flag": "ok"}
+{"key": "vrakoviště|n", "ru": "автосвалка", "tags": ["place"], "flag": "ok"}
+{"key": "stydlivka|ma", "ru": "стеснительный", "tags": ["person"], "flag": "drop"}
+{"key": "lvíče|n", "ru": "львёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "ženista|ma", "ru": "сапёр", "tags": ["profession"], "flag": "ok"}
+{"key": "strojvůdce|ma", "ru": "машинист", "tags": ["profession"], "flag": "ok"}
+{"key": "cvičiště|n", "ru": "плац", "tags": ["place"], "flag": "ok"}
+{"key": "Bělorusko|n", "ru": "Беларусь", "tags": ["geo"], "flag": "ok"}
+{"key": "džihádista|ma", "ru": "джихадист", "tags": ["person"], "flag": "ok"}
+{"key": "jezuita|ma", "ru": "иезуит", "tags": ["person"], "flag": "ok"}
+{"key": "vozka|ma", "ru": "возница", "tags": ["profession"], "flag": "ok"}
+{"key": "Lipsko|n", "ru": "Лейпциг", "tags": ["geo"], "flag": "ok"}
+{"key": "žurnalista|ma", "ru": "журналист", "tags": ["profession"], "flag": "ok"}
+{"key": "osle|n", "ru": "ослёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "arcivévoda|ma", "ru": "эрцгерцог", "tags": ["person"], "flag": "drop"}
+{"key": "přístaviště|n", "ru": "причал", "tags": ["place"], "flag": "ok"}
+{"key": "sólista|ma", "ru": "солист", "tags": ["profession"], "flag": "ok"}
+{"key": "Slovinsko|n", "ru": "Словения", "tags": ["geo"], "flag": "ok"}
+{"key": "baseballista|ma", "ru": "бейсболист", "tags": ["person"], "flag": "ok"}
+{"key": "medvídě|n", "ru": "медвежонок", "tags": ["animal"], "flag": "ok"}
+{"key": "exorcista|ma", "ru": "экзорцист", "tags": ["person"], "flag": "ok"}
+{"key": "dějiště|n", "ru": "место действия", "tags": ["place"], "flag": "ok"}
+{"key": "kanape|n", "ru": "диван", "tags": ["furniture"], "flag": "ok"}
+{"key": "kulturista|ma", "ru": "культурист", "tags": ["person"], "flag": "ok"}
+{"key": "gardista|ma", "ru": "гвардеец", "tags": ["profession"], "flag": "ok"}
+{"key": "poupě|n", "ru": "бутон", "tags": ["nature"], "flag": "ok"}
+{"key": "tankista|ma", "ru": "танкист", "tags": ["profession"], "flag": "ok"}
+{"key": "dovozce|ma", "ru": "импортёр", "tags": ["profession"], "flag": "ok"}
+{"key": "klavírista|ma", "ru": "пианист", "tags": ["profession"], "flag": "ok"}
+{"key": "páže|n", "ru": "паж", "tags": ["person"], "flag": "drop"}
+{"key": "praděda|ma", "ru": "прадед", "tags": ["family"], "flag": "ok"}
+{"key": "závodiště|n", "ru": "трасса", "tags": ["place"], "flag": "ok"}
+{"key": "mraveniště|n", "ru": "муравейник", "tags": ["nature"], "flag": "ok"}
+{"key": "artista|ma", "ru": "артист", "tags": ["profession"], "flag": "ok"}
+{"key": "družba|ma", "ru": "дружка", "tags": ["person"], "flag": "ok"}
+{"key": "fundamentalista|ma", "ru": "фундаменталист", "tags": ["person"], "flag": "ok"}
+{"key": "tlučhuba|ma", "ru": "болтун", "tags": ["person"], "flag": "drop"}
+{"key": "Dunaj|mi", "ru": "Дунай", "tags": ["geo"], "flag": "ok"}
+{"key": "místopředseda|ma", "ru": "заместитель председателя", "tags": ["profession"], "flag": "ok"}
+{"key": "dopravce|ma", "ru": "перевозчик", "tags": ["profession"], "flag": "ok"}
+{"key": "gymnasta|ma", "ru": "гимнаст", "tags": ["person"], "flag": "ok"}
+{"key": "recidivista|ma", "ru": "рецидивист", "tags": ["person"], "flag": "ok"}
+{"key": "mírotvůrce|ma", "ru": "миротворец", "tags": ["person"], "flag": "ok"}
+{"key": "Nizozemsko|n", "ru": "Нидерланды", "tags": ["geo"], "flag": "ok"}
+{"key": "tábořiště|n", "ru": "кемпинг", "tags": ["place"], "flag": "ok"}
+{"key": "nemotora|ma", "ru": "растяпа", "tags": ["person"], "flag": "drop"}
+{"key": "Slovensko|n", "ru": "Словакия", "tags": ["geo"], "flag": "ok"}
+{"key": "pesimista|ma", "ru": "пессимист", "tags": ["person"], "flag": "ok"}
+{"key": "působiště|n", "ru": "место работы", "tags": ["place"], "flag": "ok"}
+{"key": "mluvka|ma", "ru": "болтун", "tags": ["person"], "flag": "drop"}
+{"key": "scenárista|ma", "ru": "сценарист", "tags": ["profession"], "flag": "ok"}
+{"key": "sodomita|ma", "ru": "содомит", "tags": ["person"], "flag": "drop"}
+{"key": "oligarcha|ma", "ru": "олигарх", "tags": ["person"], "flag": "ok"}
+{"key": "barista|ma", "ru": "бариста", "tags": ["profession"], "flag": "ok"}
+{"key": "mrně|n", "ru": "малыш", "tags": ["person"], "flag": "ok"}
+{"key": "trojče|n", "ru": "тройняшка", "tags": ["person"], "flag": "ok"}
+{"key": "sele|n", "ru": "поросёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "kachně|n", "ru": "утёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "ptáče|n", "ru": "птенец", "tags": ["animal"], "flag": "ok"}
+{"key": "nálezce|ma", "ru": "нашедший", "tags": ["person"], "flag": "ok"}
+{"key": "holoubě|n", "ru": "голубёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "popraviště|n", "ru": "место казни", "tags": ["place"], "flag": "ok"}
+{"key": "hnízdiště|n", "ru": "место гнездования", "tags": ["nature"], "flag": "ok"}
+{"key": "přepravce|ma", "ru": "грузоотправитель", "tags": ["profession"], "flag": "ok"}
+{"key": "Mnichov|mi", "ru": "Мюнхен", "tags": ["geo"], "flag": "ok"}
+{"key": "saranče|n", "ru": "саранча", "tags": ["animal"], "flag": "ok"}
+{"key": "káče|n", "ru": "утёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "kotviště|n", "ru": "якорная стоянка", "tags": ["place"], "flag": "ok"}
+{"key": "koupaliště|n", "ru": "открытый бассейн", "tags": ["place"], "flag": "ok"}
+{"key": "výstaviště|n", "ru": "выставочный центр", "tags": ["place", "building"], "flag": "ok"}
+{"key": "house|n", "ru": "гусёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "plátce|ma", "ru": "плательщик", "tags": ["person"], "flag": "ok"}
+{"key": "Plzeň|f", "ru": "Пльзень", "tags": ["geo"], "flag": "ok"}
+{"key": "shromaždiště|n", "ru": "место сбора", "tags": ["place"], "flag": "ok"}
+{"key": "smetiště|n", "ru": "свалка", "tags": ["place"], "flag": "ok"}
+{"key": "propadliště|n", "ru": "люк", "tags": ["place"], "flag": "drop"}
+{"key": "spáleniště|n", "ru": "пепелище", "tags": ["place"], "flag": "ok"}
+{"key": "překladiště|n", "ru": "перевалочный пункт", "tags": ["place"], "flag": "ok"}
+{"key": "slůně|n", "ru": "слонёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "svůdce|ma", "ru": "соблазнитель", "tags": ["person"], "flag": "ok"}
+{"key": "pravnouče|n", "ru": "правнук", "tags": ["family"], "flag": "ok"}
+{"key": "Morava|f", "ru": "Моравия", "tags": ["geo"], "flag": "ok"}
+{"key": "vlče|n", "ru": "волчонок", "tags": ["animal"], "flag": "ok"}
+{"key": "šuple|n", "ru": "ящик", "tags": ["furniture"], "flag": "ok"}
+{"key": "semeniště|n", "ru": "рассадник", "tags": ["nature"], "flag": "ok"}
+{"key": "vývozce|ma", "ru": "экспортёр", "tags": ["profession"], "flag": "ok"}
+{"key": "varhany|f", "ru": "орган", "tags": ["tool"], "flag": "ok"}
+{"key": "Bratislava|f", "ru": "Братислава", "tags": ["geo"], "flag": "ok"}
+{"key": "kůzle|n", "ru": "козлёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "mládí|n", "ru": "молодость", "tags": ["abstract"], "flag": "ok"}
+{"key": "orle|n", "ru": "орлёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "paterče|n", "ru": "пятерняшка", "tags": ["person"], "flag": "drop"}
+{"key": "Brno|n", "ru": "Брно", "tags": ["geo"], "flag": "ok"}
+{"key": "Slezsko|n", "ru": "Силезия", "tags": ["geo"], "flag": "ok"}
+{"key": "Labe|n", "ru": "Эльба", "tags": ["geo"], "flag": "ok"}
+{"key": "čuně|n", "ru": "свинья", "tags": ["animal"], "flag": "ok"}
+{"key": "uhlí|n", "ru": "уголь", "tags": ["material"], "flag": "ok"}
+{"key": "Česko|n", "ru": "Чехия", "tags": ["geo"], "flag": "ok"}
+{"key": "učiliště|n", "ru": "училище", "tags": ["institution", "building"], "flag": "ok"}
+{"key": "pískle|n", "ru": "птенец", "tags": ["animal"], "flag": "drop"}
+{"key": "rašeliniště|n", "ru": "торфяник", "tags": ["nature"], "flag": "ok"}
+{"key": "rýžoviště|n", "ru": "золотоносная россыпь", "tags": ["place"], "flag": "drop"}
+{"key": "Tatry|f", "ru": "Татры", "tags": ["geo"], "flag": "ok"}
+{"key": "šrotiště|n", "ru": "свалка металлолома", "tags": ["place"], "flag": "ok"}
+{"key": "kolejiště|n", "ru": "железнодорожные пути", "tags": ["place"], "flag": "ok"}
+{"key": "strniště|n", "ru": "жнивьё", "tags": ["nature"], "flag": "ok"}
+{"key": "cukroví|n", "ru": "сладости", "tags": ["food"], "flag": "ok"}
+{"key": "brankoviště|n", "ru": "площадка у ворот", "tags": ["place"], "flag": "ok"}
+{"key": "kolbiště|n", "ru": "арена", "tags": ["place"], "flag": "ok"}
+{"key": "Ostrava|f", "ru": "Острава", "tags": ["geo"], "flag": "ok"}
+{"key": "podsvinče|n", "ru": "поросёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "hádě|n", "ru": "змеёныш", "tags": ["animal"], "flag": "ok"}
+{"key": "hnojiště|n", "ru": "навозная куча", "tags": ["place"], "flag": "ok"}
+{"key": "škvrně|n", "ru": "малыш", "tags": ["person"], "flag": "drop"}
+{"key": "Vltava|f", "ru": "Влтава", "tags": ["geo"], "flag": "ok"}
+{"key": "Odra|f", "ru": "Одра", "tags": ["geo"], "flag": "ok"}
+{"key": "tratoliště|n", "ru": "лужа", "tags": ["nature"], "flag": "drop"}
+{"key": "zimoviště|n", "ru": "зимовка", "tags": ["nature"], "flag": "ok"}
+{"key": "vráně|n", "ru": "воронёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "brouzdaliště|n", "ru": "детский бассейн", "tags": ["place"], "flag": "ok"}
+{"key": "lišče|n", "ru": "лисёнок", "tags": ["animal"], "flag": "ok"}
+{"key": "baganče|n", "ru": "ботинки", "tags": ["clothing"], "flag": "drop"}
+{"key": "sportoviště|n", "ru": "спортплощадка", "tags": ["place"], "flag": "ok"}
+{"key": "Šumava|f", "ru": "Шумава", "tags": ["geo"], "flag": "ok"}
+{"key": "odbytiště|n", "ru": "рынок сбыта", "tags": ["place"], "flag": "ok"}
+{"key": "pukrle|n", "ru": "реверанс", "tags": ["abstract"], "flag": "drop"}
+{"key": "čtyřče|n", "ru": "четверняшка", "tags": ["person"], "flag": "ok"}
+{"key": "řečniště|n", "ru": "трибуна", "tags": ["place"], "flag": "ok"}
+{"key": "termitiště|n", "ru": "термитник", "tags": ["nature"], "flag": "ok"}
+{"key": "krutovládce|ma", "ru": "тиран", "tags": ["person"], "flag": "ok"}
+{"key": "orchestřiště|n", "ru": "оркестровая яма", "tags": ["place"], "flag": "ok"}
+{"key": "bahniště|n", "ru": "болото", "tags": ["nature"], "flag": "ok"}
+{"key": "osmerče|n", "ru": "восьмерняшка", "tags": ["person"], "flag": "drop"}
+{"key": "mravokárce|ma", "ru": "моралист", "tags": ["person"], "flag": "drop"}
+{"key": "Krkonoše|f", "ru": "Крконоше", "tags": ["geo"], "flag": "ok"}
+{"key": "seřadiště|n", "ru": "сборный пункт", "tags": ["place"], "flag": "ok"}
+{"key": "stavení|n", "ru": "здание", "tags": ["building"], "flag": "ok"}
+{"key": "vyžle|n", "ru": "вижла", "tags": ["animal"], "flag": "drop"}
+{"key": "jamkoviště|n", "ru": "грин", "tags": ["place"], "flag": "ok"}
+{"key": "zápasiště|n", "ru": "арена", "tags": ["place"], "flag": "ok"}
+{"key": "jmeniny|f", "ru": "именины", "tags": ["event"], "flag": "ok"}
+{"key": "paraple|n", "ru": "зонт", "tags": ["object"], "flag": "ok"}
+{"key": "samovládce|ma", "ru": "самодержец", "tags": ["person"], "flag": "drop"}
+{"key": "vole|n", "ru": "зоб", "tags": ["body"], "flag": "drop"}
+{"key": "šprťouchle|n", "ru": "шутка", "tags": ["abstract"], "flag": "drop"}
+{"key": "příslovce|n", "ru": "наречие", "tags": ["abstract"], "flag": "drop"}
+{"key": "Liberec|mi", "ru": "Либерец", "tags": ["geo"], "flag": "ok"}
+{"key": "citoslovce|n", "ru": "междометие", "tags": ["abstract"], "flag": "drop"}
+{"key": "divotvůrce|ma", "ru": "чудотворец", "tags": ["person"], "flag": "ok"}
+{"key": "rejdiště|n", "ru": "место сбора", "tags": ["place"], "flag": "drop"}
+{"key": "hradiště|n", "ru": "городище", "tags": ["place"], "flag": "ok"}
+{"key": "Olomouc|f", "ru": "Оломоуц", "tags": ["geo"], "flag": "ok"}
+{"key": "Pardubice|f", "ru": "Пардубице", "tags": ["geo"], "flag": "ok"}
+{"key": "pařeniště|n", "ru": "парник", "tags": ["place"], "flag": "ok"}
+{"key": "prtě|n", "ru": "подмастерье", "tags": ["person"], "flag": "drop"}
+{"key": "rumiště|n", "ru": "свалка", "tags": ["place"], "flag": "ok"}
+{"key": "doskočiště|n", "ru": "место приземления", "tags": ["place"], "flag": "drop"}
+{"key": "dřevce|n", "ru": "копьё", "tags": ["object"], "flag": "drop"}
+{"key": "líhniště|n", "ru": "инкубатор", "tags": ["place"], "flag": "ok"}
+{"key": "obětiště|n", "ru": "жертвенник", "tags": ["place"], "flag": "drop"}
+{"key": "samosoudce|ma", "ru": "судья", "tags": ["profession"], "flag": "drop"}
+{"key": "vícerče|n", "ru": "многорняшка", "tags": ["person"], "flag": "drop"}
+{"key": "brambořiště|n", "ru": "картофельное поле", "tags": ["place"], "flag": "ok"}
+{"key": "trdliště|n", "ru": "нерестилище", "tags": ["nature"], "flag": "ok"}
+{"key": "topeniště|n", "ru": "топка", "tags": ["object"], "flag": "ok"}
+{"key": "bábrle|n", "ru": "бантик", "tags": ["object"], "flag": "drop"}
+{"key": "Budějovice|f", "ru": "Будейовице", "tags": ["geo"], "flag": "ok"}
+{"key": "podnájemce|ma", "ru": "субарендатор", "tags": ["person"], "flag": "ok"}
+{"key": "přeprodejce|ma", "ru": "перепродавец", "tags": ["profession"], "flag": "ok"}
+{"key": "divotvorce|ma", "ru": "чудотворец", "tags": ["person"], "flag": "drop"}
+{"key": "práče|n", "ru": "пращник", "tags": ["person"], "flag": "drop"}
+{"key": "pachole|n", "ru": "мальчик", "tags": ["person"], "flag": "drop"}
+{"key": "provaziště|n", "ru": "колосники", "tags": ["place"], "flag": "drop"}
+{"key": "cikáně|n", "ru": "цыганёнок", "tags": ["person"], "flag": "drop"}
+{"key": "sedmerče|n", "ru": "семерняшка", "tags": ["person"], "flag": "drop"}
+{"key": "šesterče|n", "ru": "шестерняшка", "tags": ["person"], "flag": "drop"}
+{"key": "štokrle|n", "ru": "табурет", "tags": ["furniture"], "flag": "drop"}

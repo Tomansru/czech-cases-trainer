@@ -1,0 +1,9 @@
+{"lemma":"hříšník","problem":"bogus-variant","cell":"sg5","was":["hříšníče","hříšníku"],"should":["hříšníku"],"confidence":"medium","note":"u -ník vokativ -íku; hříšníče archaické"}
+{"lemma":"románek","problem":"bogus-variant","cell":"pl6","was":["románkách","románcích"],"should":["románcích"],"confidence":"high","note":"u -ek mi hrad jen -cích"}
+{"lemma":"vtípek","problem":"bogus-variant","cell":"pl6","was":["vtípkách","vtípcích"],"should":["vtípcích"],"confidence":"high","note":"u -ek mi hrad jen -cích"}
+{"lemma":"vlast","problem":"bogus-variant","cell":"pl3","was":["vlastem","vlastím"],"should":["vlastem"],"confidence":"medium","note":"vzor kost: vlastem"}
+{"lemma":"vlast","problem":"bogus-variant","cell":"pl6","was":["vlastech","vlastích"],"should":["vlastech"],"confidence":"medium","note":"vzor kost: vlastech"}
+{"lemma":"louka","problem":"bogus-variant","cell":"pl2","was":["louk","luk"],"should":["louk"],"confidence":"medium","note":"luk je zastaralé/jiné slovo"}
+{"lemma":"chudáček","problem":"bogus-variant","cell":"pl1","was":["chudáčci","chudáčkové"],"should":["chudáčci"],"confidence":"low","note":"-ové u zdrobnělin na -ek neobvyklé"}
+{"lemma":"chudáček","problem":"bogus-variant","cell":"pl5","was":["chudáčci","chudáčkové"],"should":["chudáčci"],"confidence":"low","note":"-ové u zdrobnělin na -ek neobvyklé"}
+{"lemma":"bradavka","problem":"wrong-translation","cell":"-","was":["сосок"],"should":["бородавка, сосок"],"confidence":"high","note":"bradavka основное значение — бородавка"}

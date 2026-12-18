@@ -18,12 +18,14 @@ import type { TemplateSet } from './templates';
 import { mulberry32 } from './rng';
 import { applyEvents } from './progress';
 import { advancePortions } from './portions';
-import { effectiveLevel, getLevelState, recordLevelResult, revealNext, type LevelChange } from './hints';
+import {
+  clampLevel, effectiveLevel, getLevelState, recordLevelResult, revealNext, supportsFor, type LevelChange,
+} from './hints';
 import { newUnitLimit, repeatOffset } from './scheduler';
 import { parseUnitKey, unitKey } from './cases';
 import { MASTERED_BOX } from './srs';
 import {
-  buildReviewQueue, generateTask, type ForcedSpec, type GenContext, type GenMemo, type HistoryEntry, type SessionConfig,
+  buildReviewQueue, generateTask, sentenceLevelFields, type ForcedSpec, type GenContext, type GenMemo, type HistoryEntry, type SessionConfig,
 } from './generators';
 import {
   describeTask, evalCaseStep, evalClassify, evalForm, evalReverse, evalSentence, evalTable, evalVzorStep, expectedText,
@@ -287,11 +289,57 @@ export function finish(s: SessionState, deps: SessionDeps, opts: { skipErrors?: 
   return advance({ ...s, part: 'errors', banner: null }, deps);
 }
 
+/** «Повторить ошибки» on the summary: run the errors left in the queue of a finished session. */
+export function repeatErrors(s: SessionState, deps: SessionDeps): SessionState {
+  if (s.phase !== 'done' || s.errorQueue.length === 0) return s;
+  return advance({ ...s, part: 'errors', banner: null }, deps);
+}
+
 /** Manual level choice for the current task's scope ('auto' re-enables auto-adjustment). Applies from the next task. */
 export function setLevel(s: SessionState, scope: string, level: Level | 'auto'): SessionState {
   const st = getLevelState(scope, s.progress);
   const ns = level === 'auto' ? { ...st, auto: true } : { level, auto: false, window: [] };
   return { ...s, progress: { ...s.progress, levels: { ...s.progress.levels, [scope]: ns } } };
+}
+
+export type LevelChoice = Level | 'auto' | 'exam';
+
+/**
+ * Hint level chosen in the session header (SPEC §6.5 «Ручной выбор»):
+ * fixes the level of the current task's scope (or re-enables «Авто»), updates the session config
+ * and — if the current task has not been touched yet (no answer step, no revealed hints) — applies it
+ * to this task right away. 'exam' switches stage 6 to «Экзамен».
+ */
+export function setSessionLevel(s: SessionState, choice: LevelChoice): SessionState {
+  const task = s.task;
+  if (!task || (task.kind !== 'form' && task.kind !== 'sentence')) return s;
+  const scope = task.scope;
+  let config = { ...s.config };
+  let progress = s.progress;
+  if (choice === 'exam') {
+    if (config.stage !== 6) return s;
+    config.exam = true;
+  } else {
+    if (config.stage === 6) config = { ...config, exam: false };
+    progress = setLevel(s, scope, choice).progress;
+    if (typeof config.level === 'number' || choice === 'auto') config.level = choice === 'auto' ? 'auto' : choice;
+  }
+  let next: SessionState = { ...s, config, progress };
+  const untouched = s.phase === 'question' && s.stepIndex === 0 && s.revealed.length === 0;
+  if (!untouched) return next;
+  const level =
+    choice === 'exam' ? 6 : choice === 'auto' ? getLevelState(scope, progress).level : clampLevel(choice, scope);
+  if (task.kind === 'form') {
+    const t = { ...task, level, supports: supportsFor(level) };
+    next = { ...next, task: t, supports: { ...t.supports } };
+  } else {
+    const lf = sentenceLevelFields(config.stage, !!config.exam, level, task.mode, task.numberFromContext, task.lexeme.gender);
+    const t = { ...task, ...lf };
+    if (!lf.vzorOptions) delete t.vzorOptions;
+    if (!lf.exam) delete t.exam;
+    next = { ...next, task: t, supports: { ...t.supports } };
+  }
+  return next;
 }
 
 export function answer(s: SessionState, input: AnswerInput, deps: SessionDeps, meta: AnswerMeta): SessionState {

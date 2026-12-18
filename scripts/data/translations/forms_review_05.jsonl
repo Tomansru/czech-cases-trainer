@@ -1,0 +1,14 @@
+{"lemma":"riziko","problem":"missing-variant","cell":"pl6","was":["rizikách"],"should":["rizicích","rizikách"],"confidence":"medium","note":"Loc pl: běžné také rizicích (k→c)"}
+{"lemma":"triko","problem":"missing-variant","cell":"pl6","was":["trikách"],"should":["tricích","trikách"],"confidence":"low","note":"Loc pl: také tricích"}
+{"lemma":"ples","problem":"bogus-variant","cell":"pl6","was":["plesech","plesích"],"should":["plesech"],"confidence":"medium","note":"plesích není u vzoru hrad běžné"}
+{"lemma":"rock","problem":"primary-order","cell":"pl6","was":["rockách","rocích"],"should":["rocích","rockách"],"confidence":"low","note":"u neživotných maskulin převažuje -cích; -ách je okrajové"}
+{"lemma":"taxík","problem":"bogus-variant","cell":"sg2","was":["taxíku","taxíka"],"should":["taxíku"],"confidence":"medium","note":"neživotné, Gen jen taxíku"}
+{"lemma":"taxík","problem":"bogus-variant","cell":"pl6","was":["taxících","taxíkách"],"should":["taxících"],"confidence":"low","note":"taxíkách není normativní u mi"}
+{"lemma":"monstrum","problem":"wrong-vzor","cell":"-","was":["město"],"should":["muzeum"],"confidence":"low","note":"sg monstrum/monstra, pl monstra/monster – vzor muzeum"}
+{"lemma":"bob","problem":"wrong-translation","cell":"-","was":["боб"],"should":["бобслей, сани"],"confidence":"low","note":"bob = bobová dráha/sáně; 'боб' двусмысленно (фасоль = fazole)"}
+{"lemma":"rukojmí","problem":"wrong-gender","cell":"-","was":["n"],"should":["ma"],"confidence":"low","note":"rukojmí je rodu mužského životného (i ženského), ne středního"}
+{"lemma":"koleno","problem":"bogus-variant","cell":"sg2","was":["kolena","kolene"],"should":["kolena"],"confidence":"medium","note":"kolene neexistuje"}
+{"lemma":"koleno","problem":"bogus-variant","cell":"sg3","was":["kolenu","koleni"],"should":["kolenu"],"confidence":"medium","note":"koleni není norma"}
+{"lemma":"koleno","problem":"bogus-variant","cell":"sg6","was":["koleni","kolenu","koleně"],"should":["kolenu"],"confidence":"medium","note":"Loc sg: kolenu; koleni/koleně není norma, navíc primární je špatně"}
+{"lemma":"koleno","problem":"bogus-variant","cell":"pl2","was":["kolen","kolenou"],"should":["kolen"],"confidence":"medium","note":"kolenou je zast./dualový tvar"}
+{"lemma":"koleno","problem":"bogus-variant","cell":"pl6","was":["kolenou","kolenech"],"should":["kolenech"],"confidence":"medium","note":"Loc pl: kolenech; kolenou je dualový relikt"}
