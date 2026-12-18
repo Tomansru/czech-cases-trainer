@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fafaf9;
+  --fg: #1c1917;
+  --muted: #57534e;
+  --line: #d6d3d1;
+  --accent: #2563eb;
+  --ok: #15803d;
+  --warn: #a16207;
+  --bad: #b91c1c;
+  --card: #ffffff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.45;
+}
+:root[data-theme='dark'] {
+  --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --accent: #60a5fa;
+  --ok: #4ade80; --warn: #facc15; --bad: #f87171; --card: #292524;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --accent: #60a5fa;
+    --ok: #4ade80; --warn: #facc15; --bad: #f87171; --card: #292524;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+a { color: var(--accent); }
+.nav { display: flex; gap: 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.nav a.active { font-weight: 600; text-decoration: none; }
+.main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.muted { color: var(--muted); }
+.notice { background: var(--warn); color: #000; padding: 0.5rem 1rem; }
+.stub h1 { margin-top: 0; }
+.debug fieldset { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 1rem; }
+.debug label { display: inline-flex; gap: 0.3rem; align-items: center; margin: 0.2rem 0.8rem 0.2rem 0; }
+.debug .task { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.debug .big { font-size: 1.5rem; }
+.debug .opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.debug button { min-height: 2.5rem; padding: 0 0.9rem; font: inherit; }
+.debug input[type='text'] { font-size: 1.25rem; padding: 0.3rem 0.5rem; min-width: 14rem; }
+.debug .ok { color: var(--ok); } .debug .dia { color: var(--warn); } .debug .bad { color: var(--bad); }
+.debug .trigger { text-decoration: underline; font-weight: 600; }
+.debug .agr { font-style: italic; text-decoration: underline dotted; }
+.debug pre { white-space: pre-wrap; font-size: 0.8rem; background: var(--card); padding: 0.5rem; border-radius: 6px; max-height: 20rem; overflow: auto; }
+.debug table { border-collapse: collapse; }
+.debug td, .debug th { border: 1px solid var(--line); padding: 0.2rem 0.4rem; }
+.debug .hl { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

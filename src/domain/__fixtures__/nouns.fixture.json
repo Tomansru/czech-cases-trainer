@@ -1,0 +1,3652 @@
+[
+ {
+  "id": "pán",
+  "lemma": "pán",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "pán"
+    ],
+    [
+     "pána"
+    ],
+    [
+     "pánovi",
+     "pánu"
+    ],
+    [
+     "pána"
+    ],
+    [
+     "pane"
+    ],
+    [
+     "pánovi",
+     "pánu"
+    ],
+    [
+     "pánem"
+    ]
+   ],
+   "pl": [
+    [
+     "páni",
+     "pánové"
+    ],
+    [
+     "pánů"
+    ],
+    [
+     "pánům"
+    ],
+    [
+     "pány"
+    ],
+    [
+     "páni",
+     "pánové"
+    ],
+    [
+     "pánech"
+    ],
+    [
+     "pány"
+    ]
+   ]
+  },
+  "ru": "господин",
+  "tags": [
+   "person"
+  ],
+  "rank": 250,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "student",
+  "lemma": "student",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "student"
+    ],
+    [
+     "studenta"
+    ],
+    [
+     "studentovi",
+     "studentu"
+    ],
+    [
+     "studenta"
+    ],
+    [
+     "studente"
+    ],
+    [
+     "studentovi",
+     "studentu"
+    ],
+    [
+     "studentem"
+    ]
+   ],
+   "pl": [
+    [
+     "studenti"
+    ],
+    [
+     "studentů"
+    ],
+    [
+     "studentům"
+    ],
+    [
+     "studenty"
+    ],
+    [
+     "studenti"
+    ],
+    [
+     "studentech"
+    ],
+    [
+     "studenty"
+    ]
+   ]
+  },
+  "ru": "студент",
+  "tags": [
+   "person"
+  ],
+  "rank": 180,
+  "irregular": false
+ },
+ {
+  "id": "kluk",
+  "lemma": "kluk",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "kluk"
+    ],
+    [
+     "kluka"
+    ],
+    [
+     "klukovi",
+     "kluku"
+    ],
+    [
+     "kluka"
+    ],
+    [
+     "kluku"
+    ],
+    [
+     "klukovi",
+     "kluku"
+    ],
+    [
+     "klukem"
+    ]
+   ],
+   "pl": [
+    [
+     "kluci"
+    ],
+    [
+     "kluků"
+    ],
+    [
+     "klukům"
+    ],
+    [
+     "kluky"
+    ],
+    [
+     "kluci"
+    ],
+    [
+     "klucích"
+    ],
+    [
+     "kluky"
+    ]
+   ]
+  },
+  "ru": "мальчик, парень",
+  "tags": [
+   "person"
+  ],
+  "rank": 320,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "pes",
+  "lemma": "pes",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "pes"
+    ],
+    [
+     "psa"
+    ],
+    [
+     "psovi",
+     "psu"
+    ],
+    [
+     "psa"
+    ],
+    [
+     "pse"
+    ],
+    [
+     "psovi",
+     "psu"
+    ],
+    [
+     "psem"
+    ]
+   ],
+   "pl": [
+    [
+     "psi"
+    ],
+    [
+     "psů"
+    ],
+    [
+     "psům"
+    ],
+    [
+     "psy"
+    ],
+    [
+     "psi"
+    ],
+    [
+     "psech"
+    ],
+    [
+     "psy"
+    ]
+   ]
+  },
+  "ru": "собака",
+  "tags": [
+   "animal"
+  ],
+  "rank": 210,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "bratr",
+  "lemma": "bratr",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "bratr"
+    ],
+    [
+     "bratra"
+    ],
+    [
+     "bratrovi",
+     "bratru"
+    ],
+    [
+     "bratra"
+    ],
+    [
+     "bratře"
+    ],
+    [
+     "bratrovi",
+     "bratru"
+    ],
+    [
+     "bratrem"
+    ]
+   ],
+   "pl": [
+    [
+     "bratři"
+    ],
+    [
+     "bratrů"
+    ],
+    [
+     "bratrům"
+    ],
+    [
+     "bratry"
+    ],
+    [
+     "bratři"
+    ],
+    [
+     "bratrech"
+    ],
+    [
+     "bratry"
+    ]
+   ]
+  },
+  "ru": "брат",
+  "tags": [
+   "family",
+   "person"
+  ],
+  "rank": 150,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "doktor",
+  "lemma": "doktor",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "doktor"
+    ],
+    [
+     "doktora"
+    ],
+    [
+     "doktorovi",
+     "doktoru"
+    ],
+    [
+     "doktora"
+    ],
+    [
+     "doktore"
+    ],
+    [
+     "doktorovi",
+     "doktoru"
+    ],
+    [
+     "doktorem"
+    ]
+   ],
+   "pl": [
+    [
+     "doktoři"
+    ],
+    [
+     "doktorů"
+    ],
+    [
+     "doktorům"
+    ],
+    [
+     "doktory"
+    ],
+    [
+     "doktoři"
+    ],
+    [
+     "doktorech"
+    ],
+    [
+     "doktory"
+    ]
+   ]
+  },
+  "ru": "доктор",
+  "tags": [
+   "profession",
+   "person"
+  ],
+  "rank": 400,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "Petr",
+  "lemma": "Petr",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "Petr"
+    ],
+    [
+     "Petra"
+    ],
+    [
+     "Petrovi"
+    ],
+    [
+     "Petra"
+    ],
+    [
+     "Petře"
+    ],
+    [
+     "Petrovi"
+    ],
+    [
+     "Petrem"
+    ]
+   ],
+   "pl": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "ru": "Петр",
+  "tags": [
+   "name",
+   "person"
+  ],
+  "rank": 600,
+  "irregular": false,
+  "alt": true,
+  "only": "sg"
+ },
+ {
+  "id": "člověk",
+  "lemma": "člověk",
+  "gender": "ma",
+  "vzor": "pán",
+  "forms": {
+   "sg": [
+    [
+     "člověk"
+    ],
+    [
+     "člověka"
+    ],
+    [
+     "člověku",
+     "člověkovi"
+    ],
+    [
+     "člověka"
+    ],
+    [
+     "člověče"
+    ],
+    [
+     "člověku",
+     "člověkovi"
+    ],
+    [
+     "člověkem"
+    ]
+   ],
+   "pl": [
+    [
+     "lidé",
+     "lidi"
+    ],
+    [
+     "lidí"
+    ],
+    [
+     "lidem"
+    ],
+    [
+     "lidi"
+    ],
+    [
+     "lidé",
+     "lidi"
+    ],
+    [
+     "lidech"
+    ],
+    [
+     "lidmi"
+    ]
+   ]
+  },
+  "ru": "человек",
+  "tags": [
+   "person"
+  ],
+  "rank": 1,
+  "irregular": true,
+  "alt": true
+ },
+ {
+  "id": "muž",
+  "lemma": "muž",
+  "gender": "ma",
+  "vzor": "muž",
+  "forms": {
+   "sg": [
+    [
+     "muž"
+    ],
+    [
+     "muže"
+    ],
+    [
+     "muži",
+     "mužovi"
+    ],
+    [
+     "muže"
+    ],
+    [
+     "muži"
+    ],
+    [
+     "muži",
+     "mužovi"
+    ],
+    [
+     "mužem"
+    ]
+   ],
+   "pl": [
+    [
+     "muži",
+     "mužové"
+    ],
+    [
+     "mužů"
+    ],
+    [
+     "mužům"
+    ],
+    [
+     "muže"
+    ],
+    [
+     "muži",
+     "mužové"
+    ],
+    [
+     "mužích"
+    ],
+    [
+     "muži"
+    ]
+   ]
+  },
+  "ru": "мужчина",
+  "tags": [
+   "person"
+  ],
+  "rank": 90,
+  "irregular": false
+ },
+ {
+  "id": "učitel",
+  "lemma": "učitel",
+  "gender": "ma",
+  "vzor": "muž",
+  "forms": {
+   "sg": [
+    [
+     "učitel"
+    ],
+    [
+     "učitele"
+    ],
+    [
+     "učiteli",
+     "učitelovi"
+    ],
+    [
+     "učitele"
+    ],
+    [
+     "učiteli"
+    ],
+    [
+     "učiteli",
+     "učitelovi"
+    ],
+    [
+     "učitelem"
+    ]
+   ],
+   "pl": [
+    [
+     "učitelé"
+    ],
+    [
+     "učitelů"
+    ],
+    [
+     "učitelům"
+    ],
+    [
+     "učitele"
+    ],
+    [
+     "učitelé"
+    ],
+    [
+     "učitelích"
+    ],
+    [
+     "učiteli"
+    ]
+   ]
+  },
+  "ru": "учитель",
+  "tags": [
+   "profession",
+   "person"
+  ],
+  "rank": 260,
+  "irregular": false
+ },
+ {
+  "id": "otec",
+  "lemma": "otec",
+  "gender": "ma",
+  "vzor": "muž",
+  "forms": {
+   "sg": [
+    [
+     "otec"
+    ],
+    [
+     "otce"
+    ],
+    [
+     "otci",
+     "otcovi"
+    ],
+    [
+     "otce"
+    ],
+    [
+     "otče"
+    ],
+    [
+     "otci",
+     "otcovi"
+    ],
+    [
+     "otcem"
+    ]
+   ],
+   "pl": [
+    [
+     "otcové",
+     "otci"
+    ],
+    [
+     "otců"
+    ],
+    [
+     "otcům"
+    ],
+    [
+     "otce"
+    ],
+    [
+     "otcové",
+     "otci"
+    ],
+    [
+     "otcích"
+    ],
+    [
+     "otci"
+    ]
+   ]
+  },
+  "ru": "отец",
+  "tags": [
+   "family",
+   "person"
+  ],
+  "rank": 120,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "lékař",
+  "lemma": "lékař",
+  "gender": "ma",
+  "vzor": "muž",
+  "forms": {
+   "sg": [
+    [
+     "lékař"
+    ],
+    [
+     "lékaře"
+    ],
+    [
+     "lékaři",
+     "lékařovi"
+    ],
+    [
+     "lékaře"
+    ],
+    [
+     "lékaři"
+    ],
+    [
+     "lékaři",
+     "lékařovi"
+    ],
+    [
+     "lékařem"
+    ]
+   ],
+   "pl": [
+    [
+     "lékaři"
+    ],
+    [
+     "lékařů"
+    ],
+    [
+     "lékařům"
+    ],
+    [
+     "lékaře"
+    ],
+    [
+     "lékaři"
+    ],
+    [
+     "lékařích"
+    ],
+    [
+     "lékaři"
+    ]
+   ]
+  },
+  "ru": "врач",
+  "tags": [
+   "profession",
+   "person"
+  ],
+  "rank": 300,
+  "irregular": false
+ },
+ {
+  "id": "kolega",
+  "lemma": "kolega",
+  "gender": "ma",
+  "vzor": "předseda",
+  "forms": {
+   "sg": [
+    [
+     "kolega"
+    ],
+    [
+     "kolegy"
+    ],
+    [
+     "kolegovi"
+    ],
+    [
+     "kolegu"
+    ],
+    [
+     "kolego"
+    ],
+    [
+     "kolegovi"
+    ],
+    [
+     "kolegou"
+    ]
+   ],
+   "pl": [
+    [
+     "kolegové"
+    ],
+    [
+     "kolegů"
+    ],
+    [
+     "kolegům"
+    ],
+    [
+     "kolegy"
+    ],
+    [
+     "kolegové"
+    ],
+    [
+     "kolezích"
+    ],
+    [
+     "kolegy"
+    ]
+   ]
+  },
+  "ru": "коллега",
+  "tags": [
+   "profession",
+   "person"
+  ],
+  "rank": 420,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "turista",
+  "lemma": "turista",
+  "gender": "ma",
+  "vzor": "předseda",
+  "forms": {
+   "sg": [
+    [
+     "turista"
+    ],
+    [
+     "turisty"
+    ],
+    [
+     "turistovi"
+    ],
+    [
+     "turistu"
+    ],
+    [
+     "turisto"
+    ],
+    [
+     "turistovi"
+    ],
+    [
+     "turistou"
+    ]
+   ],
+   "pl": [
+    [
+     "turisté"
+    ],
+    [
+     "turistů"
+    ],
+    [
+     "turistům"
+    ],
+    [
+     "turisty"
+    ],
+    [
+     "turisté"
+    ],
+    [
+     "turistech"
+    ],
+    [
+     "turisty"
+    ]
+   ]
+  },
+  "ru": "турист",
+  "tags": [
+   "person"
+  ],
+  "rank": 900,
+  "irregular": false
+ },
+ {
+  "id": "soudce",
+  "lemma": "soudce",
+  "gender": "ma",
+  "vzor": "soudce",
+  "forms": {
+   "sg": [
+    [
+     "soudce"
+    ],
+    [
+     "soudce"
+    ],
+    [
+     "soudci",
+     "soudcovi"
+    ],
+    [
+     "soudce"
+    ],
+    [
+     "soudce"
+    ],
+    [
+     "soudci",
+     "soudcovi"
+    ],
+    [
+     "soudcem"
+    ]
+   ],
+   "pl": [
+    [
+     "soudci",
+     "soudcové"
+    ],
+    [
+     "soudců"
+    ],
+    [
+     "soudcům"
+    ],
+    [
+     "soudce"
+    ],
+    [
+     "soudci",
+     "soudcové"
+    ],
+    [
+     "soudcích"
+    ],
+    [
+     "soudci"
+    ]
+   ]
+  },
+  "ru": "судья",
+  "tags": [
+   "profession",
+   "person"
+  ],
+  "rank": 700,
+  "irregular": false
+ },
+ {
+  "id": "průvodce",
+  "lemma": "průvodce",
+  "gender": "ma",
+  "vzor": "soudce",
+  "forms": {
+   "sg": [
+    [
+     "průvodce"
+    ],
+    [
+     "průvodce"
+    ],
+    [
+     "průvodci",
+     "průvodcovi"
+    ],
+    [
+     "průvodce"
+    ],
+    [
+     "průvodce"
+    ],
+    [
+     "průvodci",
+     "průvodcovi"
+    ],
+    [
+     "průvodcem"
+    ]
+   ],
+   "pl": [
+    [
+     "průvodci",
+     "průvodcové"
+    ],
+    [
+     "průvodců"
+    ],
+    [
+     "průvodcům"
+    ],
+    [
+     "průvodce"
+    ],
+    [
+     "průvodci",
+     "průvodcové"
+    ],
+    [
+     "průvodcích"
+    ],
+    [
+     "průvodci"
+    ]
+   ]
+  },
+  "ru": "гид, проводник",
+  "tags": [
+   "profession",
+   "person"
+  ],
+  "rank": 1200,
+  "irregular": false
+ },
+ {
+  "id": "hrad",
+  "lemma": "hrad",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "hrad"
+    ],
+    [
+     "hradu"
+    ],
+    [
+     "hradu"
+    ],
+    [
+     "hrad"
+    ],
+    [
+     "hrade"
+    ],
+    [
+     "hradě",
+     "hradu"
+    ],
+    [
+     "hradem"
+    ]
+   ],
+   "pl": [
+    [
+     "hrady"
+    ],
+    [
+     "hradů"
+    ],
+    [
+     "hradům"
+    ],
+    [
+     "hrady"
+    ],
+    [
+     "hrady"
+    ],
+    [
+     "hradech"
+    ],
+    [
+     "hrady"
+    ]
+   ]
+  },
+  "ru": "замок",
+  "tags": [
+   "building"
+  ],
+  "rank": 800,
+  "irregular": false
+ },
+ {
+  "id": "stůl",
+  "lemma": "stůl",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "stůl"
+    ],
+    [
+     "stolu"
+    ],
+    [
+     "stolu"
+    ],
+    [
+     "stůl"
+    ],
+    [
+     "stole"
+    ],
+    [
+     "stole",
+     "stolu"
+    ],
+    [
+     "stolem"
+    ]
+   ],
+   "pl": [
+    [
+     "stoly"
+    ],
+    [
+     "stolů"
+    ],
+    [
+     "stolům"
+    ],
+    [
+     "stoly"
+    ],
+    [
+     "stoly"
+    ],
+    [
+     "stolech"
+    ],
+    [
+     "stoly"
+    ]
+   ]
+  },
+  "ru": "стол",
+  "tags": [
+   "furniture"
+  ],
+  "rank": 350,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "dům",
+  "lemma": "dům",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "dům"
+    ],
+    [
+     "domu"
+    ],
+    [
+     "domu"
+    ],
+    [
+     "dům"
+    ],
+    [
+     "dome"
+    ],
+    [
+     "domě",
+     "domu"
+    ],
+    [
+     "domem"
+    ]
+   ],
+   "pl": [
+    [
+     "domy"
+    ],
+    [
+     "domů"
+    ],
+    [
+     "domům"
+    ],
+    [
+     "domy"
+    ],
+    [
+     "domy"
+    ],
+    [
+     "domech"
+    ],
+    [
+     "domy"
+    ]
+   ]
+  },
+  "ru": "дом",
+  "tags": [
+   "building"
+  ],
+  "rank": 60,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "obchod",
+  "lemma": "obchod",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "obchod"
+    ],
+    [
+     "obchodu"
+    ],
+    [
+     "obchodu"
+    ],
+    [
+     "obchod"
+    ],
+    [
+     "obchode"
+    ],
+    [
+     "obchodě"
+    ],
+    [
+     "obchodem"
+    ]
+   ],
+   "pl": [
+    [
+     "obchody"
+    ],
+    [
+     "obchodů"
+    ],
+    [
+     "obchodům"
+    ],
+    [
+     "obchody"
+    ],
+    [
+     "obchody"
+    ],
+    [
+     "obchodech"
+    ],
+    [
+     "obchody"
+    ]
+   ]
+  },
+  "ru": "магазин",
+  "tags": [
+   "building",
+   "institution"
+  ],
+  "rank": 380,
+  "irregular": false
+ },
+ {
+  "id": "les",
+  "lemma": "les",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "les"
+    ],
+    [
+     "lesa"
+    ],
+    [
+     "lesu"
+    ],
+    [
+     "les"
+    ],
+    [
+     "lese"
+    ],
+    [
+     "lese",
+     "lesu"
+    ],
+    [
+     "lesem"
+    ]
+   ],
+   "pl": [
+    [
+     "lesy"
+    ],
+    [
+     "lesů"
+    ],
+    [
+     "lesům"
+    ],
+    [
+     "lesy"
+    ],
+    [
+     "lesy"
+    ],
+    [
+     "lesích"
+    ],
+    [
+     "lesy"
+    ]
+   ]
+  },
+  "ru": "лес",
+  "tags": [
+   "nature",
+   "place"
+  ],
+  "rank": 330,
+  "irregular": false
+ },
+ {
+  "id": "park",
+  "lemma": "park",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "park"
+    ],
+    [
+     "parku"
+    ],
+    [
+     "parku"
+    ],
+    [
+     "park"
+    ],
+    [
+     "parku"
+    ],
+    [
+     "parku"
+    ],
+    [
+     "parkem"
+    ]
+   ],
+   "pl": [
+    [
+     "parky"
+    ],
+    [
+     "parků"
+    ],
+    [
+     "parkům"
+    ],
+    [
+     "parky"
+    ],
+    [
+     "parky"
+    ],
+    [
+     "parcích"
+    ],
+    [
+     "parky"
+    ]
+   ]
+  },
+  "ru": "парк",
+  "tags": [
+   "place"
+  ],
+  "rank": 650,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "autobus",
+  "lemma": "autobus",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "autobus"
+    ],
+    [
+     "autobusu"
+    ],
+    [
+     "autobusu"
+    ],
+    [
+     "autobus"
+    ],
+    [
+     "autobuse"
+    ],
+    [
+     "autobusu"
+    ],
+    [
+     "autobusem"
+    ]
+   ],
+   "pl": [
+    [
+     "autobusy"
+    ],
+    [
+     "autobusů"
+    ],
+    [
+     "autobusům"
+    ],
+    [
+     "autobusy"
+    ],
+    [
+     "autobusy"
+    ],
+    [
+     "autobusech"
+    ],
+    [
+     "autobusy"
+    ]
+   ]
+  },
+  "ru": "автобус",
+  "tags": [
+   "vehicle"
+  ],
+  "rank": 720,
+  "irregular": false
+ },
+ {
+  "id": "vlak",
+  "lemma": "vlak",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "vlak"
+    ],
+    [
+     "vlaku"
+    ],
+    [
+     "vlaku"
+    ],
+    [
+     "vlak"
+    ],
+    [
+     "vlaku"
+    ],
+    [
+     "vlaku"
+    ],
+    [
+     "vlakem"
+    ]
+   ],
+   "pl": [
+    [
+     "vlaky"
+    ],
+    [
+     "vlaků"
+    ],
+    [
+     "vlakům"
+    ],
+    [
+     "vlaky"
+    ],
+    [
+     "vlaky"
+    ],
+    [
+     "vlacích"
+    ],
+    [
+     "vlaky"
+    ]
+   ]
+  },
+  "ru": "поезд",
+  "tags": [
+   "vehicle"
+  ],
+  "rank": 600,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "oběd",
+  "lemma": "oběd",
+  "gender": "mi",
+  "vzor": "hrad",
+  "forms": {
+   "sg": [
+    [
+     "oběd"
+    ],
+    [
+     "oběda",
+     "obědu"
+    ],
+    [
+     "obědu"
+    ],
+    [
+     "oběd"
+    ],
+    [
+     "oběde"
+    ],
+    [
+     "obědě"
+    ],
+    [
+     "obědem"
+    ]
+   ],
+   "pl": [
+    [
+     "obědy"
+    ],
+    [
+     "obědů"
+    ],
+    [
+     "obědům"
+    ],
+    [
+     "obědy"
+    ],
+    [
+     "obědy"
+    ],
+    [
+     "obědech"
+    ],
+    [
+     "obědy"
+    ]
+   ]
+  },
+  "ru": "обед",
+  "tags": [
+   "food",
+   "event"
+  ],
+  "rank": 750,
+  "irregular": false
+ },
+ {
+  "id": "stroj",
+  "lemma": "stroj",
+  "gender": "mi",
+  "vzor": "stroj",
+  "forms": {
+   "sg": [
+    [
+     "stroj"
+    ],
+    [
+     "stroje"
+    ],
+    [
+     "stroji"
+    ],
+    [
+     "stroj"
+    ],
+    [
+     "stroji"
+    ],
+    [
+     "stroji"
+    ],
+    [
+     "strojem"
+    ]
+   ],
+   "pl": [
+    [
+     "stroje"
+    ],
+    [
+     "strojů"
+    ],
+    [
+     "strojům"
+    ],
+    [
+     "stroje"
+    ],
+    [
+     "stroje"
+    ],
+    [
+     "strojích"
+    ],
+    [
+     "stroji"
+    ]
+   ]
+  },
+  "ru": "машина, механизм",
+  "tags": [
+   "tool",
+   "object"
+  ],
+  "rank": 900,
+  "irregular": false
+ },
+ {
+  "id": "čaj",
+  "lemma": "čaj",
+  "gender": "mi",
+  "vzor": "stroj",
+  "forms": {
+   "sg": [
+    [
+     "čaj"
+    ],
+    [
+     "čaje"
+    ],
+    [
+     "čaji"
+    ],
+    [
+     "čaj"
+    ],
+    [
+     "čaji"
+    ],
+    [
+     "čaji"
+    ],
+    [
+     "čajem"
+    ]
+   ],
+   "pl": [
+    [
+     "čaje"
+    ],
+    [
+     "čajů"
+    ],
+    [
+     "čajům"
+    ],
+    [
+     "čaje"
+    ],
+    [
+     "čaje"
+    ],
+    [
+     "čajích"
+    ],
+    [
+     "čaji"
+    ]
+   ]
+  },
+  "ru": "чай",
+  "tags": [
+   "drink"
+  ],
+  "rank": 1100,
+  "irregular": false
+ },
+ {
+  "id": "pokoj",
+  "lemma": "pokoj",
+  "gender": "mi",
+  "vzor": "stroj",
+  "forms": {
+   "sg": [
+    [
+     "pokoj"
+    ],
+    [
+     "pokoje"
+    ],
+    [
+     "pokoji"
+    ],
+    [
+     "pokoj"
+    ],
+    [
+     "pokoji"
+    ],
+    [
+     "pokoji"
+    ],
+    [
+     "pokojem"
+    ]
+   ],
+   "pl": [
+    [
+     "pokoje"
+    ],
+    [
+     "pokojů"
+    ],
+    [
+     "pokojům"
+    ],
+    [
+     "pokoje"
+    ],
+    [
+     "pokoje"
+    ],
+    [
+     "pokojích"
+    ],
+    [
+     "pokoji"
+    ]
+   ]
+  },
+  "ru": "комната",
+  "tags": [
+   "room"
+  ],
+  "rank": 500,
+  "irregular": false
+ },
+ {
+  "id": "žena",
+  "lemma": "žena",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "žena"
+    ],
+    [
+     "ženy"
+    ],
+    [
+     "ženě"
+    ],
+    [
+     "ženu"
+    ],
+    [
+     "ženo"
+    ],
+    [
+     "ženě"
+    ],
+    [
+     "ženou"
+    ]
+   ],
+   "pl": [
+    [
+     "ženy"
+    ],
+    [
+     "žen"
+    ],
+    [
+     "ženám"
+    ],
+    [
+     "ženy"
+    ],
+    [
+     "ženy"
+    ],
+    [
+     "ženách"
+    ],
+    [
+     "ženami"
+    ]
+   ]
+  },
+  "ru": "женщина, жена",
+  "tags": [
+   "person",
+   "family"
+  ],
+  "rank": 80,
+  "irregular": false
+ },
+ {
+  "id": "škola",
+  "lemma": "škola",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "škola"
+    ],
+    [
+     "školy"
+    ],
+    [
+     "škole"
+    ],
+    [
+     "školu"
+    ],
+    [
+     "školo"
+    ],
+    [
+     "škole"
+    ],
+    [
+     "školou"
+    ]
+   ],
+   "pl": [
+    [
+     "školy"
+    ],
+    [
+     "škol"
+    ],
+    [
+     "školám"
+    ],
+    [
+     "školy"
+    ],
+    [
+     "školy"
+    ],
+    [
+     "školách"
+    ],
+    [
+     "školami"
+    ]
+   ]
+  },
+  "ru": "школа",
+  "tags": [
+   "building",
+   "institution"
+  ],
+  "rank": 140,
+  "irregular": false
+ },
+ {
+  "id": "kniha",
+  "lemma": "kniha",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "kniha"
+    ],
+    [
+     "knihy"
+    ],
+    [
+     "knize"
+    ],
+    [
+     "knihu"
+    ],
+    [
+     "kniho"
+    ],
+    [
+     "knize"
+    ],
+    [
+     "knihou"
+    ]
+   ],
+   "pl": [
+    [
+     "knihy"
+    ],
+    [
+     "knih"
+    ],
+    [
+     "knihám"
+    ],
+    [
+     "knihy"
+    ],
+    [
+     "knihy"
+    ],
+    [
+     "knihách"
+    ],
+    [
+     "knihami"
+    ]
+   ]
+  },
+  "ru": "книга",
+  "tags": [
+   "object",
+   "document"
+  ],
+  "rank": 200,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "sestra",
+  "lemma": "sestra",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "sestra"
+    ],
+    [
+     "sestry"
+    ],
+    [
+     "sestře"
+    ],
+    [
+     "sestru"
+    ],
+    [
+     "sestro"
+    ],
+    [
+     "sestře"
+    ],
+    [
+     "sestrou"
+    ]
+   ],
+   "pl": [
+    [
+     "sestry"
+    ],
+    [
+     "sester"
+    ],
+    [
+     "sestrám"
+    ],
+    [
+     "sestry"
+    ],
+    [
+     "sestry"
+    ],
+    [
+     "sestrách"
+    ],
+    [
+     "sestrami"
+    ]
+   ]
+  },
+  "ru": "сестра",
+  "tags": [
+   "family",
+   "person"
+  ],
+  "rank": 230,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "káva",
+  "lemma": "káva",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "káva"
+    ],
+    [
+     "kávy"
+    ],
+    [
+     "kávě"
+    ],
+    [
+     "kávu"
+    ],
+    [
+     "kávo"
+    ],
+    [
+     "kávě"
+    ],
+    [
+     "kávou"
+    ]
+   ],
+   "pl": [
+    [
+     "kávy"
+    ],
+    [
+     "káv"
+    ],
+    [
+     "kávám"
+    ],
+    [
+     "kávy"
+    ],
+    [
+     "kávy"
+    ],
+    [
+     "kávách"
+    ],
+    [
+     "kávami"
+    ]
+   ]
+  },
+  "ru": "кофе",
+  "tags": [
+   "drink"
+  ],
+  "rank": 950,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "pošta",
+  "lemma": "pošta",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "pošta"
+    ],
+    [
+     "pošty"
+    ],
+    [
+     "poště"
+    ],
+    [
+     "poštu"
+    ],
+    [
+     "pošto"
+    ],
+    [
+     "poště"
+    ],
+    [
+     "poštou"
+    ]
+   ],
+   "pl": [
+    [
+     "pošty"
+    ],
+    [
+     "pošt"
+    ],
+    [
+     "poštám"
+    ],
+    [
+     "pošty"
+    ],
+    [
+     "pošty"
+    ],
+    [
+     "poštách"
+    ],
+    [
+     "poštami"
+    ]
+   ]
+  },
+  "ru": "почта",
+  "tags": [
+   "institution",
+   "building"
+  ],
+  "rank": 1000,
+  "irregular": false,
+  "locPrep": "na"
+ },
+ {
+  "id": "Praha",
+  "lemma": "Praha",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "Praha"
+    ],
+    [
+     "Prahy"
+    ],
+    [
+     "Praze"
+    ],
+    [
+     "Prahu"
+    ],
+    [
+     "Praho"
+    ],
+    [
+     "Praze"
+    ],
+    [
+     "Prahou"
+    ]
+   ],
+   "pl": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "ru": "Прага",
+  "tags": [
+   "geo"
+  ],
+  "rank": 170,
+  "irregular": false,
+  "alt": true,
+  "only": "sg"
+ },
+ {
+  "id": "Jana",
+  "lemma": "Jana",
+  "gender": "f",
+  "vzor": "žena",
+  "forms": {
+   "sg": [
+    [
+     "Jana"
+    ],
+    [
+     "Jany"
+    ],
+    [
+     "Janě"
+    ],
+    [
+     "Janu"
+    ],
+    [
+     "Jano"
+    ],
+    [
+     "Janě"
+    ],
+    [
+     "Janou"
+    ]
+   ],
+   "pl": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "ru": "Яна",
+  "tags": [
+   "name",
+   "person"
+  ],
+  "rank": 1300,
+  "irregular": false,
+  "only": "sg"
+ },
+ {
+  "id": "růže",
+  "lemma": "růže",
+  "gender": "f",
+  "vzor": "růže",
+  "forms": {
+   "sg": [
+    [
+     "růže"
+    ],
+    [
+     "růže"
+    ],
+    [
+     "růži"
+    ],
+    [
+     "růži"
+    ],
+    [
+     "růže"
+    ],
+    [
+     "růži"
+    ],
+    [
+     "růží"
+    ]
+   ],
+   "pl": [
+    [
+     "růže"
+    ],
+    [
+     "růží"
+    ],
+    [
+     "růžím"
+    ],
+    [
+     "růže"
+    ],
+    [
+     "růže"
+    ],
+    [
+     "růžích"
+    ],
+    [
+     "růžemi"
+    ]
+   ]
+  },
+  "ru": "роза",
+  "tags": [
+   "nature",
+   "object"
+  ],
+  "rank": 2100,
+  "irregular": false
+ },
+ {
+  "id": "ulice",
+  "lemma": "ulice",
+  "gender": "f",
+  "vzor": "růže",
+  "forms": {
+   "sg": [
+    [
+     "ulice"
+    ],
+    [
+     "ulice"
+    ],
+    [
+     "ulici"
+    ],
+    [
+     "ulici"
+    ],
+    [
+     "ulice"
+    ],
+    [
+     "ulici"
+    ],
+    [
+     "ulicí"
+    ]
+   ],
+   "pl": [
+    [
+     "ulice"
+    ],
+    [
+     "ulic"
+    ],
+    [
+     "ulicím"
+    ],
+    [
+     "ulice"
+    ],
+    [
+     "ulice"
+    ],
+    [
+     "ulicích"
+    ],
+    [
+     "ulicemi"
+    ]
+   ]
+  },
+  "ru": "улица",
+  "tags": [
+   "place"
+  ],
+  "rank": 270,
+  "irregular": false,
+  "locPrep": "na"
+ },
+ {
+  "id": "restaurace",
+  "lemma": "restaurace",
+  "gender": "f",
+  "vzor": "růže",
+  "forms": {
+   "sg": [
+    [
+     "restaurace"
+    ],
+    [
+     "restaurace"
+    ],
+    [
+     "restauraci"
+    ],
+    [
+     "restauraci"
+    ],
+    [
+     "restaurace"
+    ],
+    [
+     "restauraci"
+    ],
+    [
+     "restaurací"
+    ]
+   ],
+   "pl": [
+    [
+     "restaurace"
+    ],
+    [
+     "restaurací"
+    ],
+    [
+     "restauracím"
+    ],
+    [
+     "restaurace"
+    ],
+    [
+     "restaurace"
+    ],
+    [
+     "restauracích"
+    ],
+    [
+     "restauracemi"
+    ]
+   ]
+  },
+  "ru": "ресторан",
+  "tags": [
+   "building",
+   "institution"
+  ],
+  "rank": 880,
+  "irregular": false
+ },
+ {
+  "id": "dveře",
+  "lemma": "dveře",
+  "gender": "f",
+  "vzor": "růže",
+  "forms": {
+   "sg": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "pl": [
+    [
+     "dveře"
+    ],
+    [
+     "dveří"
+    ],
+    [
+     "dveřím"
+    ],
+    [
+     "dveře"
+    ],
+    [
+     "dveře"
+    ],
+    [
+     "dveřích"
+    ],
+    [
+     "dveřmi"
+    ]
+   ]
+  },
+  "ru": "дверь",
+  "tags": [
+   "object"
+  ],
+  "rank": 360,
+  "irregular": true,
+  "alt": true,
+  "only": "pl"
+ },
+ {
+  "id": "píseň",
+  "lemma": "píseň",
+  "gender": "f",
+  "vzor": "píseň",
+  "forms": {
+   "sg": [
+    [
+     "píseň"
+    ],
+    [
+     "písně"
+    ],
+    [
+     "písni"
+    ],
+    [
+     "píseň"
+    ],
+    [
+     "písni"
+    ],
+    [
+     "písni"
+    ],
+    [
+     "písní"
+    ]
+   ],
+   "pl": [
+    [
+     "písně"
+    ],
+    [
+     "písní"
+    ],
+    [
+     "písním"
+    ],
+    [
+     "písně"
+    ],
+    [
+     "písně"
+    ],
+    [
+     "písních"
+    ],
+    [
+     "písněmi"
+    ]
+   ]
+  },
+  "ru": "песня",
+  "tags": [
+   "abstract"
+  ],
+  "rank": 1400,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "skříň",
+  "lemma": "skříň",
+  "gender": "f",
+  "vzor": "píseň",
+  "forms": {
+   "sg": [
+    [
+     "skříň"
+    ],
+    [
+     "skříně"
+    ],
+    [
+     "skříni"
+    ],
+    [
+     "skříň"
+    ],
+    [
+     "skříni"
+    ],
+    [
+     "skříni"
+    ],
+    [
+     "skříní"
+    ]
+   ],
+   "pl": [
+    [
+     "skříně"
+    ],
+    [
+     "skříní"
+    ],
+    [
+     "skříním"
+    ],
+    [
+     "skříně"
+    ],
+    [
+     "skříně"
+    ],
+    [
+     "skříních"
+    ],
+    [
+     "skříněmi"
+    ]
+   ]
+  },
+  "ru": "шкаф",
+  "tags": [
+   "furniture"
+  ],
+  "rank": 1600,
+  "irregular": false
+ },
+ {
+  "id": "postel",
+  "lemma": "postel",
+  "gender": "f",
+  "vzor": "píseň",
+  "forms": {
+   "sg": [
+    [
+     "postel"
+    ],
+    [
+     "postele"
+    ],
+    [
+     "posteli"
+    ],
+    [
+     "postel"
+    ],
+    [
+     "posteli"
+    ],
+    [
+     "posteli"
+    ],
+    [
+     "postelí"
+    ]
+   ],
+   "pl": [
+    [
+     "postele"
+    ],
+    [
+     "postelí"
+    ],
+    [
+     "postelím"
+    ],
+    [
+     "postele"
+    ],
+    [
+     "postele"
+    ],
+    [
+     "postelích"
+    ],
+    [
+     "postelemi"
+    ]
+   ]
+  },
+  "ru": "кровать",
+  "tags": [
+   "furniture"
+  ],
+  "rank": 1250,
+  "irregular": false
+ },
+ {
+  "id": "tramvaj",
+  "lemma": "tramvaj",
+  "gender": "f",
+  "vzor": "píseň",
+  "forms": {
+   "sg": [
+    [
+     "tramvaj"
+    ],
+    [
+     "tramvaje"
+    ],
+    [
+     "tramvaji"
+    ],
+    [
+     "tramvaj"
+    ],
+    [
+     "tramvaji"
+    ],
+    [
+     "tramvaji"
+    ],
+    [
+     "tramvají"
+    ]
+   ],
+   "pl": [
+    [
+     "tramvaje"
+    ],
+    [
+     "tramvají"
+    ],
+    [
+     "tramvajím"
+    ],
+    [
+     "tramvaje"
+    ],
+    [
+     "tramvaje"
+    ],
+    [
+     "tramvajích"
+    ],
+    [
+     "tramvajemi"
+    ]
+   ]
+  },
+  "ru": "трамвай",
+  "tags": [
+   "vehicle"
+  ],
+  "rank": 1500,
+  "irregular": false
+ },
+ {
+  "id": "kost",
+  "lemma": "kost",
+  "gender": "f",
+  "vzor": "kost",
+  "forms": {
+   "sg": [
+    [
+     "kost"
+    ],
+    [
+     "kosti"
+    ],
+    [
+     "kosti"
+    ],
+    [
+     "kost"
+    ],
+    [
+     "kosti"
+    ],
+    [
+     "kosti"
+    ],
+    [
+     "kostí"
+    ]
+   ],
+   "pl": [
+    [
+     "kosti"
+    ],
+    [
+     "kostí"
+    ],
+    [
+     "kostem"
+    ],
+    [
+     "kosti"
+    ],
+    [
+     "kosti"
+    ],
+    [
+     "kostech"
+    ],
+    [
+     "kostmi"
+    ]
+   ]
+  },
+  "ru": "кость",
+  "tags": [
+   "body"
+  ],
+  "rank": 1700,
+  "irregular": false
+ },
+ {
+  "id": "věc",
+  "lemma": "věc",
+  "gender": "f",
+  "vzor": "kost",
+  "forms": {
+   "sg": [
+    [
+     "věc"
+    ],
+    [
+     "věci"
+    ],
+    [
+     "věci"
+    ],
+    [
+     "věc"
+    ],
+    [
+     "věci"
+    ],
+    [
+     "věci"
+    ],
+    [
+     "věcí"
+    ]
+   ],
+   "pl": [
+    [
+     "věci"
+    ],
+    [
+     "věcí"
+    ],
+    [
+     "věcem"
+    ],
+    [
+     "věci"
+    ],
+    [
+     "věci"
+    ],
+    [
+     "věcech"
+    ],
+    [
+     "věcmi"
+    ]
+   ]
+  },
+  "ru": "вещь",
+  "tags": [
+   "object",
+   "abstract"
+  ],
+  "rank": 100,
+  "irregular": false
+ },
+ {
+  "id": "radost",
+  "lemma": "radost",
+  "gender": "f",
+  "vzor": "kost",
+  "forms": {
+   "sg": [
+    [
+     "radost"
+    ],
+    [
+     "radosti"
+    ],
+    [
+     "radosti"
+    ],
+    [
+     "radost"
+    ],
+    [
+     "radosti"
+    ],
+    [
+     "radosti"
+    ],
+    [
+     "radostí"
+    ]
+   ],
+   "pl": [
+    [
+     "radosti"
+    ],
+    [
+     "radostí"
+    ],
+    [
+     "radostem"
+    ],
+    [
+     "radosti"
+    ],
+    [
+     "radosti"
+    ],
+    [
+     "radostech"
+    ],
+    [
+     "radostmi"
+    ]
+   ]
+  },
+  "ru": "радость",
+  "tags": [
+   "abstract"
+  ],
+  "rank": 620,
+  "irregular": false
+ },
+ {
+  "id": "město",
+  "lemma": "město",
+  "gender": "n",
+  "vzor": "město",
+  "forms": {
+   "sg": [
+    [
+     "město"
+    ],
+    [
+     "města"
+    ],
+    [
+     "městu"
+    ],
+    [
+     "město"
+    ],
+    [
+     "město"
+    ],
+    [
+     "městě",
+     "městu"
+    ],
+    [
+     "městem"
+    ]
+   ],
+   "pl": [
+    [
+     "města"
+    ],
+    [
+     "měst"
+    ],
+    [
+     "městům"
+    ],
+    [
+     "města"
+    ],
+    [
+     "města"
+    ],
+    [
+     "městech"
+    ],
+    [
+     "městy"
+    ]
+   ]
+  },
+  "ru": "город",
+  "tags": [
+   "place",
+   "geo"
+  ],
+  "rank": 110,
+  "irregular": false
+ },
+ {
+  "id": "auto",
+  "lemma": "auto",
+  "gender": "n",
+  "vzor": "město",
+  "forms": {
+   "sg": [
+    [
+     "auto"
+    ],
+    [
+     "auta"
+    ],
+    [
+     "autu"
+    ],
+    [
+     "auto"
+    ],
+    [
+     "auto"
+    ],
+    [
+     "autě",
+     "autu"
+    ],
+    [
+     "autem"
+    ]
+   ],
+   "pl": [
+    [
+     "auta"
+    ],
+    [
+     "aut"
+    ],
+    [
+     "autům"
+    ],
+    [
+     "auta"
+    ],
+    [
+     "auta"
+    ],
+    [
+     "autech"
+    ],
+    [
+     "auty"
+    ]
+   ]
+  },
+  "ru": "машина, автомобиль",
+  "tags": [
+   "vehicle"
+  ],
+  "rank": 190,
+  "irregular": false
+ },
+ {
+  "id": "okno",
+  "lemma": "okno",
+  "gender": "n",
+  "vzor": "město",
+  "forms": {
+   "sg": [
+    [
+     "okno"
+    ],
+    [
+     "okna"
+    ],
+    [
+     "oknu"
+    ],
+    [
+     "okno"
+    ],
+    [
+     "okno"
+    ],
+    [
+     "okně",
+     "oknu"
+    ],
+    [
+     "oknem"
+    ]
+   ],
+   "pl": [
+    [
+     "okna"
+    ],
+    [
+     "oken"
+    ],
+    [
+     "oknům"
+    ],
+    [
+     "okna"
+    ],
+    [
+     "okna"
+    ],
+    [
+     "oknech"
+    ],
+    [
+     "okny"
+    ]
+   ]
+  },
+  "ru": "окно",
+  "tags": [
+   "object"
+  ],
+  "rank": 440,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "jablko",
+  "lemma": "jablko",
+  "gender": "n",
+  "vzor": "město",
+  "forms": {
+   "sg": [
+    [
+     "jablko"
+    ],
+    [
+     "jablka"
+    ],
+    [
+     "jablku"
+    ],
+    [
+     "jablko"
+    ],
+    [
+     "jablko"
+    ],
+    [
+     "jablku"
+    ],
+    [
+     "jablkem"
+    ]
+   ],
+   "pl": [
+    [
+     "jablka"
+    ],
+    [
+     "jablek"
+    ],
+    [
+     "jablkům"
+    ],
+    [
+     "jablka"
+    ],
+    [
+     "jablka"
+    ],
+    [
+     "jablkách",
+     "jablcích"
+    ],
+    [
+     "jablky"
+    ]
+   ]
+  },
+  "ru": "яблоко",
+  "tags": [
+   "food"
+  ],
+  "rank": 1350,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "muzeum",
+  "lemma": "muzeum",
+  "gender": "n",
+  "vzor": "město",
+  "forms": {
+   "sg": [
+    [
+     "muzeum"
+    ],
+    [
+     "muzea"
+    ],
+    [
+     "muzeu"
+    ],
+    [
+     "muzeum"
+    ],
+    [
+     "muzeum"
+    ],
+    [
+     "muzeu"
+    ],
+    [
+     "muzeem"
+    ]
+   ],
+   "pl": [
+    [
+     "muzea"
+    ],
+    [
+     "muzeí"
+    ],
+    [
+     "muzeím"
+    ],
+    [
+     "muzea"
+    ],
+    [
+     "muzea"
+    ],
+    [
+     "muzeích"
+    ],
+    [
+     "muzei"
+    ]
+   ]
+  },
+  "ru": "музей",
+  "tags": [
+   "building",
+   "institution"
+  ],
+  "rank": 1150,
+  "irregular": true,
+  "alt": true
+ },
+ {
+  "id": "moře",
+  "lemma": "moře",
+  "gender": "n",
+  "vzor": "moře",
+  "forms": {
+   "sg": [
+    [
+     "moře"
+    ],
+    [
+     "moře"
+    ],
+    [
+     "moři"
+    ],
+    [
+     "moře"
+    ],
+    [
+     "moře"
+    ],
+    [
+     "moři"
+    ],
+    [
+     "mořem"
+    ]
+   ],
+   "pl": [
+    [
+     "moře"
+    ],
+    [
+     "moří"
+    ],
+    [
+     "mořím"
+    ],
+    [
+     "moře"
+    ],
+    [
+     "moře"
+    ],
+    [
+     "mořích"
+    ],
+    [
+     "moři"
+    ]
+   ]
+  },
+  "ru": "море",
+  "tags": [
+   "nature",
+   "geo"
+  ],
+  "rank": 560,
+  "irregular": false
+ },
+ {
+  "id": "letiště",
+  "lemma": "letiště",
+  "gender": "n",
+  "vzor": "moře",
+  "forms": {
+   "sg": [
+    [
+     "letiště"
+    ],
+    [
+     "letiště"
+    ],
+    [
+     "letišti"
+    ],
+    [
+     "letiště"
+    ],
+    [
+     "letiště"
+    ],
+    [
+     "letišti"
+    ],
+    [
+     "letištěm"
+    ]
+   ],
+   "pl": [
+    [
+     "letiště"
+    ],
+    [
+     "letišť"
+    ],
+    [
+     "letištím"
+    ],
+    [
+     "letiště"
+    ],
+    [
+     "letiště"
+    ],
+    [
+     "letištích"
+    ],
+    [
+     "letišti"
+    ]
+   ]
+  },
+  "ru": "аэропорт",
+  "tags": [
+   "building"
+  ],
+  "rank": 1450,
+  "irregular": false,
+  "locPrep": "na"
+ },
+ {
+  "id": "srdce",
+  "lemma": "srdce",
+  "gender": "n",
+  "vzor": "moře",
+  "forms": {
+   "sg": [
+    [
+     "srdce"
+    ],
+    [
+     "srdce"
+    ],
+    [
+     "srdci"
+    ],
+    [
+     "srdce"
+    ],
+    [
+     "srdce"
+    ],
+    [
+     "srdci"
+    ],
+    [
+     "srdcem"
+    ]
+   ],
+   "pl": [
+    [
+     "srdce"
+    ],
+    [
+     "srdcí"
+    ],
+    [
+     "srdcím"
+    ],
+    [
+     "srdce"
+    ],
+    [
+     "srdce"
+    ],
+    [
+     "srdcích"
+    ],
+    [
+     "srdci"
+    ]
+   ]
+  },
+  "ru": "сердце",
+  "tags": [
+   "body"
+  ],
+  "rank": 520,
+  "irregular": false
+ },
+ {
+  "id": "kuře",
+  "lemma": "kuře",
+  "gender": "n",
+  "vzor": "kuře",
+  "forms": {
+   "sg": [
+    [
+     "kuře"
+    ],
+    [
+     "kuřete"
+    ],
+    [
+     "kuřeti"
+    ],
+    [
+     "kuře"
+    ],
+    [
+     "kuře"
+    ],
+    [
+     "kuřeti"
+    ],
+    [
+     "kuřetem"
+    ]
+   ],
+   "pl": [
+    [
+     "kuřata"
+    ],
+    [
+     "kuřat"
+    ],
+    [
+     "kuřatům"
+    ],
+    [
+     "kuřata"
+    ],
+    [
+     "kuřata"
+    ],
+    [
+     "kuřatech"
+    ],
+    [
+     "kuřaty"
+    ]
+   ]
+  },
+  "ru": "цыплёнок, курица",
+  "tags": [
+   "animal",
+   "food"
+  ],
+  "rank": 2300,
+  "irregular": false
+ },
+ {
+  "id": "kotě",
+  "lemma": "kotě",
+  "gender": "n",
+  "vzor": "kuře",
+  "forms": {
+   "sg": [
+    [
+     "kotě"
+    ],
+    [
+     "kotěte"
+    ],
+    [
+     "kotěti"
+    ],
+    [
+     "kotě"
+    ],
+    [
+     "kotě"
+    ],
+    [
+     "kotěti"
+    ],
+    [
+     "kotětem"
+    ]
+   ],
+   "pl": [
+    [
+     "koťata"
+    ],
+    [
+     "koťat"
+    ],
+    [
+     "koťatům"
+    ],
+    [
+     "koťata"
+    ],
+    [
+     "koťata"
+    ],
+    [
+     "koťatech"
+    ],
+    [
+     "koťaty"
+    ]
+   ]
+  },
+  "ru": "котёнок",
+  "tags": [
+   "animal"
+  ],
+  "rank": 2600,
+  "irregular": false,
+  "alt": true
+ },
+ {
+  "id": "nádraží",
+  "lemma": "nádraží",
+  "gender": "n",
+  "vzor": "stavení",
+  "forms": {
+   "sg": [
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádražím"
+    ]
+   ],
+   "pl": [
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádražím"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádraží"
+    ],
+    [
+     "nádražích"
+    ],
+    [
+     "nádražími"
+    ]
+   ]
+  },
+  "ru": "вокзал",
+  "tags": [
+   "building"
+  ],
+  "rank": 850,
+  "irregular": false,
+  "locPrep": "na"
+ },
+ {
+  "id": "náměstí",
+  "lemma": "náměstí",
+  "gender": "n",
+  "vzor": "stavení",
+  "forms": {
+   "sg": [
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstím"
+    ]
+   ],
+   "pl": [
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstím"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstí"
+    ],
+    [
+     "náměstích"
+    ],
+    [
+     "náměstími"
+    ]
+   ]
+  },
+  "ru": "площадь",
+  "tags": [
+   "place"
+  ],
+  "rank": 480,
+  "irregular": false,
+  "locPrep": "na"
+ },
+ {
+  "id": "cvičení",
+  "lemma": "cvičení",
+  "gender": "n",
+  "vzor": "stavení",
+  "forms": {
+   "sg": [
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičením"
+    ]
+   ],
+   "pl": [
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičením"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičení"
+    ],
+    [
+     "cvičeních"
+    ],
+    [
+     "cvičeními"
+    ]
+   ]
+  },
+  "ru": "упражнение",
+  "tags": [
+   "abstract",
+   "event"
+  ],
+  "rank": 1900,
+  "irregular": false
+ }
+]
