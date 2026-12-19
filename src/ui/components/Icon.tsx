@@ -1,4 +1,4 @@
-/** Inline-SVG icons (24×24, stroke = currentColor), the set from design/index.html. */
+/** Inline-SVG icons (24×24, stroke = currentColor). */
 import type { ReactNode } from 'react';
 
 const PATHS = {

@@ -1,4 +1,4 @@
-/* Base styles and page layout (design/index.html «База», «Раскладка»). Tokens: tokens.css. */
+/* Base styles and page layout. Tokens: tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

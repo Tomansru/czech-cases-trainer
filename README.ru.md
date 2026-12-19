@@ -49,7 +49,6 @@ src/
   i18n/ru/         строки интерфейса по разделам
 public/data/       nouns.json (словарь), templates.json (шаблоны предложений), LICENSE.md
 scripts/           сборка словаря из Викисловаря (scripts/data), templates-sample.ts
-design/            макеты дизайнера
 ```
 
 ## Данные

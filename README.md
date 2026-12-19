@@ -66,7 +66,6 @@ src/
 public/data/       nouns.json, templates.json, LICENSE.md
 scripts/           dictionary build pipeline (scripts/data), templates-sample.ts
 docs/              specification and decision log (Russian)
-design/            design mockups
 ```
 
 ## Data
