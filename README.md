@@ -2,6 +2,8 @@
 
 English | [Русский](README.ru.md)
 
+**Live site: <https://pad.tomans.ru>**
+
 A web trainer for Czech noun declension, aimed at Russian speakers at roughly A1-A2 level. It covers 14 declension patterns (vzory), 7 cases, singular and plural, and takes the learner from pattern tables to recognising the case of a noun inside a sentence.
 
 **The user interface is in Russian only.** The Czech content (nouns, forms, sentences) is shown with Russian translations and explanations, so the app is not useful without reading Russian.
