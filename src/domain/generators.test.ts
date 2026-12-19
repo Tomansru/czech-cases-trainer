@@ -56,7 +56,7 @@ function valid(t: Task) {
 }
 
 const exercises: [SessionConfig['stage'], ExerciseId | 'auto'][] = [
-  [0, 'auto'], [0, 'E0.1'], [0, 'E0.2'], [0, 'E0.3'],
+  [0, 'auto'], [0, 'E0.1'], [0, 'E0.2'],
   [1, 'auto'], [1, 'E1.1'], [1, 'E1.2'], [1, 'E1.3'], [1, 'E1.4'],
   [2, 'auto'], [2, 'E2.2'], [2, 'E2.3'], [2, 'E2.4'], [2, 'E2.5'],
   [3, 'auto'], [3, 'E3.1'], [3, 'E3.2'], [3, 'E3.3'], [3, 'E3.4'], [3, 'E3.5'],
@@ -74,7 +74,7 @@ describe('generators: 500 tasks per exercise on the fixture', () => {
 
 describe('generator constraints', () => {
   it('stage 0: no case repeated twice in a row', () => {
-    const t = run({ stage: 0, exercise: 'E0.2' }, 200) as Extract<Task, { kind: 'classify' }>[];
+    const t = run({ stage: 0, exercise: 'E0.1' }, 200) as Extract<Task, { kind: 'classify' }>[];
     for (let i = 1; i < t.length; i++) expect(t[i].correct[0]).not.toBe(t[i - 1].correct[0]);
   });
 

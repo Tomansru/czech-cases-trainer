@@ -59,7 +59,7 @@ describe('session state machine', () => {
     s = play(s, () => true);
     const sum = summary(s);
     expect(sum).toMatchObject({ answered: 10, correct: 10, accuracy: 1, bestStreak: 10 });
-    expect(s.progress.simple['E0.1'] || s.progress.simple['E0.2'] || s.progress.simple['E0.3']).toBeDefined();
+    expect(s.progress.simple['E0.1'] || s.progress.simple['E0.2']).toBeDefined();
     expect(s.progress.days['2026-12-18'].answers).toBe(10);
   });
 

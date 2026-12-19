@@ -12,6 +12,7 @@ import { patternParadigm, type Paradigm } from './lexeme';
 import { CASE_INFO, NUMBER_LABEL, cellKey, unitKey } from './cases';
 import { explainVzorChoice } from './consonants';
 import { triggerLabel } from './templates';
+import { pairStatKey } from './data/stage0';
 import type { Dictionary } from './dictionary';
 
 export type Status = 'correct' | 'diacritics' | 'wrong';
@@ -154,6 +155,7 @@ export function evalClassify(task: ClassifyTask, input: AnswerInput, ctx: EvalCo
   const events: AnswerEvent[] = [
     { ...base, layer: 'simple', key: task.statKey, correct, countsAsAnswer: true, ...(task.letter ? { letter: task.letter } : {}) },
   ];
+  if (task.pair) events.push({ ...base, layer: 'simple', key: pairStatKey(task.pair.id), correct, countsAsAnswer: false });
   if (task.vzorPick && task.lexeme) {
     events.push({ ...base, layer: 'vzorPick', key: task.lexeme.vzor, correct, chosen, wordId: task.lexeme.id });
   }

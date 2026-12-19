@@ -61,6 +61,7 @@ export interface HistoryEntry {
   case?: CaseNo;
   number?: NumberKey;
   wordId?: string;
+  /** sentence template id (stages 5–6) or stage-0 pair id (E0.2) */
   templateId?: string;
   statKey?: string;
   letter?: string;

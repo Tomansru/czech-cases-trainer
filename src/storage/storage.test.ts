@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { STORAGE_KEYS, createProgressSaver, loadProgress, loadSettings, saveProgress, type KV } from './progress';
+import { STORAGE_KEYS, createProgressSaver, loadProgress, loadSettings, readSavedSession, saveProgress, type KV } from './progress';
 import { migrateProgress, sanitizeSettings } from './migrate';
 import { buildExport, exportFileName, parseImport } from './exportImport';
 import { defaultSettings, emptyProgress } from '../domain/progress';
@@ -137,5 +137,24 @@ describe('storage/exportImport', () => {
     expect(parseImport('{"app":"other"}', NOW)).toEqual({ ok: false, error: 'wrongApp' });
     expect(parseImport('{"app":"czech-cases-trainer","progress":{"version":5}}', NOW)).toEqual({ ok: false, error: 'future' });
     expect(parseImport('{"app":"czech-cases-trainer","progress":7}', NOW)).toEqual({ ok: false, error: 'invalid' });
+  });
+});
+
+describe('saved session', () => {
+  const task = { kind: 'classify', exercise: 'E0.1', statKey: 'E0.1' };
+
+  it('a regular saved session is restored', () => {
+    const kv = memKV();
+    const state = { phase: 'question', task, config: { stage: 0 } };
+    kv.setItem(STORAGE_KEYS.session, JSON.stringify({ v: 1, state }));
+    expect(readSavedSession(kv, 1)).toEqual(state);
+  });
+
+  it('a session of another version or a finished one is ignored', () => {
+    const kv = memKV();
+    kv.setItem(STORAGE_KEYS.session, JSON.stringify({ v: 1, state: { phase: 'question', task } }));
+    expect(readSavedSession(kv, 2)).toBeNull();
+    kv.setItem(STORAGE_KEYS.session, JSON.stringify({ v: 2, state: { phase: 'done', task } }));
+    expect(readSavedSession(kv, 2)).toBeNull();
   });
 });

@@ -397,7 +397,8 @@ function TaskView({ s, plaque, showKeys, dialogOpen, menuOpen, closeMenu, onExit
     }
   }
 
-  const filled = task.kind === 'sentence' && answered && task.steps.includes('form') ? { bad: !!fb && feedbackKind(fb) === 'err' } : null;
+  const fillSlot = answered && ((task.kind === 'sentence' && task.steps.includes('form')) || (task.kind === 'classify' && !!task.pair));
+  const filled = fillSlot ? { bad: !!fb && feedbackKind(fb) === 'err' } : null;
   const tableSupport = (task.kind === 'form' || task.kind === 'sentence') && supports?.table ? task : null;
   const tableNode = tableSupport ? (
     <VzorTable vzor={tableSupport.lexeme.vzor} highlight={supports?.cell ? tableSupport.cell : null} compact />

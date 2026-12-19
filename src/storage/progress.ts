@@ -165,6 +165,13 @@ export function loadSessionState<T>(kv: KV | null): T | null {
   }
 }
 
+/** The interrupted session, or null when there is none / it is of another version / it is finished. */
+export function readSavedSession<S extends { task?: unknown; phase?: string }>(kv: KV | null, version: number): S | null {
+  const s = loadSessionState<{ v: number; state?: S }>(kv);
+  if (!s || s.v !== version || !s.state || !s.state.task || s.state.phase === 'done') return null;
+  return s.state;
+}
+
 export function clearSessionState(kv: KV | null): void {
   try {
     kv?.removeItem(STORAGE_KEYS.session);

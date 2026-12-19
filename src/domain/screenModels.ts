@@ -224,7 +224,7 @@ export function stageMastery(p: Progress): number[] {
   const recogKeys = CASES.flatMap((c) => NUMBERS.map((n) => `${c}|${n}`));
   const pairs = ['hrad-stroj', 'pán-muž', 'píseň-kost'].map((x) => `E1.3:${x}`);
   return [
-    simpleShare(p, ['E0.1', 'E0.2', 'E0.3']),
+    simpleShare(p, ['E0.1', 'E0.2']),
     simpleShare(p, ['E1.1', 'E1.2', ...pairs, 'E1.4']),
     share(p, 'pattern', allVzorKeys, MASTERED_BOX),
     share(p, 'apply', allVzorKeys, MASTERED_BOX),

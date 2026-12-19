@@ -1,6 +1,6 @@
 /** The task card (design `.card.task`): meta line, word / sentence, badges with hidden supports, the question. */
 import type { ReactNode } from 'react';
-import type { ClassifyTask, FormTask, ReverseTask, SentenceTask, Supports, TableTask, Task } from '../../domain/types';
+import type { CasePair, ClassifyTask, FormTask, ReverseTask, SentenceTask, Supports, TableTask, Task } from '../../domain/types';
 import type { SessionState } from '../../domain/session';
 import { CASE_INFO } from '../../domain/cases';
 import { triggerLabel } from '../../domain/templates';
@@ -112,27 +112,69 @@ function triggerText(task: SentenceTask, withCase: boolean): string {
   return withCase ? `${k} + ${task.cell.case}. pád` : k;
 }
 
-function ClassifyCard({ s, task }: { s: SessionState; task: ClassifyTask }) {
+/** E0.2 Czech sentence: the noun in brackets (question) or its correct form with the ending highlighted (answered). */
+export function PairSentence({ pair, filled }: { pair: CasePair; filled?: null | { bad: boolean } }) {
+  const [before, after] = pair.cs.split('{slot}');
+  const atStart = before === '';
+  const cap = (w: string) => (atStart ? w[0].toLocaleUpperCase('cs') + w.slice(1) : w);
+  const lexeme = { vzor: pair.vzor, lemma: cap(pair.lemma) };
+  return (
+    <div className="sentence" lang="cs">
+      {before}
+      {filled ? (
+        <span className={`slot filled${filled.bad ? ' bad' : ''}`}>
+          <WordForm form={cap(pair.form)} lexeme={lexeme} c={pair.case} n={pair.number} zero={false} />
+        </span>
+      ) : (
+        <span className="pair-lemma">[{cap(pair.lemma)}]</span>
+      )}
+      {after}
+    </div>
+  );
+}
+
+/** Russian sentence with the **highlighted** word in bold. */
+export function RuWithBold({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('**').map((part, i) => (i % 2 ? <b key={i}>{part}</b> : <span key={i}>{part}</span>))}
+    </>
+  );
+}
+
+function PairCard({ s, task, pair, filled }: { s: SessionState; task: ClassifyTask; pair: CasePair; filled: null | { bad: boolean } }) {
+  return (
+    <section className="card task" aria-labelledby="task-q">
+      <Meta s={s} task={task} />
+      <PairSentence pair={pair} filled={filled} />
+      <p className="ru-frame">
+        <RuWithBold text={pair.ru} />
+      </p>
+      {pair.number === 'pl' && (
+        <div className="badges">
+          <NumberBadge number="pl" />
+        </div>
+      )}
+      <p className="ask" id="task-q">
+        {task.prompt}
+      </p>
+    </section>
+  );
+}
+
+function ClassifyCard({ s, task, filled }: { s: SessionState; task: ClassifyTask; filled: null | { bad: boolean } }) {
+  if (task.pair) return <PairCard s={s} task={task} pair={task.pair} filled={filled} />;
   const sub = task.subject;
   let subject: ReactNode = null;
   if (sub) {
     const [a, b] = sub.highlight ?? [sub.text.length, sub.text.length];
-    if (sub.lang === 'cs')
-      subject = (
-        <div className="word" lang="cs">
-          {sub.text.slice(0, a)}
-          {b > a && <span className="last">{sub.text.slice(a, b)}</span>}
-          {sub.text.slice(b)}
-        </div>
-      );
-    else
-      subject = (
-        <p className="ru-subject">
-          {sub.text.slice(0, a)}
-          {b > a && <b>{sub.text.slice(a, b)}</b>}
-          {sub.text.slice(b)}
-        </p>
-      );
+    subject = (
+      <div className="word" lang="cs">
+        {sub.text.slice(0, a)}
+        {b > a && <span className="last">{sub.text.slice(a, b)}</span>}
+        {sub.text.slice(b)}
+      </div>
+    );
   }
   return (
     <section className="card task" aria-labelledby="task-q">
@@ -315,7 +357,7 @@ export function TaskCard({ s, filled }: { s: SessionState; filled?: null | { bad
   const supports = s.supports;
   switch (task.kind) {
     case 'classify':
-      return <ClassifyCard s={s} task={task} />;
+      return <ClassifyCard s={s} task={task} filled={filled ?? null} />;
     case 'form':
       return <FormCard s={s} task={task} supports={supports ?? task.supports} />;
     case 'table':

@@ -6,9 +6,9 @@ import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'r
 import { useSession } from './useSession';
 import { useDictionary, useTemplates } from './useData';
 import type { SessionState } from '../domain/session';
-import { browserStorage, clearSessionState, loadSessionState, saveSessionState } from '../storage/progress';
+import { browserStorage, clearSessionState, readSavedSession, saveSessionState } from '../storage/progress';
 
-const SAVED_VERSION = 1;
+const SAVED_VERSION = 2;
 
 interface SavedSession {
   v: number;
@@ -29,9 +29,7 @@ const kv = browserStorage();
 
 /** Interrupted session saved in localStorage (or null). */
 export function loadSavedSession(): Omit<SessionState, 'progress'> | null {
-  const s = loadSessionState<SavedSession>(kv);
-  if (!s || s.v !== SAVED_VERSION || !s.state || !s.state.task || s.state.phase === 'done') return null;
-  return s.state;
+  return readSavedSession<SavedSession['state']>(kv, SAVED_VERSION);
 }
 
 export function discardSavedSession(): void {

@@ -64,11 +64,11 @@ describe('roadmap aggregates', () => {
   it('stage 0 mastery from simple stats', () => {
     const p: Progress = progress();
     const full = { recent: Array(20).fill(true), seen: 20, correct: 20 };
-    p.simple = { 'E0.1': full, 'E0.2': full, 'E0.3': full };
+    p.simple = { 'E0.1': full, 'E0.2': full };
     expect(stageMastery(p, 0)).toBe(1);
     expect(stageInfo(p, 0).status).toBe('done');
-    p.simple['E0.3'] = { recent: Array(9).fill(true), seen: 9, correct: 9 };
-    expect(stageMastery(p, 0)).toBeCloseTo((1 + 1 + 0.5) / 3);
+    p.simple['E0.2'] = { recent: Array(9).fill(true), seen: 9, correct: 9 };
+    expect(stageMastery(p, 0)).toBeCloseTo((1 + 0.5) / 2);
     expect(stageInfo(p, 0).status).toBe('progress');
   });
 

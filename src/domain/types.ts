@@ -127,7 +127,7 @@ export type SupportKey = keyof Supports;
 // ---------------------------------------------------------------- tasks
 
 export type ExerciseId =
-  | 'E0.1' | 'E0.2' | 'E0.3'
+  | 'E0.1' | 'E0.2'
   | 'E1.1' | 'E1.2' | 'E1.3' | 'E1.4' | 'E1.5'
   | 'E2.2' | 'E2.3' | 'E2.4' | 'E2.5'
   | 'E3.1' | 'E3.2' | 'E3.3' | 'E3.4' | 'E3.5'
@@ -161,12 +161,38 @@ export interface TaskBase {
   origin: 'main' | 'repeat' | 'errors';
 }
 
+/** Russian case of the highlighted word in a stage-0 pair (Russian has no vocative). */
+export type RuCase = 'nom' | 'gen' | 'dat' | 'acc' | 'ins' | 'loc';
+
+/** E0.2: a Czech sentence with one noun slot and its Russian translation. */
+export interface CasePair {
+  id: string;
+  /** Czech sentence with exactly one «{slot}» */
+  cs: string;
+  /** dictionary form shown in brackets */
+  lemma: string;
+  /** the correct form in the slot */
+  form: string;
+  /** pattern of the noun (splits the form into stem + ending) */
+  vzor: Vzor;
+  case: CaseNo;
+  number: NumberKey;
+  /** Russian translation; the noun is wrapped in ** ** */
+  ru: string;
+  ruCase: RuCase;
+  /** what governs the case: preposition, verb, function */
+  trigger: string;
+  why: string;
+  /** required when the Czech case differs from the Russian one */
+  trap?: string;
+}
+
 /** Category pick (stages 0 and 1). */
 export interface ClassifyTask extends TaskBase {
   kind: 'classify';
   prompt: string;
-  /** the word with highlighted last letter, or the Russian sentence with the highlighted word */
-  subject?: { text: string; highlight?: [number, number]; lang: 'cs' | 'ru' };
+  /** the Czech word with highlighted last letter, or (E0.2) the sentence with the noun in brackets */
+  subject?: { text: string; highlight?: [number, number] };
   /** extra badges, e.g. gender label */
   badges?: string[];
   options: Option[];
@@ -176,6 +202,8 @@ export interface ClassifyTask extends TaskBase {
   statKey: string;
   /** E1.1/E1.2: the letter (for per-letter stats) */
   letter?: string;
+  /** E0.2: the sentence pair (Czech sentence → case, compared with Russian) */
+  pair?: CasePair;
   /** E1.2-E1.5: the noun */
   lexeme?: Lexeme;
   /** E1.3-E1.5 also train the vzorPick layer */

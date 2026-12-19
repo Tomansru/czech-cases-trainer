@@ -19,7 +19,7 @@ import './screens.css';
 type Tab = Gender | 'all';
 
 const EXERCISES: Record<StageId, { code: string; ex: ExerciseId | 'auto' | 'exam' | 'view' }[]> = {
-  0: [{ code: 'E0.1', ex: 'E0.1' }, { code: 'E0.2', ex: 'E0.2' }, { code: 'E0.3', ex: 'E0.3' }],
+  0: [{ code: 'E0.1', ex: 'E0.1' }, { code: 'E0.2', ex: 'E0.2' }],
   1: [{ code: 'E1.1', ex: 'E1.1' }, { code: 'E1.2', ex: 'E1.2' }, { code: 'E1.3', ex: 'E1.3' }, { code: 'E1.4', ex: 'E1.4' }, { code: 'E1.5', ex: 'E1.5' }],
   2: [{ code: 'E2.1', ex: 'view' }, { code: 'E2.2', ex: 'E2.2' }, { code: 'E2.3', ex: 'E2.3' }, { code: 'E2.4', ex: 'E2.4' }, { code: 'E2.5', ex: 'E2.5' }],
   3: [{ code: 'E3.1', ex: 'E3.1' }, { code: 'E3.2', ex: 'E3.2' }, { code: 'E3.3', ex: 'E3.3' }, { code: 'E3.4', ex: 'E3.4' }, { code: 'E3.5', ex: 'E3.5' }],

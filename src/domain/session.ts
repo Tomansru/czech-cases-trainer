@@ -178,6 +178,7 @@ function historyEntry(task: Task): HistoryEntry {
       if (task.letter) h.letter = task.letter;
       if (task.lexeme) h.wordId = task.lexeme.id;
       if (task.exercise.startsWith('E0')) h.case = Number(task.correct[0]) as HistoryEntry['case'];
+      if (task.pair) h.templateId = task.pair.id;
       break;
     case 'form':
       h.unit = `${task.layer}:${unitKey(task.cell.vzor, task.cell.case, task.cell.number)}`;

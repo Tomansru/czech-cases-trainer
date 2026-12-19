@@ -54,7 +54,7 @@ function genderApplyKeys(g: Gender): string[] {
 export function stageMastery(p: Progress, stage: StageNo): number {
   switch (stage) {
     case 0:
-      return mean(['E0.1', 'E0.2', 'E0.3'].map((k) => simpleShare(p, k)));
+      return mean(['E0.1', 'E0.2'].map((k) => simpleShare(p, k)));
     case 1: {
       const e13 = mean(stage1PairKeys().map((k) => simpleShare(p, k)));
       return mean([...STAGE1_KEYS.map((k) => simpleShare(p, k)), e13]);
@@ -80,7 +80,7 @@ export function stageStarted(p: Progress, stage: StageNo): boolean {
   const any = (keys: string[], layer: 'pattern' | 'apply' | 'recog' | 'vzorPick') => keys.some((k) => (p.units[layer][k]?.seen ?? 0) > 0);
   switch (stage) {
     case 0:
-      return ['E0.1', 'E0.2', 'E0.3'].some((k) => (p.simple[k]?.seen ?? 0) > 0);
+      return ['E0.1', 'E0.2'].some((k) => (p.simple[k]?.seen ?? 0) > 0);
     case 1:
       return [...STAGE1_KEYS, 'E1.5', ...stage1PairKeys()].some((k) => (p.simple[k]?.seen ?? 0) > 0);
     case 2:

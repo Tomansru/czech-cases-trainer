@@ -28,7 +28,7 @@ export interface SetupForm {
 }
 
 export const STAGE_EXERCISES: Record<StageId, SetupExercise[]> = {
-  0: ['auto', 'E0.1', 'E0.2', 'E0.3'],
+  0: ['auto', 'E0.1', 'E0.2'],
   1: ['auto', 'E1.1', 'E1.2', 'E1.3', 'E1.4', 'E1.5'],
   2: ['auto', 'E2.2', 'E2.3', 'E2.4', 'E2.5'],
   3: ['auto', 'E3.1', 'E3.2', 'E3.3', 'E3.4', 'E3.5'],

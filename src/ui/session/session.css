@@ -33,8 +33,7 @@
 .task .tr { color: var(--text-muted); margin-top: 4px; }
 .task .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-4); }
 .task .ask { margin-top: var(--space-4); font-size: var(--fs-lg); }
-.task .ru-subject { font-size: var(--fs-2xl); margin-top: var(--space-3); line-height: 1.35; }
-.task .ru-subject b { color: var(--ending); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.sentence .pair-lemma { color: var(--ending); background: var(--ending-bg); border-radius: 6px; padding: 0 4px; font-weight: var(--fw-semibold); white-space: nowrap; }
 .sentence { font-size: var(--fs-2xl); line-height: 1.45; margin-top: var(--space-3); overflow-wrap: anywhere; }
 .sentence .trg { color: var(--trigger); background: var(--trigger-bg); border-radius: 6px; padding: 0 4px; font-weight: var(--fw-semibold); }
 .sentence .given { color: var(--given); text-decoration: underline dotted var(--given-line); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: help; }
@@ -163,6 +162,8 @@
 .rule p { font-size: var(--fs-sm); }
 .rule .ex { margin-top: 4px; font-size: var(--fs-md); }
 .trap { border: 1.5px solid var(--warn-border); background: var(--warn-soft); border-radius: var(--radius-md); padding: 10px 14px; }
+.same-note { display: flex; gap: 6px; align-items: center; color: var(--ok); }
+.pair-compare b { font-weight: var(--fw-semibold); white-space: nowrap; }
 .trap h3 { font-size: var(--fs-sm); color: var(--warn); display: flex; gap: 6px; align-items: center; margin-bottom: 2px; }
 .cheat { font-size: var(--fs-sm); display: flex; gap: 8px; align-items: flex-start; color: var(--text-muted); }
 .cheat b { color: var(--text); }

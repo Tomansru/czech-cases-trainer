@@ -23,7 +23,11 @@ const meta = { rtMs: 1000, nowIso: '2026-12-19T00:00:00Z' };
 function strings(v: unknown, out: string[] = []): string[] {
   if (typeof v === 'string') out.push(v);
   else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
-  else if (v && typeof v === 'object') Object.values(v).forEach((x) => strings(x, out));
+  else if (v && typeof v === 'object') {
+    // an E0.2 pair keeps its raw sentence with «{slot}»; the rendered one is in the task subject
+    const isPair = 'ruCase' in v;
+    Object.entries(v).forEach(([k, x]) => (isPair && k === 'cs' ? undefined : strings(x, out)));
+  }
   return out;
 }
 

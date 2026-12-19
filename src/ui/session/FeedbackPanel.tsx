@@ -1,7 +1,8 @@
 /** Feedback block under the task (design `.fb ok|warn|err`): verdict, forms, explanations, rules, trap, cheat sheet, actions. */
 import { forwardRef, type ReactNode } from 'react';
 import type { Feedback, StepResult } from '../../domain/session';
-import type { CaseNumber, Task } from '../../domain/types';
+import type { CaseNumber, CasePair, Task } from '../../domain/types';
+import { sameAsRussian } from '../../domain/data/stage0';
 import { CASE_INFO } from '../../domain/cases';
 import { ru } from '../../i18n/ru';
 import { Badge, Button, FormText, Icon, Kbd, VzorTable, WordForm } from '../components';
@@ -55,6 +56,37 @@ export function StepResultBox({ r, next, nextRef, onNext }: { r: StepResult; nex
   );
 }
 
+/** E0.2 feedback: Russian vs Czech case, what governs it, and the trap when they differ. */
+function PairNotes({ pair }: { pair: CasePair }) {
+  const same = sameAsRussian(pair);
+  return (
+    <>
+      <p className="pair-compare">
+        {ru.fb.inRussian} <b>{ru.ruCase[pair.ruCase]}</b> → {ru.fb.inCzech}{' '}
+        <b lang="cs">
+          {pair.case}. pád
+        </b>
+        {pair.case === 5 && <span className="muted"> {ru.fb.noVocative}</span>}
+      </p>
+      <p className="small">
+        <b>{ru.fb.why}</b> {pair.why}
+      </p>
+      {same ? (
+        <p className="small same-note">
+          <Icon name="check" size="sm" /> {ru.fb.sameAsRu}
+        </p>
+      ) : (
+        <div className="trap">
+          <h3>
+            <Icon name="alert" size="sm" /> {ru.fb.trap}
+          </h3>
+          <p className="small">{pair.trap}</p>
+        </div>
+      )}
+    </>
+  );
+}
+
 export interface FeedbackActions {
   onNext: () => void;
   onReference: () => void;
@@ -98,7 +130,7 @@ export const FeedbackPanel = forwardRef<HTMLButtonElement, { feedback: Feedback;
               ))}
             </div>
           ) : null}
-          <p>{c.explain}</p>
+          {task.pair ? <PairNotes pair={task.pair} /> : <p>{c.explain}</p>}
         </>
       );
     } else if (task.kind === 'table' && f.table) {

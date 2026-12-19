@@ -36,7 +36,7 @@ export function genE11(ctx: GenContext, rng: Rng): GenResult {
   const task: ClassifyTask = {
     kind: 'classify', seq: ctx.seq, exercise: 'E1.1', origin: ctx.origin,
     prompt: 'Какая это согласная?',
-    subject: { text: letter, lang: 'cs' },
+    subject: { text: letter },
     options: TYPE_OPTIONS, correct: [type],
     explain: CONSONANT_MNEMONIC[type],
     statKey: 'E1.1', letter,
@@ -65,7 +65,7 @@ export function genE12(ctx: GenContext, rng: Rng): GenResult | null {
   const task: ClassifyTask = {
     kind: 'classify', seq: ctx.seq, exercise: 'E1.2', origin: ctx.origin,
     prompt: 'На какую согласную кончается слово?',
-    subject: { text: noun.lemma, highlight: highlightLast(noun.lemma), lang: 'cs' },
+    subject: { text: noun.lemma, highlight: highlightLast(noun.lemma) },
     options: TYPE_OPTIONS, correct: [t],
     explain: `${noun.lemma}: ${letter} — ${CONSONANT_LABEL[t]}. ${CONSONANT_MNEMONIC[t]}`,
     statKey: 'E1.2', letter, lexeme: toLexeme(noun),
@@ -78,7 +78,7 @@ function vzorTask(ctx: GenContext, exercise: ExerciseId, noun: Noun, options: Vz
   return {
     kind: 'classify', seq: ctx.seq, exercise, origin: ctx.origin,
     prompt: `По какому образцу склоняется слово?`,
-    subject: { text: noun.lemma, highlight: highlightLast(noun.lemma), lang: 'cs' },
+    subject: { text: noun.lemma, highlight: highlightLast(noun.lemma) },
     badges: [GENDER_LABEL[noun.gender]],
     options: options.map((v) => ({ id: v, label: v })),
     correct: [noun.vzor],

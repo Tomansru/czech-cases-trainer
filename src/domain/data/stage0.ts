@@ -1,61 +1,110 @@
-/** Stage 0 (E0.3): Russian sentences with a highlighted word → which Czech case (SPEC §7.0). */
-import type { CaseNo } from '../types';
+/**
+ * Stage 0, E0.2: Czech sentences with the noun in its dictionary form in brackets + Russian translation
+ * → which Czech case (SPEC §7.0). About half of the pairs are traps where the Czech case differs from Russian.
+ */
+import type { CaseNo, CasePair, RuCase } from '../types';
 
-export interface Stage0Phrase {
-  /** Russian sentence; the highlighted word is wrapped in ** ** */
-  ru: string;
-  /** Czech equivalent shown in feedback */
-  cs: string;
-  case: CaseNo;
-  /** set when Czech government differs from Russian */
-  trap?: string;
-}
+/** Russian case ↔ Czech case number; the vocative (5) has no Russian counterpart. */
+export const RU_CASE_TO_CS: Record<RuCase, CaseNo> = { nom: 1, gen: 2, dat: 3, acc: 4, loc: 6, ins: 7 };
 
-export const STAGE0_PHRASES: Stage0Phrase[] = [
-  // 1
-  { ru: '**Студент** читает книгу.', cs: 'Student čte knihu.', case: 1 },
-  { ru: 'Это мой **брат**.', cs: 'To je můj bratr.', case: 1 },
-  { ru: 'Где **вокзал**?', cs: 'Kde je nádraží?', case: 1 },
-  { ru: 'Здесь живёт **врач**.', cs: 'Tady bydlí lékař.', case: 1 },
-  // 2
-  { ru: 'Это машина **брата**.', cs: 'To je auto bratra.', case: 2 },
-  { ru: 'Я живу у **бабушки**.', cs: 'Bydlím u babičky.', case: 2 },
-  { ru: 'Здесь пять **студентов**.', cs: 'Je tady pět studentů.', case: 2 },
-  { ru: 'Я иду в **школу**.', cs: 'Jdu do školy.', case: 2, trap: 'По-русски «в школу» — вин. падеж, по-чешски do + 2. pád.' },
-  // 3
-  { ru: 'Я иду к **врачу**.', cs: 'Jdu k lékaři.', case: 3 },
-  { ru: 'Я помогаю **маме**.', cs: 'Pomáhám mámě.', case: 3 },
-  { ru: 'Я пишу письмо **другу**.', cs: 'Píšu dopis kamarádovi.', case: 3 },
-  { ru: 'Я не понимаю **учителя**.', cs: 'Nerozumím učiteli.', case: 3, trap: 'Понимать кого (вин.), но rozumět komu — 3. pád.' },
-  // 4
-  { ru: 'Я вижу **дом**.', cs: 'Vidím dům.', case: 4 },
-  { ru: 'Я жду **автобус**.', cs: 'Čekám na autobus.', case: 4 },
-  { ru: 'Это подарок для **мамы**.', cs: 'To je dárek pro mámu.', case: 4, trap: '«Для» + род. падеж, но pro всегда + 4. pád.' },
-  { ru: 'У меня нет **машины**.', cs: 'Nemám auto.', case: 4, trap: 'По-русски «нет машины» — род. падеж; по-чешски Nemám auto — 4. pád.' },
-  // 5
-  { ru: '**Мама**, иди сюда!', cs: 'Mámo, pojď sem!', case: 5 },
-  { ru: 'Здравствуйте, пан **доктор**!', cs: 'Dobrý den, pane doktore!', case: 5 },
-  { ru: '**Петр**, где ты?', cs: 'Petře, kde jsi?', case: 5 },
-  { ru: 'Спасибо, **друг**!', cs: 'Díky, kamaráde!', case: 5 },
-  // 6
-  { ru: 'Мы говорим о **фильме**.', cs: 'Mluvíme o filmu.', case: 6 },
-  { ru: 'Я живу в **Праге**.', cs: 'Bydlím v Praze.', case: 6 },
-  { ru: 'Книга на **столе**.', cs: 'Kniha je na stole.', case: 6 },
-  { ru: 'После **обеда** мы пойдём домой.', cs: 'Po obědě půjdeme domů.', case: 6, trap: '«После» + род. падеж, но po + 6. pád.' },
-  // 7
-  { ru: 'Я иду с **сестрой**.', cs: 'Jdu se sestrou.', case: 7 },
-  { ru: 'Брат хочет быть **врачом**.', cs: 'Bratr chce být lékařem.', case: 7 },
-  { ru: 'Машина стоит перед **домом**.', cs: 'Auto stojí před domem.', case: 7 },
-  { ru: 'Я еду на **автобусе**.', cs: 'Jedu autobusem.', case: 7, trap: '«На автобусе» — предл. с предлогом, но jedu autobusem — 7. pád без предлога.' },
+/** Same case in Czech and in Russian? */
+export const sameAsRussian = (p: Pick<CasePair, 'case' | 'ruCase'>): boolean => RU_CASE_TO_CS[p.ruCase] === p.case;
+
+/** Per-sentence stat key of E0.2 (kept in `Progress.simple` next to the exercise key "E0.2"). */
+export const pairStatKey = (id: string): string => `E0.2:${id}`;
+
+export const CASE_PAIRS: CasePair[] = [
+  // ---------------------------------------------------------------- 1. pád
+  { id: 'c1-student', cs: '{slot} čte knihu.', lemma: 'student', form: 'student', vzor: 'pán', case: 1, number: 'sg', ru: '**Студент** читает книгу.', ruCase: 'nom', trigger: 'подлежащее', why: 'Подлежащее (kdo? co?) — 1. pád.' },
+  { id: 'c1-hlava', cs: 'Bolí mě {slot}.', lemma: 'hlava', form: 'hlava', vzor: 'žena', case: 1, number: 'sg', ru: 'У меня болит **голова**.', ruCase: 'nom', trigger: 'bolet', why: 'Bolí (co?) hlava — подлежащее, 1. pád. А «у меня» по-чешски — mě, 4. pád.' },
+  { id: 'c1-kniha', cs: 'Ta {slot} se mi líbí.', lemma: 'kniha', form: 'kniha', vzor: 'žena', case: 1, number: 'sg', ru: 'Эта **книга** мне нравится.', ruCase: 'nom', trigger: 'líbit se', why: 'Líbí se (co?) kniha — подлежащее, 1. pád; кому нравится — 3. pád (mi).' },
+  { id: 'c1-syn', cs: 'To je můj {slot}.', lemma: 'syn', form: 'syn', vzor: 'pán', case: 1, number: 'sg', ru: 'Это мой **сын**.', ruCase: 'nom', trigger: 'to je', why: 'To je (kdo?) — 1. pád.' },
+  { id: 'c1-nadrazi', cs: 'Kde je {slot}?', lemma: 'nádraží', form: 'nádraží', vzor: 'stavení', case: 1, number: 'sg', ru: 'Где **вокзал**?', ruCase: 'nom', trigger: 'подлежащее', why: 'Kde je (co?) — подлежащее, 1. pád.' },
+  { id: 'c1-lekar', cs: 'Tady bydlí {slot}.', lemma: 'lékař', form: 'lékař', vzor: 'muž', case: 1, number: 'sg', ru: 'Здесь живёт **врач**.', ruCase: 'nom', trigger: 'подлежащее', why: 'Bydlí (kdo?) — подлежащее, 1. pád.' },
+  { id: 'c1-studenti', cs: 'Ve třídě jsou dva {slot}.', lemma: 'student', form: 'studenti', vzor: 'pán', case: 1, number: 'pl', ru: 'В классе два **студента**.', ruCase: 'gen', trigger: 'dva', why: 'Dva, tři, čtyři + 1. pád мн. ч.: dva studenti.', trap: 'В русском после «два, три, четыре» — род. падеж ед. ч. (два студента), в чешском — обычный 1. pád мн. ч.: dva studenti.' },
+  { id: 'c1-knihy', cs: 'Na stole leží tři {slot}.', lemma: 'kniha', form: 'knihy', vzor: 'žena', case: 1, number: 'pl', ru: 'На столе лежат три **книги**.', ruCase: 'gen', trigger: 'tři', why: 'Tři + 1. pád мн. ч.: tři knihy.', trap: 'В русском «три книги» — род. падеж ед. ч., в чешском tři knihy — 1. pád мн. ч.' },
+  { id: 'c1-chlapci', cs: 'Čtyři {slot} hrají fotbal.', lemma: 'chlapec', form: 'chlapci', vzor: 'muž', case: 1, number: 'pl', ru: 'Четыре **мальчика** играют в футбол.', ruCase: 'gen', trigger: 'čtyři', why: 'Čtyři + 1. pád мн. ч.: čtyři chlapci.', trap: 'В русском «четыре мальчика» — род. падеж ед. ч., в чешском čtyři chlapci — 1. pád мн. ч.' },
+  { id: 'c1-neni', cs: '{slot} tady není.', lemma: 'bratr', form: 'bratr', vzor: 'pán', case: 1, number: 'sg', ru: '**Брата** здесь нет.', ruCase: 'gen', trigger: 'není', why: 'Není (kdo?) — подлежащее, 1. pád: Bratr tady není.', trap: 'В русском «кого нет» — род. падеж (брата нет), в чешском отсутствующий — подлежащее в 1. pádě: Bratr tady není.' },
+
+  // ---------------------------------------------------------------- 2. pád
+  { id: 'c2-babicka', cs: 'Bydlím u {slot}.', lemma: 'babička', form: 'babičky', vzor: 'žena', case: 2, number: 'sg', ru: 'Я живу у **бабушки**.', ruCase: 'gen', trigger: 'u', why: 'u + 2. pád: у кого-то.' },
+  { id: 'c2-lekar', cs: 'Včera jsem byl u {slot}.', lemma: 'lékař', form: 'lékaře', vzor: 'muž', case: 2, number: 'sg', ru: 'Вчера я был у **врача**.', ruCase: 'gen', trigger: 'u', why: 'u + 2. pád: у кого-то.' },
+  { id: 'c2-studentu', cs: 'Ve třídě je pět {slot}.', lemma: 'student', form: 'studentů', vzor: 'pán', case: 2, number: 'pl', ru: 'В классе пять **студентов**.', ruCase: 'gen', trigger: 'pět', why: 'Pět и больше + 2. pád мн. ч.: pět studentů.' },
+  { id: 'c2-pavouk', cs: 'Bojím se {slot}.', lemma: 'pavouk', form: 'pavouka', vzor: 'pán', case: 2, number: 'sg', ru: 'Я боюсь **паука**.', ruCase: 'gen', trigger: 'bát se', why: 'bát se + 2. pád: бояться кого? чего?' },
+  { id: 'c2-jezero', cs: 'Běháme kolem {slot}.', lemma: 'jezero', form: 'jezera', vzor: 'město', case: 2, number: 'sg', ru: 'Мы бегаем вокруг **озера**.', ruCase: 'gen', trigger: 'kolem', why: 'kolem + 2. pád: вокруг, мимо.' },
+  { id: 'c2-cukr', cs: 'Piju kávu bez {slot}.', lemma: 'cukr', form: 'cukru', vzor: 'hrad', case: 2, number: 'sg', ru: 'Я пью кофе без **сахара**.', ruCase: 'gen', trigger: 'bez', why: 'bez + 2. pád.' },
+  { id: 'c2-bratr', cs: 'To je auto {slot}.', lemma: 'bratr', form: 'bratra', vzor: 'pán', case: 2, number: 'sg', ru: 'Это машина **брата**.', ruCase: 'gen', trigger: 'чей?', why: 'Принадлежность (чей?) — 2. pád: auto bratra.' },
+  { id: 'c2-skola', cs: 'Jdu do {slot}.', lemma: 'škola', form: 'školy', vzor: 'žena', case: 2, number: 'sg', ru: 'Я иду в **школу**.', ruCase: 'acc', trigger: 'do', why: 'do + 2. pád: направление внутрь (куда?).', trap: 'В русском «в школу» — вин. падеж, в чешском направление «куда» внутрь — do + 2. pád: do školy.' },
+  { id: 'c2-zeptat', cs: 'Zeptám se {slot}.', lemma: 'máma', form: 'mámy', vzor: 'žena', case: 2, number: 'sg', ru: 'Я спрошу **маму**.', ruCase: 'acc', trigger: 'zeptat se', why: 'zeptat se (koho?) + 2. pád.', trap: 'В русском «спросить кого» — вин. падеж, в чешском zeptat se koho — 2. pád: zeptám se mámy.' },
+  { id: 'c2-chyba', cs: 'Všiml jsem si {slot}.', lemma: 'chyba', form: 'chyby', vzor: 'žena', case: 2, number: 'sg', ru: 'Я заметил **ошибку**.', ruCase: 'acc', trigger: 'všimnout si', why: 'všimnout si + 2. pád: заметить что?', trap: 'В русском «заметить что» — вин. падеж, в чешском všimnout si čeho — 2. pád: všiml jsem si chyby.' },
+  { id: 'c2-soutez', cs: 'Účastním se {slot}.', lemma: 'soutěž', form: 'soutěže', vzor: 'píseň', case: 2, number: 'sg', ru: 'Я участвую в **конкурсе**.', ruCase: 'loc', trigger: 'účastnit se', why: 'účastnit se + 2. pád, без предлога.', trap: 'В русском «участвовать в чём» — предлог в + предл. падеж, в чешском účastnit se čeho — 2. pád без предлога.' },
+  { id: 'c2-otec', cs: 'Vážím si {slot}.', lemma: 'otec', form: 'otce', vzor: 'muž', case: 2, number: 'sg', ru: 'Я уважаю **отца**.', ruCase: 'acc', trigger: 'vážit si', why: 'vážit si + 2. pád: ценить, уважать кого?', trap: 'В русском «уважать кого» — вин. падеж (форма отца совпадает с род.), в чешском vážit si koho — 2. pád.' },
+
+  // ---------------------------------------------------------------- 3. pád
+  { id: 'c3-lekar', cs: 'Jdu k {slot}.', lemma: 'lékař', form: 'lékaři', vzor: 'muž', case: 3, number: 'sg', ru: 'Я иду к **врачу**.', ruCase: 'dat', trigger: 'k', why: 'k + 3. pád: направление к кому-то.' },
+  { id: 'c3-mama', cs: 'Pomáhám {slot}.', lemma: 'máma', form: 'mámě', vzor: 'žena', case: 3, number: 'sg', ru: 'Я помогаю **маме**.', ruCase: 'dat', trigger: 'pomáhat', why: 'pomáhat + 3. pád: помогать кому?' },
+  { id: 'c3-sestra', cs: 'Díky {slot} jsem to zvládl.', lemma: 'sestra', form: 'sestře', vzor: 'žena', case: 3, number: 'sg', ru: 'Благодаря **сестре** я справился.', ruCase: 'dat', trigger: 'díky', why: 'díky + 3. pád: благодаря кому?' },
+  { id: 'c3-babicka', cs: 'Píšu dopis {slot}.', lemma: 'babička', form: 'babičce', vzor: 'žena', case: 3, number: 'sg', ru: 'Я пишу письмо **бабушке**.', ruCase: 'dat', trigger: 'psát', why: 'psát komu? — 3. pád (адресат).' },
+  { id: 'c3-dedecek', cs: 'Večer zavolám {slot}.', lemma: 'dědeček', form: 'dědečkovi', vzor: 'pán', case: 3, number: 'sg', ru: 'Вечером я позвоню **дедушке**.', ruCase: 'dat', trigger: 'zavolat', why: 'zavolat komu? (по телефону) — 3. pád.' },
+  { id: 'c3-let', cs: '{slot} je dvacet let.', lemma: 'bratr', form: 'bratrovi', vzor: 'pán', case: 3, number: 'sg', ru: '**Брату** двадцать лет.', ruCase: 'dat', trigger: 'возраст', why: 'Возраст: komu je kolik let — 3. pád.' },
+  { id: 'c3-rozumet', cs: 'Nerozumím {slot}.', lemma: 'učitel', form: 'učiteli', vzor: 'muž', case: 3, number: 'sg', ru: 'Я не понимаю **учителя**.', ruCase: 'acc', trigger: 'rozumět', why: 'rozumět + 3. pád: понимать кого? что?', trap: 'В русском «понимать кого» — вин. падеж, в чешском rozumět komu — 3. pád: nerozumím učiteli.' },
+  { id: 'c3-uspech', cs: 'Blahopřeju ti k {slot}.', lemma: 'úspěch', form: 'úspěchu', vzor: 'hrad', case: 3, number: 'sg', ru: 'Поздравляю тебя с **успехом**.', ruCase: 'ins', trigger: 'blahopřát k', why: 'blahopřát k + 3. pád: поздравлять с чем?', trap: 'В русском «поздравлять с чем» — с + твор. падеж, в чешском blahopřát k čemu — k + 3. pád.' },
+  { id: 'c3-dekovat', cs: 'Děkuju {slot} za pomoc.', lemma: 'kamarád', form: 'kamarádovi', vzor: 'pán', case: 3, number: 'sg', ru: 'Я благодарю **друга** за помощь.', ruCase: 'acc', trigger: 'děkovat', why: 'děkovat komu? — 3. pád; за что — za + 4. pád.', trap: 'В русском «благодарить кого» — вин. падеж, в чешском děkovat komu — 3. pád: děkuju kamarádovi.' },
+  { id: 'c3-naproti', cs: 'Bydlím naproti {slot}.', lemma: 'škola', form: 'škole', vzor: 'žena', case: 3, number: 'sg', ru: 'Я живу напротив **школы**.', ruCase: 'gen', trigger: 'naproti', why: 'naproti + 3. pád.', trap: 'В русском «напротив чего» — род. падеж, в чешском naproti čemu — 3. pád: naproti škole.' },
+  { id: 'c3-kvuli', cs: 'Kvůli {slot} nepřišel do školy.', lemma: 'nemoc', form: 'nemoci', vzor: 'kost', case: 3, number: 'sg', ru: 'Из-за **болезни** он не пришёл в школу.', ruCase: 'gen', trigger: 'kvůli', why: 'kvůli + 3. pád: из-за чего?', trap: 'В русском «из-за чего» — род. падеж, в чешском kvůli čemu — 3. pád: kvůli nemoci.' },
+  { id: 'c3-vtip', cs: 'Všichni se smáli {slot}.', lemma: 'vtip', form: 'vtipu', vzor: 'hrad', case: 3, number: 'sg', ru: 'Все смеялись над **шуткой**.', ruCase: 'ins', trigger: 'smát se', why: 'smát se + 3. pád: смеяться над чем?', trap: 'В русском «смеяться над чем» — над + твор. падеж, в чешском smát se čemu — 3. pád без предлога.' },
+  { id: 'c3-hudba', cs: 'Ve volném čase se věnuju {slot}.', lemma: 'hudba', form: 'hudbě', vzor: 'žena', case: 3, number: 'sg', ru: 'В свободное время я занимаюсь **музыкой**.', ruCase: 'ins', trigger: 'věnovat se', why: 'věnovat se + 3. pád: заниматься чем?', trap: 'В русском «заниматься чем» — твор. падеж, в чешском věnovat se čemu — 3. pád: věnuju se hudbě.' },
+
+  // ---------------------------------------------------------------- 4. pád
+  { id: 'c4-dum', cs: 'Vidím {slot}.', lemma: 'dům', form: 'dům', vzor: 'hrad', case: 4, number: 'sg', ru: 'Я вижу **дом**.', ruCase: 'acc', trigger: 'vidět', why: 'Прямое дополнение (koho? co?) — 4. pád.' },
+  { id: 'c4-autobus', cs: 'Čekám na {slot}.', lemma: 'autobus', form: 'autobus', vzor: 'hrad', case: 4, number: 'sg', ru: 'Я жду **автобус**.', ruCase: 'acc', trigger: 'čekat na', why: 'čekat na + 4. pád: ждать кого? что?' },
+  { id: 'c4-darek', cs: 'Děkuju za {slot}.', lemma: 'dárek', form: 'dárek', vzor: 'hrad', case: 4, number: 'sg', ru: 'Спасибо за **подарок**.', ruCase: 'acc', trigger: 'děkovat za', why: 'děkovat za + 4. pád: благодарить за что?' },
+  { id: 'c4-film', cs: 'Dívám se na {slot}.', lemma: 'film', form: 'film', vzor: 'hrad', case: 4, number: 'sg', ru: 'Я смотрю **фильм**.', ruCase: 'acc', trigger: 'dívat se na', why: 'dívat se na + 4. pád: смотреть что? на что?' },
+  { id: 'c4-cokolada', cs: 'Mám rád {slot}.', lemma: 'čokoláda', form: 'čokoládu', vzor: 'žena', case: 4, number: 'sg', ru: 'Я люблю **шоколад**.', ruCase: 'acc', trigger: 'mít rád', why: 'mít rád + 4. pád: любить кого? что?' },
+  { id: 'c4-posta', cs: 'Jdu na {slot}.', lemma: 'pošta', form: 'poštu', vzor: 'žena', case: 4, number: 'sg', ru: 'Я иду на **почту**.', ruCase: 'acc', trigger: 'na (kam?)', why: 'na + 4. pád: направление (куда?).' },
+  { id: 'c4-pro', cs: 'To je dárek pro {slot}.', lemma: 'máma', form: 'mámu', vzor: 'žena', case: 4, number: 'sg', ru: 'Это подарок для **мамы**.', ruCase: 'gen', trigger: 'pro', why: 'pro + 4. pád: для кого?', trap: 'В русском «для кого» — род. падеж, в чешском pro koho — всегда 4. pád: pro mámu.' },
+  { id: 'c4-cas', cs: 'Nemám {slot}.', lemma: 'čas', form: 'čas', vzor: 'hrad', case: 4, number: 'sg', ru: 'У меня нет **времени**.', ruCase: 'gen', trigger: 'nemít', why: 'nemít (co?) + 4. pád — отрицание не меняет падеж.', trap: 'В русском при отрицании «нет чего» — род. падеж, в чешском nemám co — тот же 4. pád, что и mám čas.' },
+  { id: 'c4-kytara', cs: 'Hraju na {slot}.', lemma: 'kytara', form: 'kytaru', vzor: 'žena', case: 4, number: 'sg', ru: 'Я играю на **гитаре**.', ruCase: 'loc', trigger: 'hrát na', why: 'hrát na + 4. pád: играть на инструменте.', trap: 'В русском «играть на гитаре» — предл. падеж, в чешском hrát na co — 4. pád: hraju na kytaru.' },
+  { id: 'c4-historie', cs: 'Zajímám se o {slot}.', lemma: 'historie', form: 'historii', vzor: 'růže', case: 4, number: 'sg', ru: 'Я интересуюсь **историей**.', ruCase: 'ins', trigger: 'zajímat se o', why: 'zajímat se o + 4. pád: интересоваться чем?', trap: 'В русском «интересоваться чем» — твор. падеж без предлога, в чешском zajímat se o co — o + 4. pád.' },
+  { id: 'c4-starat', cs: 'Starám se o {slot}.', lemma: 'babička', form: 'babičku', vzor: 'žena', case: 4, number: 'sg', ru: 'Я забочусь о **бабушке**.', ruCase: 'loc', trigger: 'starat se o', why: 'starat se o + 4. pád: заботиться о ком?', trap: 'В русском «заботиться о ком» — предл. падеж, в чешском starat se o koho — o + 4. pád: o babičku.' },
+  { id: 'c4-leto', cs: 'Těším se na {slot}.', lemma: 'léto', form: 'léto', vzor: 'město', case: 4, number: 'sg', ru: 'Я с нетерпением жду **лета**.', ruCase: 'gen', trigger: 'těšit se na', why: 'těšit se na + 4. pád: радоваться предстоящему, ждать чего?', trap: 'В русском «ждать лета» — род. падеж, в чешском těšit se na co — na + 4. pád: na léto.' },
+  { id: 'c4-cena', cs: 'Zeptám se na {slot}.', lemma: 'cena', form: 'cenu', vzor: 'žena', case: 4, number: 'sg', ru: 'Я спрошу о **цене**.', ruCase: 'loc', trigger: 'zeptat se na', why: 'zeptat se na + 4. pád: спросить о чём?', trap: 'В русском «спросить о чём» — предл. падеж, в чешском zeptat se na co — na + 4. pád: na cenu.' },
+  { id: 'c4-pomoc', cs: 'Potřebuju {slot}.', lemma: 'pomoc', form: 'pomoc', vzor: 'kost', case: 4, number: 'sg', ru: 'Мне нужна **помощь**.', ruCase: 'nom', trigger: 'potřebovat', why: 'potřebovat (co?) + 4. pád: я нуждаюсь в чём-то.', trap: 'В русском «мне нужна помощь» — помощь подлежащее, им. падеж; в чешском подлежащее — «я», а potřebuju co — 4. pád: potřebuju pomoc.' },
+  { id: 'c4-rodina', cs: 'Často myslím na {slot}.', lemma: 'rodina', form: 'rodinu', vzor: 'žena', case: 4, number: 'sg', ru: 'Я часто думаю о **семье**.', ruCase: 'loc', trigger: 'myslet na', why: 'myslet na + 4. pád: думать о ком? о чём?', trap: 'В русском «думать о ком» — предл. падеж, в чешском myslet na koho — na + 4. pád: na rodinu.' },
+
+  // ---------------------------------------------------------------- 5. pád (в русском особой формы нет — всегда «не как в русском»)
+  { id: 'c5-petr', cs: '{slot}, kde jsi?', lemma: 'Petr', form: 'Petře', vzor: 'pán', case: 5, number: 'sg', ru: '**Пётр**, где ты?', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: Petře!', trap: 'В русском обращение — тот же им. падеж (Пётр!), в чешском у обращения своя форма — 5. pád: Petře!' },
+  { id: 'c5-mama', cs: '{slot}, pojď sem!', lemma: 'máma', form: 'mámo', vzor: 'žena', case: 5, number: 'sg', ru: '**Мама**, иди сюда!', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: mámo!', trap: 'В русском обращение — им. падеж (мама!), в чешском — 5. pád: mámo!' },
+  { id: 'c5-doktor', cs: 'Dobrý den, pane {slot}!', lemma: 'doktor', form: 'doktore', vzor: 'pán', case: 5, number: 'sg', ru: 'Здравствуйте, **доктор**!', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád; и pan, и титул: pane doktore!', trap: 'В русском обращение — им. падеж (доктор!), в чешском в 5. pádě стоит и pan, и титул: pane doktore!' },
+  { id: 'c5-ucitelka', cs: 'Paní {slot}, můžu se na něco zeptat?', lemma: 'učitelka', form: 'učitelko', vzor: 'žena', case: 5, number: 'sg', ru: '**Учительница**, можно спросить?', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: paní učitelko! (paní не склоняется).', trap: 'В русском обращение — им. падеж, в чешском — 5. pád: paní učitelko!' },
+  { id: 'c5-kamarad', cs: 'Díky, {slot}!', lemma: 'kamarád', form: 'kamaráde', vzor: 'pán', case: 5, number: 'sg', ru: 'Спасибо, **друг**!', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: kamaráde!', trap: 'В русском обращение — им. падеж (друг!), в чешском — 5. pád: kamaráde!' },
+  { id: 'c5-babicka', cs: '{slot}, kde máš brýle?', lemma: 'babička', form: 'babičko', vzor: 'žena', case: 5, number: 'sg', ru: '**Бабушка**, где твои очки?', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: babičko!', trap: 'В русском обращение — им. падеж (бабушка!), в чешском — 5. pád: babičko!' },
+  { id: 'c5-tata', cs: '{slot}, pomůžeš mi?', lemma: 'táta', form: 'táto', vzor: 'předseda', case: 5, number: 'sg', ru: '**Папа**, поможешь мне?', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: táto!', trap: 'В русском обращение — им. падеж (папа!), в чешском — 5. pád: táto!' },
+  { id: 'c5-pavel', cs: '{slot}, pojď na oběd!', lemma: 'Pavel', form: 'Pavle', vzor: 'pán', case: 5, number: 'sg', ru: '**Павел**, иди обедать!', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: Pavle! (беглое e выпадает).', trap: 'В русском обращение — им. падеж (Павел!), в чешском — 5. pád: Pavle!' },
+  { id: 'c5-jana', cs: '{slot}, máš chvilku?', lemma: 'Jana', form: 'Jano', vzor: 'žena', case: 5, number: 'sg', ru: '**Яна**, у тебя есть минутка?', ruCase: 'nom', trigger: 'обращение', why: 'Обращение — 5. pád: Jano!', trap: 'В русском обращение — им. падеж (Яна!), в чешском — 5. pád: Jano!' },
+
+  // ---------------------------------------------------------------- 6. pád
+  { id: 'c6-film', cs: 'Mluvíme o {slot}.', lemma: 'film', form: 'filmu', vzor: 'hrad', case: 6, number: 'sg', ru: 'Мы говорим о **фильме**.', ruCase: 'loc', trigger: 'o', why: 'o + 6. pád: о ком? о чём?' },
+  { id: 'c6-praha', cs: 'Bydlím v {slot}.', lemma: 'Praha', form: 'Praze', vzor: 'žena', case: 6, number: 'sg', ru: 'Я живу в **Праге**.', ruCase: 'loc', trigger: 'v (kde?)', why: 'v + 6. pád: где?' },
+  { id: 'c6-stul', cs: 'Kniha je na {slot}.', lemma: 'stůl', form: 'stole', vzor: 'hrad', case: 6, number: 'sg', ru: 'Книга на **столе**.', ruCase: 'loc', trigger: 'na (kde?)', why: 'na + 6. pád: где?' },
+  { id: 'c6-skola', cs: 'Děti jsou ve {slot}.', lemma: 'škola', form: 'škole', vzor: 'žena', case: 6, number: 'sg', ru: 'Дети в **школе**.', ruCase: 'loc', trigger: 've (kde?)', why: 'v/ve + 6. pád: где?' },
+  { id: 'c6-pokoj', cs: 'Sedím v {slot}.', lemma: 'pokoj', form: 'pokoji', vzor: 'stroj', case: 6, number: 'sg', ru: 'Я сижу в **комнате**.', ruCase: 'loc', trigger: 'v (kde?)', why: 'v + 6. pád: где?' },
+  { id: 'c6-nadrazi', cs: 'Na {slot} je hodně lidí.', lemma: 'nádraží', form: 'nádraží', vzor: 'stavení', case: 6, number: 'sg', ru: 'На **вокзале** много людей.', ruCase: 'loc', trigger: 'na (kde?)', why: 'na + 6. pád: где?' },
+  { id: 'c6-obed', cs: 'Po {slot} půjdeme domů.', lemma: 'oběd', form: 'obědě', vzor: 'hrad', case: 6, number: 'sg', ru: 'После **обеда** мы пойдём домой.', ruCase: 'gen', trigger: 'po', why: 'po + 6. pád: после чего?', trap: 'В русском «после чего» — род. падеж, в чешском po čem — 6. pád: po obědě.' },
+  { id: 'c6-prace', cs: 'Při {slot} poslouchám hudbu.', lemma: 'práce', form: 'práci', vzor: 'růže', case: 6, number: 'sg', ru: 'Во время **работы** я слушаю музыку.', ruCase: 'gen', trigger: 'při', why: 'při + 6. pád: во время чего?', trap: 'В русском «во время чего» — род. падеж, в чешском při čem — 6. pád: při práci.' },
+  { id: 'c6-mesto', cs: 'Rádi chodíme po {slot}.', lemma: 'město', form: 'městě', vzor: 'město', case: 6, number: 'sg', ru: 'Мы любим гулять по **городу**.', ruCase: 'dat', trigger: 'po', why: 'po + 6. pád: по чему? (по поверхности).', trap: 'В русском «по городу» — дат. падеж, в чешском po čem — 6. pád: po městě.' },
+  { id: 'c6-telefon', cs: 'Mluvil jsem s ní po {slot}.', lemma: 'telefon', form: 'telefonu', vzor: 'hrad', case: 6, number: 'sg', ru: 'Я говорил с ней по **телефону**.', ruCase: 'dat', trigger: 'po', why: 'po + 6. pád: po telefonu.', trap: 'В русском «по телефону» — дат. падеж, в чешском po telefonu — 6. pád (форма совпадает, падеж другой).' },
+
+  // ---------------------------------------------------------------- 7. pád
+  { id: 'c7-sestra', cs: 'Jdu do kina se {slot}.', lemma: 'sestra', form: 'sestrou', vzor: 'žena', case: 7, number: 'sg', ru: 'Я иду в кино с **сестрой**.', ruCase: 'ins', trigger: 's/se', why: 's/se + 7. pád: с кем?' },
+  { id: 'c7-lekar', cs: 'Bratr chce být {slot}.', lemma: 'lékař', form: 'lékařem', vzor: 'muž', case: 7, number: 'sg', ru: 'Брат хочет быть **врачом**.', ruCase: 'ins', trigger: 'být', why: 'chtít být kým? — 7. pád.' },
+  { id: 'c7-ucitelka', cs: 'Jana se stala {slot}.', lemma: 'učitelka', form: 'učitelkou', vzor: 'žena', case: 7, number: 'sg', ru: 'Яна стала **учительницей**.', ruCase: 'ins', trigger: 'stát se', why: 'stát se + 7. pád: стать кем?' },
+  { id: 'c7-dum', cs: 'Auto stojí před {slot}.', lemma: 'dům', form: 'domem', vzor: 'hrad', case: 7, number: 'sg', ru: 'Машина стоит перед **домом**.', ruCase: 'ins', trigger: 'před (kde?)', why: 'před + 7. pád: где?' },
+  { id: 'c7-stromy', cs: 'Dům stojí mezi {slot}.', lemma: 'strom', form: 'stromy', vzor: 'hrad', case: 7, number: 'pl', ru: 'Дом стоит между **деревьями**.', ruCase: 'ins', trigger: 'mezi (kde?)', why: 'mezi + 7. pád: где? между чем?' },
+  { id: 'c7-stul', cs: 'Nad {slot} visí lampa.', lemma: 'stůl', form: 'stolem', vzor: 'hrad', case: 7, number: 'sg', ru: 'Над **столом** висит лампа.', ruCase: 'ins', trigger: 'nad', why: 'nad + 7. pád: где?' },
+  { id: 'c7-tuzka', cs: 'Píšu {slot}.', lemma: 'tužka', form: 'tužkou', vzor: 'žena', case: 7, number: 'sg', ru: 'Я пишу **карандашом**.', ruCase: 'ins', trigger: 'чем?', why: 'Инструмент (čím?) — 7. pád.' },
+  { id: 'c7-auto', cs: 'Jezdím do práce {slot}.', lemma: 'auto', form: 'autem', vzor: 'město', case: 7, number: 'sg', ru: 'Я езжу на работу на **машине**.', ruCase: 'loc', trigger: 'jezdit čím', why: 'Транспорт — 7. pád без предлога: jezdit autem.', trap: 'В русском «на машине» — на + предл. падеж, в чешском транспорт — 7. pád без предлога: autem.' },
+  { id: 'c7-vlak', cs: 'Do Brna jedeme {slot}.', lemma: 'vlak', form: 'vlakem', vzor: 'hrad', case: 7, number: 'sg', ru: 'В Брно мы едем на **поезде**.', ruCase: 'loc', trigger: 'jet čím', why: 'Транспорт — 7. pád без предлога: jet vlakem.', trap: 'В русском «на поезде» — на + предл. падеж, в чешском jet vlakem — 7. pád без предлога.' },
+  { id: 'c7-les', cs: 'Domů jsme šli {slot}.', lemma: 'les', form: 'lesem', vzor: 'hrad', case: 7, number: 'sg', ru: 'Домой мы шли через **лес**.', ruCase: 'acc', trigger: 'jít čím', why: 'Путь (kudy?) — 7. pád без предлога: jít lesem.', trap: 'В русском «через лес» — через + вин. падеж, в чешском путь — 7. pád без предлога: šli jsme lesem.' },
+  { id: 'c7-rok', cs: 'Před {slot} jsem byl v Praze.', lemma: 'rok', form: 'rokem', vzor: 'hrad', case: 7, number: 'sg', ru: '**Год** назад я был в Праге.', ruCase: 'acc', trigger: 'před (kdy?)', why: 'před + 7. pád: сколько времени назад?', trap: 'В русском «год назад» — вин. падеж без предлога, в чешском před + 7. pád: před rokem.' },
 ];
-
-/** Example per case for the stage-0 intro and feedback. */
-export const CASE_EXAMPLES: Record<CaseNo, string> = {
-  1: 'To je pán — 1. pád — кто? что?',
-  2: 'Bez pána — 2. pád — кого? чего?',
-  3: 'K pánovi — 3. pád — кому? чему?',
-  4: 'Vidím pána — 4. pád — вижу кого?',
-  5: 'Pane! — 5. pád — обращение',
-  6: 'O pánovi — 6. pád — о ком? о чём?',
-  7: 'S pánem — 7. pád — кем? чем?',
-};
