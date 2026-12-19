@@ -1,6 +1,0 @@
-{"lemma":"pudink","problem":"bogus-variant","cell":"sg2","was":["pudinku","pudingu"],"should":["pudinku"],"confidence":"low","note":"pudingu - форма от другой леммы puding; в парадигме pudink лишняя"}
-{"lemma":"výpis","problem":"primary-order","cell":"sg6","was":["výpise","výpisu"],"should":["výpisu","výpise"],"confidence":"low","note":"в praxi основной вариант: ve výpisu"}
-{"lemma":"nevina","problem":"drop-candidate","cell":"-","was":["nevina"],"should":["nevina"],"confidence":"low","note":"редкое/устаревшее слово, обычно nevinnost; для тренажёра малополезно"}
-{"lemma":"jednotlivec","problem":"wrong-translation","cell":"-","was":["личность"],"should":["индивид"],"confidence":"low","note":"личность = osobnost; jednotlivec = отдельный человек, индивид"}
-{"lemma":"markýz","problem":"bogus-variant","cell":"pl6","was":["markýzech","markýzích"],"should":["markýzech"],"confidence":"medium","note":"твёрдое склонение (pán), Loc pl -ech; -ích не нормативно"}
-{"lemma":"beránek","problem":"missing-variant","cell":"pl5","was":["beránci"],"should":["beránci","beránkové"],"confidence":"low","note":"Voc pl совпадает с Nom pl: beránci/beránkové"}

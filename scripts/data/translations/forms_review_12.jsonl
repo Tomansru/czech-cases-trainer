@@ -1,9 +1,0 @@
-{"lemma":"neděle","problem":"bogus-variant","cell":"pl2","was":["neděl","nedělí"],"should":["neděl"],"confidence":"high","note":"Gen pl od neděle je jen 'neděl'; 'nedělí' je Gen sg/Ins sg"}
-{"lemma":"sklep","problem":"bogus-variant","cell":"pl6","was":["sklepech","sklepích"],"should":["sklepech"],"confidence":"medium","note":"vzor hrad: Loc pl -ech; 'sklepích' není normativní"}
-{"lemma":"hranolky","problem":"bogus-variant","cell":"pl6","was":["hranolkách","hranolcích"],"should":["hranolcích"],"confidence":"high","note":"mask. neživotné hrad: Loc pl s alternací k>c: hranolcích; 'hranolkách' není"}
-{"lemma":"pravomoc","problem":"bogus-variant","cell":"sg2","was":["pravomoci","pravomoce"],"should":["pravomoci"],"confidence":"medium","note":"Gen sg od pravomoc je jen 'pravomoci'"}
-{"lemma":"kůže","problem":"bogus-variant","cell":"sg7","was":["kůží","koží"],"should":["kůží"],"confidence":"medium","note":"'koží' — zastaralé/nenormativní, ученику не давать"}
-{"lemma":"kůže","problem":"bogus-variant","cell":"pl2","was":["kůží","koží"],"should":["kůží"],"confidence":"medium","note":"Gen pl: kůží; 'koží' zastaralé"}
-{"lemma":"ego","problem":"wrong-form","cell":"pl6","was":["egách"],"should":["egech"],"confidence":"low","note":"vzor město (jako eso: esech); egách nejisté"}
-{"lemma":"centrála","problem":"wrong-translation","cell":"-","was":["центр"],"should":["штаб-квартира"],"confidence":"low","note":"centrála = головной офис/штаб, не просто 'центр'"}
-{"lemma":"poplatek","problem":"wrong-translation","cell":"-","was":["плата"],"should":["сбор"],"confidence":"low","note":"poplatek = сбор/пошлина"}

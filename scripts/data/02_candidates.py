@@ -3,11 +3,15 @@
 vzory, check paradigms against the pattern, select the candidate list.
 
 usage: python3 -I 02_candidates.py WORK_DIR FREQ_FILE
-  reads WORK_DIR/raw_nouns.jsonl, writes WORK_DIR/candidates.jsonl (+ rejected.tsv)
+  reads  WORK_DIR/raw_nouns.jsonl, WORK_DIR/nonnoun_forms.txt (step 1), manual/selection.json, manual/words.json
+  writes intermediate/candidates.jsonl.gz (read by steps 3 and 4) and WORK_DIR/rejected.tsv
+Words listed in manual/words.json are not taken from the dumps at all.
 """
-import json, sys, os, re, collections, statistics
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, sys, os, re, gzip, glob, collections, statistics
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 from vzory import classify, analyse, conforms, VZORY
+import manual
 
 WORK, FREQ = sys.argv[1], sys.argv[2]
 
@@ -224,27 +228,28 @@ cands.sort(key=lambda c: (-c['score'], -c['nsrc'], c['lemma'], c['gender']))
 # same lemma listed under two genders with an identical table (dítě n/f, ...) -> keep the better attested one
 seen_tables = {}
 uniq = []
-_OVK = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'overrides.json'), encoding='utf8'))['paradigms'])
-for c in sorted(cands, key=lambda c: (f"{c['lemma']}|{c['gender']}" not in _OVK, -c['nsrc'], -len(c['srcs']))):
+SEL = manual.selection()
+MANUAL_KEYS = {f"{w['lemma']}|{w['gender']}" for w in manual.words()}
+MANUAL_LEMMAS = {w['lemma'] for w in manual.words()}
+for c in sorted(cands, key=lambda c: (f"{c['lemma']}|{c['gender']}" not in MANUAL_KEYS, -c['nsrc'], -len(c['srcs']))):
     k = (c['lemma'], json.dumps(c['forms'], sort_keys=True))
     if k in seen_tables:
         reject((c['lemma'], c['gender']), 'duplicate of same lemma with other gender'); continue
     seen_tables[k] = 1
     uniq.append(c)
 # --- homonyms: one lemma under several genders. Keep the dominant one (plus a short whitelist of pairs).
-OV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'overrides.json'), encoding='utf8'))
 bylemma = collections.defaultdict(list)
 for c in uniq:
-    if f"{c['lemma']}|{c['gender']}" in OV['drop']:
+    if f"{c['lemma']}|{c['gender']}" in SEL['drop']:
         reject((c['lemma'], c['gender']), 'manual drop'); continue
     bylemma[c['lemma']].append(c)
 uniq = []
 for lemma, cs_ in bylemma.items():
-    if len(cs_) == 1 or lemma in OV['keep_both_genders']:
+    if len(cs_) == 1 or lemma in SEL['keep_both_genders']:
         uniq += cs_; continue
     gs = {c['gender']: c for c in cs_}
     best = None
-    forced = [c for c in cs_ if f"{lemma}|{c['gender']}" in OV['paradigms']]
+    forced = [c for c in cs_ if f"{lemma}|{c['gender']}" in MANUAL_KEYS]
     if forced:
         best = forced[0]
     elif 'f' in gs and gs['f']['vzor'] == 'žena':
@@ -268,7 +273,7 @@ for lemma, cs_ in bylemma.items():
 pl_noms = {v for c in uniq if c['only'] != 'pl' for v in c['forms']['pl'][0]}
 cands = []
 for c in uniq:
-    if c['only'] == 'pl' and c['lemma'] in pl_noms and c['lemma'] not in OV['plural_only_keep']:
+    if c['only'] == 'pl' and c['lemma'] in pl_noms and c['lemma'] not in SEL['plural_only_keep']:
         reject((c['lemma'], c['gender']), 'plural-only entry duplicating plural of another lemma'); continue
     cands.append(c)
 cands.sort(key=lambda c: (-c['score'], -c['nsrc'], c['lemma'], c['gender']))
@@ -278,16 +283,8 @@ nverbal = npl = 0
 MODELS = {'pán', 'muž', 'předseda', 'soudce', 'hrad', 'stroj', 'žena', 'růže', 'píseň', 'kost', 'město', 'moře', 'kuře', 'stavení'}
 for c in cands:
     key = (c['lemma'], c['gender'])
-    ov = OV['paradigms'].get(f"{c['lemma']}|{c['gender']}")
-    if f"{c['lemma']}|{c['gender']}" in OV['drop']:
-        reject(key, 'manual drop'); continue
-    if ov:
-        c['forms'] = {n: [cell.split('/') for cell in ov[n].split()] if ov[n] else [[] for _ in range(7)] for n in ('sg', 'pl')}
-        c['vzor'], c['only'] = ov['vzor'], ov.get('only')
-        c['irregular'], c['alt'], c['override'] = ov['irregular'], True, True
-        out.append(c); vcount[c['vzor']] += 1
-        if c['only'] == 'pl': npl += 1
-        continue
+    if c['lemma'] in MANUAL_LEMMAS:
+        reject(key, 'hand-made word (manual/words.json)'); continue
     irr = c['mism'] >= 2 or c['special_stem']
     c['irregular'] = irr
     if c['lemma'] in MODELS and c['mism'] == 0:
@@ -306,11 +303,11 @@ for c in cands:
         c['only'] = 'sg'
         c['forms']['pl'] = [[] for _ in range(7)]  # plural of place names is not drilled
     if c['only'] == 'pl':
-        if c['lemma'] not in OV['plural_only_keep'] and not c['geo']:
+        if c['lemma'] not in SEL['plural_only_keep'] and not c['geo']:
             reject(key, 'plurale tantum (not in keep-list)'); continue
         npl += 1
     if c['only'] == 'sg' and not c['geo']:
-        if c['lemma'] not in OV['singular_only_keep']:
+        if c['lemma'] not in SEL['singular_only_keep']:
             reject(key, 'singulare tantum (not in keep-list)'); continue
     if c['verbal'] or (c['vzor'] == 'stavení' and c['lemma'].endswith(('ání', 'ení', 'ění', 'ování', 'nutí', 'ití', 'ětí', 'ytí'))):
         if nverbal >= VERBAL_MAX and c['lemma'] != 'stavení':
@@ -320,23 +317,26 @@ for c in cands:
     vcount[c['vzor']] += 1
 
 # ---------- selection for translation: frequent words + top-up of rare patterns
-MIN_SCORE, TOPUP = int(os.environ.get('MIN_SCORE', 150)), 110
-INCLUDE = set(OV.get('include', []))
-import glob
-DONE = set()
-for fn_ in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'translations', '*.out.jsonl')):
+MIN_SCORE, TOPUP = 150, 110
+INCLUDE = set(SEL['include'])
+DONE = set()  # words that already have model output are always kept
+for fn_ in glob.glob(os.path.join(HERE, 'translations', '*.out.jsonl')):
     for ln_ in open(fn_, encoding='utf8'):
         if ln_.strip():
             DONE.add(json.loads(ln_)['key'])
 sel, per = [], collections.Counter()
 for c in out:
-    forced = c.get('override') or c.get('model') or c['geo'] or c['only'] or c['lemma'] in INCLUDE or c.get('nation') or f"{c['lemma']}|{c['gender']}" in DONE
+    forced = c.get('model') or c['geo'] or c['only'] or c['lemma'] in INCLUDE or c.get('nation') or f"{c['lemma']}|{c['gender']}" in DONE
     if forced or c['score'] >= MIN_SCORE or (c['score'] > 0 and per[c['vzor']] < TOPUP):
         sel.append(c); per[c['vzor']] += 1
 print('selected for translation', len(sel), dict(per))
-with open(os.path.join(WORK, 'candidates.jsonl'), 'w', encoding='utf8') as f:
-    for c in sel:
-        f.write(json.dumps(c, ensure_ascii=False) + '\n')
+KEEP_FIELDS = ('lemma', 'gender', 'vzor', 'forms', 'only', 'alt', 'irregular', 'score', 'geo', 'model',  # step 4
+               'en', 'ru_wikt', 'cs', 'ru_cs')                                                          # hints for step 3
+os.makedirs(os.path.join(HERE, 'intermediate'), exist_ok=True)
+with open(os.path.join(HERE, 'intermediate', 'candidates.jsonl.gz'), 'wb') as raw:
+    with gzip.GzipFile(filename='', mode='wb', fileobj=raw, compresslevel=9, mtime=0) as gz:  # deterministic bytes
+        for c in sel:
+            gz.write((json.dumps({k: c[k] for k in KEEP_FIELDS if k in c}, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf8'))
 print('candidates', len(out), 'with score>0:', sum(1 for c in out if c['score'] > 0))
 for v in VZORY:
     sc = sorted((c['score'] for c in out if c['vzor'] == v), reverse=True)

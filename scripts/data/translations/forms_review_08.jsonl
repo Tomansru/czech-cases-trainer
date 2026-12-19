@@ -1,7 +1,0 @@
-{"lemma":"balík","problem":"bogus-variant","cell":"pl6","was":["balících","balíkách"],"should":["balících"],"confidence":"medium","note":"Loc pl: норма balících; balíkách разговорное"}
-{"lemma":"míček","problem":"primary-order","cell":"pl6","was":["míčkách","míčcích"],"should":["míčcích"],"confidence":"medium","note":"норма míčcích (k>c перед -ích); míčkách разговорное"}
-{"lemma":"poledne","problem":"wrong-form","cell":"pl6","was":["polednech","polednách"],"should":["poledních"],"confidence":"low","note":"vzor moře: Loc pl -ích (poledních); polednách не норма; слово практически только sg"}
-{"lemma":"poledne","problem":"wrong-form","cell":"pl7","was":["poledny"],"should":["poledni"],"confidence":"low","note":"vzor moře: Ins pl -i; poledny неверно; слово практически только sg"}
-{"lemma":"hanba","problem":"primary-order","cell":"pl2","was":["hanb","haneb"],"should":["haneb","hanb"],"confidence":"low","note":"Gen pl с беглым e: haneb обычнее; hanb менее употребительно"}
-{"lemma":"čtvrť","problem":"bogus-variant","cell":"sg2","was":["čtvrtě","čtvrti"],"should":["čtvrti"],"confidence":"medium","note":"Gen sg: čtvrti; čtvrtě в sg не даём"}
-{"lemma":"péro","problem":"drop-candidate","cell":"-","was":["péro"],"should":["péro"],"confidence":"low","note":"разговорное/вульгарное (также 'пенис'); для учебника лучше заменить на pero/brk"}

@@ -1,6 +1,0 @@
-{"lemma":"džin","problem":"bogus-variant","cell":"sg5","was":["džinu","džine"],"should":["džine"],"confidence":"medium","note":"Vokativ muž. životných na -n je -e (džine); -u je jen u kmenů na k/h/ch/g."}
-{"lemma":"kelímek","problem":"bogus-variant","cell":"pl6","was":["kelímcích","kelímkách"],"should":["kelímcích"],"confidence":"medium","note":"U mužského neživotného rodu je Loc. pl. -cích (-ky -> -cích); -kách je koncovka rodu ženského."}
-{"lemma":"obchoďák","problem":"bogus-variant","cell":"pl6","was":["obchoďákách","obchoďácích"],"should":["obchoďácích"],"confidence":"medium","note":"Mužský neživotný rod: Loc. pl. -ácích; -ákách je nenormativní. Slovo je obecné (hovorové)."}
-{"lemma":"motýlek","problem":"bogus-variant","cell":"pl1","was":["motýlci","motýlkové"],"should":["motýlci"],"confidence":"medium","note":"Podstatná jména na -ek (ma) mají v Nom. pl. -ci; -kové není normativní."}
-{"lemma":"motýlek","problem":"bogus-variant","cell":"pl5","was":["motýlci","motýlkové"],"should":["motýlci"],"confidence":"medium","note":"Totéž pro vokativ pl."}
-{"lemma":"prs","problem":"drop-candidate","cell":"-","was":["prs [mi,hrad] грудь"],"should":["prs [mi,hrad] грудь"],"confidence":"low","note":"V významu 'грудь' se běžně používá pluralia tantum 'prsa' (n.); singulár 'prs' a pl. 'prsy' je neobvyklý, pro žáka riskantní."}

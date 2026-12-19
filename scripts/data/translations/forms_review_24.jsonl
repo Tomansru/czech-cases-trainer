@@ -1,5 +1,0 @@
-{"lemma":"stromeček","problem":"bogus-variant","cell":"pl6","was":["stromečkách","stromečcích"],"should":["stromečcích"],"confidence":"high","note":"Loc pl od -ek (mi): -cích; -kách ненормативно"}
-{"lemma":"malíček","problem":"bogus-variant","cell":"pl6","was":["malíčkách","malíčcích"],"should":["malíčcích"],"confidence":"high","note":"Loc pl: malíčcích; -kách ненормативно"}
-{"lemma":"Velikonoce","problem":"wrong-form","cell":"pl3","was":["Velikonocům"],"should":["Velikonocím"],"confidence":"high","note":"vzor růže pl: Dat -ím"}
-{"lemma":"paprika","problem":"wrong-translation","cell":"-","was":["перец"],"should":["паприка"],"confidence":"low","note":"дублирует pepř; paprika = паприка/болгарский перец"}
-{"lemma":"tchyně","problem":"bogus-variant","cell":"pl2","was":["tchyní","tchyň"],"should":["tchyní"],"confidence":"low","note":"Gen pl: tchyní; tchyň не даём"}
