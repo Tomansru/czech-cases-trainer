@@ -188,8 +188,8 @@ export interface ClassifyTask extends TaskBase {
   kind: 'classify';
   /** the Czech word with highlighted last letter, or (E0.2) the sentence with the noun in brackets */
   subject?: { text: string; highlight?: [number, number] };
-  /** extra badges, e.g. gender label */
-  badges?: string[];
+  /** 2. pád sg, shown when the base form alone does not determine the vzor (F on a consonant, N on -e/-ě) */
+  genitive?: string;
   options: Option[];
   correct: string[];
   explain: string;

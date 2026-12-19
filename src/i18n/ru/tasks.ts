@@ -13,6 +13,8 @@ const classifyPrompt: Partial<Record<ExerciseId, string>> = {
 
 export const tasks = {
   classifyPrompt,
+  /** Label of the given genitive form in the vzor-choice tasks. */
+  genitiveGiven: '2. pád:',
   /** A line of the mistakes list: the task description plus, for a category pick, its question. */
   mistakeText: (described: string, exercise: ExerciseId) => {
     const q = classifyPrompt[exercise];

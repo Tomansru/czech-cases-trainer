@@ -5,7 +5,7 @@ import { pick, weightedPick } from '../rng';
 import {
   ALL_CONSONANTS, CONSONANT_LABEL, CONSONANT_MNEMONIC, consonantType, expectedVzor, explainVzorChoice, finalConsonant,
 } from '../consonants';
-import { GENDER_LABEL, VZORY_BY_GENDER } from '../cases';
+import { VZORY_BY_GENDER } from '../cases';
 import { toLexeme } from '../lexeme';
 import type { Dictionary } from '../dictionary';
 import { limitVocab, type GenContext, type GenResult } from './context';
@@ -47,10 +47,33 @@ function usable(n: Noun): boolean {
   return !n.irregular && n.only !== 'pl';
 }
 
+/** The base form alone does not tell the vzor: píseň vs kost (F on a consonant), moře vs kuře (N on -e/-ě). */
+function needsGenitive(n: Noun): boolean {
+  if (n.gender === 'f') return finalConsonant(n.lemma) !== null;
+  if (n.gender === 'n') return /[eě]$/.test(n.lemma.toLocaleLowerCase('cs'));
+  return false;
+}
+
+/** Words the learner can solve by the rule: either the rule gives the vzor, or the genitive is shown. */
+function solvable(n: Noun): boolean {
+  if (!usable(n)) return false;
+  if (needsGenitive(n)) return !!n.forms.sg[1]?.[0];
+  return expectedVzor(n.gender, n.lemma) === n.vzor;
+}
+
+/** Fewer words than this would repeat too often, so the pool widens one tier at a time. */
+const MIN_POOL = 12;
+
+function vocabPool(ctx: GenContext, pool: Noun[]): Noun[] {
+  const limited = limitVocab(ctx, pool);
+  if (limited.length >= MIN_POOL) return limited;
+  const upToTier2 = pool.filter((n) => n.tier <= 2);
+  return upToTier2.length >= MIN_POOL ? upToTier2 : pool;
+}
+
 function genE12(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
-  let pool = ctx.dict.nouns.filter((n) => usable(n) && n.rank <= 1500 && finalConsonant(n.lemma));
-  if (pool.length === 0) pool = ctx.dict.nouns.filter((n) => usable(n) && finalConsonant(n.lemma));
+  const pool = vocabPool(ctx, ctx.dict.nouns.filter((n) => usable(n) && finalConsonant(n.lemma)));
   if (pool.length === 0) return null;
   const byType: Record<ConsonantType, Noun[]> = { hard: [], soft: [], ambiguous: [] };
   for (const n of pool) byType[consonantType(finalConsonant(n.lemma)!)!].push(n);
@@ -71,12 +94,14 @@ function genE12(ctx: GenContext, rng: Rng): GenResult | null {
   return { task };
 }
 
-function vzorTask(ctx: GenContext, exercise: ExerciseId, noun: Noun, options: Vzor[], statKey: string): ClassifyTask {
+function vzorTask(
+  ctx: GenContext, exercise: ExerciseId, noun: Noun, options: Vzor[], statKey: string, showGenitive: boolean,
+): ClassifyTask {
   const gen = noun.forms.sg[1]?.[0];
   return {
     kind: 'classify', seq: ctx.seq, exercise, origin: ctx.origin,
     subject: { text: noun.lemma, highlight: highlightLast(noun.lemma) },
-    badges: [GENDER_LABEL[noun.gender]],
+    genitive: showGenitive && gen && needsGenitive(noun) ? gen : undefined,
     options: options.map((v) => ({ id: v, label: v })),
     correct: [noun.vzor],
     explain: explainVzorChoice(noun.lemma, noun.gender, noun.vzor, gen ? `${noun.lemma} → ${gen}` : undefined),
@@ -90,32 +115,28 @@ function freshPick(ctx: GenContext, rng: Rng, pool: Noun[]): Noun {
   return pick(rng, fresh.length ? fresh : pool);
 }
 
-function rankLimited(ctx: GenContext, pool: Noun[]): Noun[] {
-  return limitVocab(ctx, pool);
-}
-
 function genE13(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
   const dict = ctx.dict;
-  const pairs = VZOR_PAIRS.filter((p) => p.pair.every((v) => dict.byVzor[v].some((n) => usable(n) && finalConsonant(n.lemma))));
+  const inPair = (n: Noun) => solvable(n) && finalConsonant(n.lemma) !== null;
+  const pairs = VZOR_PAIRS.filter((p) => p.pair.every((v) => dict.byVzor[v].some(inPair)));
   if (!pairs.length) return null;
   const { pair } = pick(rng, pairs);
   const v = pick(rng, pair);
-  const pool = rankLimited(ctx, dict.byVzor[v].filter((n) => usable(n) && finalConsonant(n.lemma)));
-  const noun = freshPick(ctx, rng, pool);
-  return { task: vzorTask(ctx, 'E1.3', noun, pair, `E1.3:${pair.join('-')}`) };
+  const noun = freshPick(ctx, rng, vocabPool(ctx, dict.byVzor[v].filter(inPair)));
+  return { task: vzorTask(ctx, 'E1.3', noun, pair, `E1.3:${pair.join('-')}`, true) };
 }
 
 function genE14(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
   const dict = ctx.dict;
-  const genders = (['ma', 'mi', 'f', 'n'] as Gender[]).filter((g) => VZORY_BY_GENDER[g].some((v) => dict.byVzor[v].some(usable)));
+  const genders = (['ma', 'mi', 'f', 'n'] as Gender[]).filter((g) => VZORY_BY_GENDER[g].some((v) => dict.byVzor[v].some(solvable)));
   if (!genders.length) return null;
   const g = pick(rng, genders);
-  const vz = VZORY_BY_GENDER[g].filter((v) => dict.byVzor[v].some(usable));
+  const vz = VZORY_BY_GENDER[g].filter((v) => dict.byVzor[v].some(solvable));
   const v = pick(rng, vz);
-  const noun = freshPick(ctx, rng, rankLimited(ctx, dict.byVzor[v].filter(usable)));
-  return { task: vzorTask(ctx, 'E1.4', noun, VZORY_BY_GENDER[g], 'E1.4') };
+  const noun = freshPick(ctx, rng, vocabPool(ctx, dict.byVzor[v].filter(solvable)));
+  return { task: vzorTask(ctx, 'E1.4', noun, VZORY_BY_GENDER[g], 'E1.4', true) };
 }
 
 /** E1.5 pools: traps (naive rule fails) and ordinary words ending in the same letters. */
@@ -135,8 +156,10 @@ function computeTrapPools(dict: Dictionary): { traps: Noun[]; ordinary: Noun[] }
   const inPair = (n: Noun) => VZOR_PAIRS.some((p) => p.gender === n.gender && p.pair.includes(n.vzor));
   const cands = dict.nouns.filter((n) => usable(n) && finalConsonant(n.lemma) && inPair(n));
   const traps = cands.filter((n) => expectedVzor(n.gender, n.lemma) !== n.vzor);
-  const letters = new Set(traps.map((n) => finalConsonant(n.lemma)));
-  const ordinary = cands.filter((n) => expectedVzor(n.gender, n.lemma) === n.vzor && letters.has(finalConsonant(n.lemma)));
+  // "ordinary" words end in the same letters as the traps of their own gender
+  const key = (n: Noun) => `${n.gender}:${finalConsonant(n.lemma)}`;
+  const letters = new Set(traps.map(key));
+  const ordinary = cands.filter((n) => expectedVzor(n.gender, n.lemma) === n.vzor && letters.has(key(n)));
   return { traps, ordinary };
 }
 
@@ -150,9 +173,9 @@ function genE15(ctx: GenContext, rng: Rng): GenResult | null {
   const { traps, ordinary } = trapPools(ctx.dict);
   if (traps.length < min) return null;
   const pool = ordinary.length && rng() < 0.5 ? ordinary : traps;
-  const noun = freshPick(ctx, rng, pool);
+  const noun = freshPick(ctx, rng, vocabPool(ctx, pool));
   const pair = VZOR_PAIRS.find((p) => p.gender === noun.gender)!.pair;
-  return { task: vzorTask(ctx, 'E1.5', noun, pair, 'E1.5') };
+  return { task: vzorTask(ctx, 'E1.5', noun, pair, 'E1.5', false) };
 }
 
 export function generateStage1(ctx: GenContext, rng: Rng, exercise: ExerciseId | 'auto'): GenResult | null {

@@ -82,7 +82,7 @@ function TaskView({ s }: { s: ReturnType<typeof useSession> }) {
               )}
             </p>
           )}
-          {task.badges && <p className="muted">{task.badges.join(' · ')}</p>}
+          {task.genitive && <p className="muted">{ru.tasks.genitiveGiven} {task.genitive}</p>}
           <div className="opts">
             {task.options.map((o, i) => (
               <button key={o.id} disabled={answered} onClick={() => s.answer({ kind: 'option', value: o.id })}>

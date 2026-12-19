@@ -183,12 +183,14 @@ function ClassifyCard({ s, task, filled }: { s: SessionState; task: ClassifyTask
       </p>
       {subject}
       {task.lexeme?.ru && <div className="tr">{task.lexeme.ru}</div>}
-      {(task.badges?.length || (task.lexeme && task.exercise !== 'E1.2')) && (
+      {task.lexeme && task.exercise !== 'E1.2' && (
         <div className="badges">
-          {task.lexeme && <GenderBadge gender={task.lexeme.gender} />}
-          {task.badges?.map((b) => (
-            <Badge key={b}>{b}</Badge>
-          ))}
+          <GenderBadge gender={task.lexeme.gender} />
+          {task.genitive && (
+            <Badge>
+              {ru.tasks.genitiveGiven} <b lang="cs">{task.genitive}</b>
+            </Badge>
+          )}
         </div>
       )}
     </section>
