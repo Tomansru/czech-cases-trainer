@@ -2,6 +2,27 @@
   "name": "czech-cases-trainer",
   "private": true,
   "version": "0.1.0",
+  "description": "Web trainer for Czech noun declension (7 cases, 14 patterns) for Russian speakers: static React + TypeScript app.",
+  "license": "MIT",
+  "author": "Stanislav Pavliuchenko",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tomansru/czech-cases-trainer.git"
+  },
+  "homepage": "https://github.com/Tomansru/czech-cases-trainer#readme",
+  "bugs": {
+    "url": "https://github.com/Tomansru/czech-cases-trainer/issues"
+  },
+  "keywords": [
+    "czech",
+    "declension",
+    "grammar",
+    "language-learning",
+    "spaced-repetition",
+    "react",
+    "typescript",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

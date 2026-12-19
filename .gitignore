@@ -4,3 +4,7 @@ dist
 .DS_Store
 coverage
 scripts/data/__pycache__
+__pycache__
+.env*
+cz-dumps
+cz-work

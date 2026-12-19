@@ -20,7 +20,7 @@ Because the forms come from Wiktionary, `nouns.json` is a derivative work under 
 Raw dumps are not stored in the repo (about 450 MB). Download them into an empty directory:
 
 ```sh
-D=/tmp/cz-dumps; W=/tmp/cz-work; mkdir -p $D $W
+D=./cz-dumps; W=./cz-work; mkdir -p $D $W
 curl -L -o $D/en-Czech.jsonl   https://kaikki.org/dictionary/Czech/kaikki.org-dictionary-Czech.jsonl
 curl -L -o $D/cs-cestina.jsonl 'https://kaikki.org/cswiktionary/%C4%8De%C5%A1tina/kaikki.org-dictionary-%C4%8De%C5%A1tina.jsonl'
 curl -L -o $D/ru-Czech.jsonl   'https://kaikki.org/ruwiktionary/%D0%A7%D0%B5%D1%88%D1%81%D0%BA%D0%B8%D0%B9/kaikki.org-dictionary-%D0%A7%D0%B5%D1%88%D1%81%D0%BA%D0%B8%D0%B9.jsonl'

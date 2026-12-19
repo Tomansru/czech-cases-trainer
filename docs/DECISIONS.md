@@ -1,3 +1,5 @@
+> Note: this document is written in Russian (implementation decision log).
+
 # Решения по реализации (R0 + движок)
 
 Короткий журнал решений, где спецификация молчит, противоречит себе или избыточна для v1.
