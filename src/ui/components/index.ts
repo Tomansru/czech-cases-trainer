@@ -8,7 +8,7 @@ export {
 export {
   Badge, GenderBadge, GenderDot, VzorBadge, CaseBadge, NumberBadge, TriggerBadge, HiddenBadge, caseColor } from './Badge';
 export {
-  ProgressBar, Segmented, Chip, Switch, Field, Tabs } from './Controls';
+  ProgressBar, Segmented, Chip, Switch, Checkbox, Field, Tabs } from './Controls';
 export { Modal, Sheet } from './Modal';
 export { FormText, WordForm } from './WordForm';
 export { VzorTable } from './VzorTable';

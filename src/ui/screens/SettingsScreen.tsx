@@ -1,17 +1,18 @@
 /** /settings (SPEC §12): theme, input helpers, goal, data export/import/reset, data sources. */
 import { useAppStore } from '../../app/store';
 import type { Settings } from '../../domain/types';
-import c from './common.module.css';
-import { cx } from './common';
+import { Field, Segmented, Switch } from '../components';
 import { AboutData } from '../settings/AboutData';
-import { Field, Seg, Switch } from '../settings/Controls';
 import { DataSection } from '../settings/DataSection';
 import { ru } from '../../i18n/ru';
-import s from '../settings/settings.module.css';
+import '../settings/settings.css';
 
 const SE = ru.settings;
 
 const GOALS = [20, 40, 60, 100];
+
+/** i18n option tuples → Segmented options */
+const opts = <T extends string | number>(list: readonly (readonly [T, string])[]) => list.map(([value, label]) => ({ value, label }));
 
 export default function SettingsScreen() {
   const { settings, setSettings } = useAppStore();
@@ -19,18 +20,22 @@ export default function SettingsScreen() {
   const goals = GOALS.includes(settings.dailyGoal) ? GOALS : [...GOALS, settings.dailyGoal].sort((a, b) => a - b);
 
   return (
-    <main className={c.container} id="main">
-      <div className={c.pageTitle}><h1>{SE.title}</h1></div>
-      <section className={cx(c.card, s.card0)}>
-        <Field id="f-theme" label={SE.theme}>
-          <Seg value={settings.theme} options={SE.themeOpts} onChange={(v) => set('theme', v)} />
+    <main className="container" id="main">
+      <div className="page-title">
+        <h1>{SE.title}</h1>
+      </div>
+      <section className="card settings-form" aria-label={SE.title}>
+        <Field label={SE.theme}>
+          <Segmented label={SE.theme} value={settings.theme} options={opts(SE.themeOpts)} onChange={(v) => set('theme', v)} />
         </Field>
-        <Switch label={SE.forgive} hint={SE.forgiveHint} checked={settings.forgiveDiacritics} onChange={(v) => set('forgiveDiacritics', v)} />
-        <Field id="f-keys" label={SE.keys} hint={SE.keysHint}>
-          <Seg value={settings.showKeyboard} options={SE.keysOpts} onChange={(v) => set('showKeyboard', v)} />
+        <Field>
+          <Switch label={SE.forgive} hint={SE.forgiveHint} checked={settings.forgiveDiacritics} onChange={(v) => set('forgiveDiacritics', v)} />
         </Field>
-        <Field id="f-goal" label={SE.goal} hint={SE.goalHint}>
-          <Seg value={settings.dailyGoal} options={goals.map((g) => [g, String(g)] as const)} onChange={(v) => set('dailyGoal', v)} />
+        <Field label={SE.keys} hint={SE.keysHint}>
+          <Segmented label={SE.keys} value={settings.showKeyboard} options={opts(SE.keysOpts)} onChange={(v) => set('showKeyboard', v)} />
+        </Field>
+        <Field label={SE.goal} hint={SE.goalHint}>
+          <Segmented label={SE.goal} value={settings.dailyGoal} options={goals.map((g) => ({ value: g, label: String(g) }))} onChange={(v) => set('dailyGoal', v)} />
         </Field>
       </section>
       <DataSection />

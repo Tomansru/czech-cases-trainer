@@ -1,0 +1,39 @@
+/* Statistics screen: heat map, bar charts, hard words, activity. Box colors `.h0`–`.h5` and BoxNum: components.css. */
+
+/* ---------- Heat map ---------- */
+.stats-heat-wrap { overflow-x: auto; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4) 4px; }
+.stats-heat { border-collapse: separate; border-spacing: 2px; font-size: var(--fs-xs); }
+.stats-heat th { font-weight: var(--fw-semibold); color: var(--text-muted); padding: 2px 0; text-align: center; }
+.stats-heat tbody th { text-align: left; white-space: nowrap; color: var(--text); font-size: var(--fs-sm); padding-right: 6px; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.stats-heat td { padding: 0; }
+.stats-heat .stats-heat-gap { padding-left: 6px; }
+.stats-heat-group { border-bottom: 1px solid var(--border); }
+.stats-heat-row { display: inline-flex; align-items: center; gap: 6px; }
+.stats-heat button { width: 30px; height: 30px; border: 0; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: var(--fw-bold); display: grid; place-items: center; padding: 0; }
+.stats-heat button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.stats-heat button:focus-visible { box-shadow: var(--focus-ring); }
+@media (pointer: coarse) { .stats-heat button { width: 32px; height: 32px; } }
+@media (min-width: 700px) { .stats-heat button { width: 34px; height: 34px; } }
+
+.stats-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; font-size: var(--fs-sm); color: var(--text-muted); }
+.stats-legend-item { display: inline-flex; gap: 6px; align-items: center; }
+.stats-legend .boxnum { width: 20px; height: 20px; font-size: 11px; }
+
+.card.stats-cell { border-color: var(--text); box-shadow: none; }
+.stats-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--fs-sm); }
+.stats-facts dt { color: var(--text-muted); }
+.stats-facts dd { margin: 0; font-weight: var(--fw-semibold); font-size: var(--fs-md); }
+
+/* ---------- Horizontal bar charts ---------- */
+.stats-hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.stats-hbar { display: grid; grid-template-columns: minmax(96px, 150px) 1fr 48px; gap: var(--space-2); align-items: center; font-size: var(--fs-sm); }
+.stats-hbar b { text-align: right; }
+.stats-hbar-label { overflow-wrap: anywhere; }
+
+/* ---------- Hard words ---------- */
+.stats-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- Activity ---------- */
+.stats-acts { display: flex; align-items: flex-end; gap: 3px; height: 80px; }
+.stats-acts i { flex: 1; background: var(--primary); border-radius: 2px 2px 0 0; opacity: .85; min-height: 2px; }
+.stats-acts i.is-zero { background: var(--surface-2); opacity: 1; }

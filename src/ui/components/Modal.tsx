@@ -1,6 +1,7 @@
 /** Modal dialog and bottom sheet / side panel, both on native <dialog> (Esc and backdrop click close). */
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { IconButton } from './Button';
+import { ru } from '../../i18n/ru';
 
 function useDialog(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -46,11 +47,12 @@ export interface ModalProps {
 /** Centered confirmation dialog (exit session, reset progress). */
 export function Modal({ open, onClose, title, children, actions }: ModalProps) {
   const { ref, onBackdrop } = useDialog(open, onClose);
+  const titleId = useId();
   return (
-    <dialog ref={ref} className="dlg" onClick={onBackdrop} aria-labelledby="modal-title">
+    <dialog ref={ref} className="dlg" onClick={onBackdrop} aria-labelledby={titleId}>
       {open && (
         <div className="modal">
-          <h2 id="modal-title">{title}</h2>
+          <h2 id={titleId}>{title}</h2>
           {children}
           {actions && <div className="modal-actions">{actions}</div>}
         </div>
@@ -60,17 +62,18 @@ export function Modal({ open, onClose, title, children, actions }: ModalProps) {
 }
 
 /** Bottom sheet on phones, right side panel from 960px (reference from a task). */
-export function Sheet({ open, onClose, title, children, closeLabel = 'Закрыть (Esc)' }: ModalProps & { closeLabel?: string }) {
+export function Sheet({ open, onClose, title, children }: Omit<ModalProps, 'actions'>) {
   const { ref, onBackdrop } = useDialog(open, onClose);
+  const titleId = useId();
   return (
-    <dialog ref={ref} className="dlg" onClick={onBackdrop} aria-labelledby="sheet-title">
+    <dialog ref={ref} className="dlg" onClick={onBackdrop} aria-labelledby={titleId}>
       {open && (
         <div className="sheet">
           <div className="grab" aria-hidden="true" />
           <div className="row">
-            <h2 id="sheet-title">{title}</h2>
+            <h2 id={titleId}>{title}</h2>
             <span className="spacer" />
-            <IconButton icon="close" label={closeLabel} onClick={onClose} />
+            <IconButton icon="close" label={ru.closeEsc} onClick={onClose} />
           </div>
           {children}
         </div>

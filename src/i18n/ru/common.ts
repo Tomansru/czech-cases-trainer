@@ -38,6 +38,9 @@ export const common = {
     caseCol: 'Падеж',
     peek: (c: number, n: NumberKey) => `Показать ${c}. pád ${n === 'sg' ? 'ед.' : 'мн.'} ч.`,
     sameForms: 'Совпадающие формы',
+    sameFormsTag: (tag: string) => `совпадает с другой клеткой, метка ${tag}`,
+    noForm: 'нет формы',
+    zeroEnding: 'нулевое окончание',
   },
   dia: { group: 'Буквы с диакритикой', insert: (ch: string) => `Вставить ${ch}` },
   boxTitle: (b: number) => `коробка ${b}`,
@@ -68,6 +71,7 @@ export const common = {
   start: 'Начать',
   cancel: 'Отмена',
   close: 'Закрыть',
+  closeEsc: 'Закрыть (Esc)',
   verdict: { correct: 'Верно', diacritics: 'Верно, но без диакритики', wrong: 'Неверно' },
   empty: {
     noDictionary: 'Словарь ещё не загружен.',

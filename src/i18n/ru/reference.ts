@@ -1,5 +1,5 @@
 /** Reference screen («Справочник»). */
-import type { Gender, Vzor } from '../../domain/types';
+import type { Gender, NumberKey, Vzor } from '../../domain/types';
 
 const text = {
   title: 'Справочник',
@@ -9,9 +9,7 @@ const text = {
   searchBtn: 'Найти',
   searchHint: 'Введите чешское слово (можно без диакритики), русский перевод или любую форму слова — покажем таблицу склонения.',
   searchEmpty: 'В словаре такого слова нет. Попробуйте другое написание или русский перевод.',
-  searchLoading: 'Загружаем словарь…',
   searchError: 'Не удалось загрузить словарь.',
-  retry: 'Повторить',
   cheatsheets: 'Шпаргалки',
   chooseTitle: 'Как выбрать образец',
   alterTitle: 'Чередования и варианты',
@@ -25,9 +23,15 @@ const text = {
   examples: 'Частые слова этого образца',
   train: 'Тренировать этот образец',
   notFound: 'Такого образца нет.',
-  table: 'Таблица образца',
-  openPattern: 'Таблица образца',
-  noForm: 'нет формы',
+  masteryLabel: (table: number, words: number) => `Освоено: таблица ${table} %, слова ${words} %`,
+  mastery: (table: number, words: number) => `таблица ${table} % · слова ${words} %`,
+  chooseCaption: 'Выбор образца по роду и концовке',
+  chooseCols: ['Род', 'Концовка', 'Образец', 'Примеры'],
+  results: 'Найденные слова',
+  vzorLink: 'образец',
+  irregular: 'исключение',
+  only: { sg: 'только ед. ч.', pl: 'только мн. ч.' } as Record<NumberKey, string>,
+  wordHint: 'Окончания выделены цветом; несколько вариантов в клетке — допустимы оба.',
 };
 
 const genderGroups: { gender: Gender; title: string }[] = [

@@ -1,0 +1,42 @@
+/* Reference screen («Справочник»): vzor list, word search, pattern page. Shared pieces: components.css. */
+
+/* ---------- Vzor list ---------- */
+.ref-grid { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.card.ref-item { display: grid; gap: 4px; align-content: start; height: 100%; min-height: 72px; padding: var(--space-3); border-left: 4px solid var(--gc); }
+.card.ref-item:hover { border-left-color: var(--gc); }
+.ref-item b { font-size: var(--fs-xl); }
+.ref-item small { color: var(--text-muted); }
+.ref-item .bar { margin-top: 4px; }
+.ref-item .ref-prog { font-size: var(--fs-xs); }
+
+/* ---------- Cheat sheets, alternations ---------- */
+.ref-sheets { list-style: none; margin: var(--space-3) 0 0; padding-top: 0; padding-bottom: 0; }
+.ref-sheets li { border-bottom: 1px solid var(--border); }
+.ref-sheets li:last-child { border-bottom: 0; }
+.ref-sheets summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-weight: var(--fw-medium); }
+.ref-sheets details > p { padding: 0 0 var(--space-3); color: var(--text-muted); }
+.ref-notes { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); font-size: var(--fs-sm); }
+
+/* ---------- «Как выбрать образец» ---------- */
+.ref-scroll { overflow-x: auto; }
+.ref-plain { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); min-width: 520px; }
+.ref-plain th, .ref-plain td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ref-plain thead th { color: var(--text-muted); }
+.ref-plain a { font-weight: var(--fw-semibold); }
+
+/* ---------- Word search ---------- */
+.ref-search { display: flex; gap: var(--space-2); }
+.ref-search .input { flex: 1; min-width: 0; }
+.ref-results { list-style: none; padding: 0; margin: 0; }
+.ref-lemma { font-size: var(--fs-2xl); }
+
+/* ---------- Pattern page ---------- */
+.page-title .ref-vzor-title { font-size: var(--fs-word); }
+.ref-examples { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+/* the reference shows a table on its own: larger forms than the inline tables of a task */
+.ptable.ref-ptable td { font-size: var(--fs-xl); }
+.ptable.ref-ptable.ptable-compact td { font-size: var(--fs-lg); }
+@media (max-width: 420px) {
+  .ptable.ref-ptable td { font-size: var(--fs-lg); padding: 8px 6px; }
+  .ptable.ref-ptable th { padding: 8px 6px; }
+}

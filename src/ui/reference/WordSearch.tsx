@@ -3,11 +3,8 @@ import { Link } from 'react-router';
 import type { Noun } from '../../domain/types';
 import { searchNouns } from '../../domain/screenModels';
 import { useDictionary } from '../../app/useData';
-import c from '../screens/common.module.css';
-import { GenderBadge, cx } from '../screens/common';
-import { PatternTable } from './PatternTable';
+import { Badge, Button, Chip, GenderBadge, VzorTable } from '../components';
 import { ru } from '../../i18n/ru';
-import s from './reference.module.css';
 
 const T = ru.reference;
 
@@ -30,11 +27,14 @@ export function WordSearch() {
   };
 
   return (
-    <section className={c.stackSm} aria-label={T.searchLabel}>
-      <form className={s.search} role="search" onSubmit={submit}>
-        <label className={c.srOnly} htmlFor="ref-q">{T.searchLabel}</label>
+    <section className="stack-sm" aria-label={T.searchLabel}>
+      <form className="ref-search" role="search" onSubmit={submit}>
+        <label className="sr-only" htmlFor="ref-q">
+          {T.searchLabel}
+        </label>
         <input
           id="ref-q"
+          className="input"
           type="search"
           value={text}
           onChange={(e) => {
@@ -49,34 +49,37 @@ export function WordSearch() {
           spellCheck={false}
           enterKeyHint="search"
         />
-        <button type="submit" className={c.btn}>{T.searchBtn}</button>
+        <Button type="submit" icon="search">
+          {T.searchBtn}
+        </Button>
       </form>
 
-      {!query && <p className={cx(c.small, c.muted)}>{T.searchHint}</p>}
-      {query && dict.status === 'loading' && <p className={cx(c.small, c.muted)} role="status">{T.searchLoading}</p>}
+      {!query && <p className="small muted">{T.searchHint}</p>}
+      {query && dict.status === 'loading' && (
+        <p className="small muted" role="status">
+          {ru.loadingDict}
+        </p>
+      )}
       {query && dict.status === 'error' && (
-        <p className={c.small} role="alert">
-          {T.searchError}{' '}
-          <button type="button" className={c.btn} onClick={dict.retry}>{T.retry}</button>
+        <p className="small row" role="alert">
+          {T.searchError}
+          <Button onClick={dict.retry}>{ru.retry}</Button>
         </p>
       )}
       {query && dict.status === 'ready' && results.length === 0 && (
-        <p className={cx(c.small, c.muted)} role="status">{T.searchEmpty}</p>
+        <p className="small muted" role="status">
+          {T.searchEmpty}
+        </p>
       )}
 
       {results.length > 1 && (
-        <ul className={s.results} aria-label="Найденные слова">
+        <ul className="chipset ref-results" aria-label={T.results}>
           {results.map((n) => (
             <li key={n.id}>
-              <button
-                type="button"
-                className={s.resultBtn}
-                aria-pressed={n.id === selected?.id}
-                onClick={() => setPicked(n.id)}
-              >
+              <Chip pressed={n.id === selected?.id} onToggle={() => setPicked(n.id)}>
                 <b lang="cs">{n.lemma}</b>
-                <span className={c.muted}>{n.ru}</span>
-              </button>
+                <span className="muted">{n.ru}</span>
+              </Chip>
             </li>
           ))}
         </ul>
@@ -89,22 +92,24 @@ export function WordSearch() {
 
 function WordCard({ noun }: { noun: Noun }) {
   return (
-    <div className={cx(c.card, c.stackSm)} aria-live="polite">
-      <div className={c.row}>
-        <b lang="cs" className={s.wordLemma}>{noun.lemma}</b>
-        <span className={c.muted}>{noun.ru}</span>
+    <div className="card stack-sm" aria-live="polite">
+      <div className="row">
+        <b lang="cs" className="ref-lemma">
+          {noun.lemma}
+        </b>
+        <span className="muted">{noun.ru}</span>
       </div>
-      <div className={c.row}>
+      <div className="row">
         <GenderBadge gender={noun.gender} />
-        <Link className={cx(c.badge, c.badgeVzor)} to={`/reference/${encodeURIComponent(noun.vzor)}`}>
-          образец <b lang="cs">{noun.vzor}</b>
+        <Link className="badge badge--vzor" to={`/reference/${encodeURIComponent(noun.vzor)}`}>
+          {T.vzorLink} <b lang="cs">{noun.vzor}</b>
         </Link>
-        {noun.irregular && <span className={cx(c.badge, c.badgeWarn)}>исключение</span>}
-        {noun.only && <span className={c.badge}>{noun.only === 'sg' ? 'только ед. ч.' : 'только мн. ч.'}</span>}
+        {noun.irregular && <Badge tone="exc">{T.irregular}</Badge>}
+        {noun.only && <Badge>{T.only[noun.only]}</Badge>}
       </div>
-      {noun.note && <p className={cx(c.small, c.muted)}>{noun.note}</p>}
-      <PatternTable key={noun.id} forms={noun.forms} vzor={noun.vzor} lemma={noun.lemma} compact />
-      <p className={cx(c.small, c.muted)}>Окончания выделены цветом; несколько вариантов в клетке — допустимы оба.</p>
+      {noun.note && <p className="small muted">{noun.note}</p>}
+      <VzorTable vzor={noun.vzor} noun={noun} compact className="ref-ptable" />
+      <p className="small muted">{T.wordHint}</p>
     </div>
   );
 }

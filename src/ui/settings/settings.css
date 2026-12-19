@@ -1,0 +1,17 @@
+/* Settings screen: preferences card, data block, about the data. Form controls: components.css. */
+.settings-form { padding-top: 0; padding-bottom: 0; }
+
+.settings-msg.is-ok { color: var(--ok); }
+.settings-msg.is-err { color: var(--err); }
+.settings-reset { border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.btn.settings-stage-btn { font-weight: var(--fw-regular); white-space: normal; text-align: left; }
+
+.settings-import { margin: 0; display: grid; gap: 4px; font-size: var(--fs-sm); }
+.settings-import div { display: flex; gap: var(--space-2); justify-content: space-between; }
+.settings-import dt { color: var(--text-muted); }
+.settings-import dd { margin: 0; font-weight: var(--fw-semibold); overflow-wrap: anywhere; text-align: right; }
+
+.settings-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; }
+.settings-facts dt { color: var(--text-muted); font-size: var(--fs-sm); }
+.settings-facts dd { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.settings-sources { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }

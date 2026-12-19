@@ -1,6 +1,5 @@
-/** Layout and form primitives: ProgressBar, Segmented, Chip, Switch, Field, Tabs, Spinner. */
+/** Layout and form primitives: ProgressBar, Segmented, Chip, Switch, Checkbox, Field, Tabs, Spinner. */
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
-
 
 export interface ProgressBarProps {
   /** 0..1 */
@@ -106,9 +105,7 @@ export function Switch({
   return (
     <label className="switch">
       <span>
-        <span className="label" style={{ fontWeight: 600 }}>
-          {label}
-        </span>
+        <span className="label">{label}</span>
         {hint && (
           <>
             <br />
@@ -117,6 +114,26 @@ export function Switch({
         )}
       </span>
       <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  );
+}
+
+/** Plain checkbox with a caption (`.check`). */
+export function Checkbox({
+  checked,
+  onChange,
+  label,
+  disabled,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  label: ReactNode;
+  disabled?: boolean;
+}) {
+  return (
+    <label className="check">
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
+      <span>{label}</span>
     </label>
   );
 }

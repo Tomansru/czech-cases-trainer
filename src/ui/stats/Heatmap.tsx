@@ -1,19 +1,16 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Link } from 'react-router';
 import type { CaseNo, NumberKey, Progress, Vzor } from '../../domain/types';
 import { CASES, CASE_INFO, GENDERS, NUMBERS, VZORY_BY_GENDER } from '../../domain/cases';
 import { daysUntilDue, heatCell, layerMastery, type StatsLayer } from '../../domain/screenModels';
-import c from '../screens/common.module.css';
-import { GENDER_DOT, cx } from '../screens/common';
+import { PATTERNS } from '../../domain/vzory';
+import { BoxNum, ButtonLink, GenderDot, IconButton, Segmented } from '../components';
 import { ru } from '../../i18n/ru';
-import s from './stats.module.css';
 
 const ST = ru.stats;
 
 const ROWS: Vzor[] = GENDERS.flatMap((g) => VZORY_BY_GENDER[g]);
 const COLS: { case: CaseNo; number: NumberKey }[] = NUMBERS.flatMap((n) => CASES.map((cs) => ({ case: cs, number: n })));
-const NUM_RU: Record<NumberKey, string> = { sg: 'ед. ч.', pl: 'мн. ч.' };
-const BOX_CLASS = [s.h0, s.h1, s.h2, s.h3, s.h4, s.h5];
+const BOXES = [0, 1, 2, 3, 4, 5] as const;
 
 interface Sel { vzor: Vzor; case: CaseNo; number: NumberKey }
 
@@ -41,33 +38,35 @@ export function Heatmap({ progress, today }: { progress: Progress; today: number
   const due = cell ? daysUntilDue(cell, today) : null;
 
   return (
-    <section className={cx(c.card, c.stack)} aria-labelledby="heat-h">
-      <div className={c.row}>
+    <section className="card stack" aria-labelledby="heat-h">
+      <div className="row">
         <h2 id="heat-h">{ST.heat}</h2>
-        <span className={c.spacer} />
-        <div className={c.seg} role="group" aria-label={ST.heatLayer}>
-          <button type="button" aria-pressed={layer === 'pattern'} onClick={() => setLayer('pattern')}>{ST.layerPattern}</button>
-          <button type="button" aria-pressed={layer === 'apply'} onClick={() => setLayer('apply')}>{ST.layerApply}</button>
-        </div>
+        <span className="spacer" />
+        <Segmented<StatsLayer>
+          label={ST.heatLayer}
+          value={layer}
+          onChange={setLayer}
+          options={[
+            { value: 'pattern', label: ST.layerPattern },
+            { value: 'apply', label: ST.layerApply },
+          ]}
+        />
       </div>
-      <p className={cx(c.small, c.muted)}>
-        Освоено {Math.round(layerMastery(progress, layer) * 100)} % клеток (коробка 4 и выше).
-      </p>
+      <p className="small muted">{ST.layerMastered(Math.round(layerMastery(progress, layer) * 100))}</p>
 
-      <div className={s.heatWrap}>
-        <table className={s.heat} ref={tableRef}>
-          <caption className={c.srOnly}>Коробка Лейтнера для каждого образца, падежа и числа</caption>
+      <div className="stats-heat-wrap">
+        <table className="stats-heat" ref={tableRef}>
+          <caption className="sr-only">{ST.heatCaption}</caption>
           <thead>
             <tr>
               <td />
-              <th colSpan={7} scope="colgroup" className={s.grpH}>{ST.sg}</th>
-              <td className={s.gap} />
-              <th colSpan={7} scope="colgroup" className={s.grpH}>{ST.pl}</th>
+              <th colSpan={7} scope="colgroup" className="stats-heat-group">{ru.numberCol.sg}</th>
+              <th colSpan={7} scope="colgroup" className="stats-heat-group stats-heat-gap">{ru.numberCol.pl}</th>
             </tr>
             <tr>
               <td />
               {COLS.map((col, i) => (
-                <th key={i} scope="col" className={i === 7 ? s.afterGap : undefined} aria-label={`${col.case}. pád, ${NUM_RU[col.number]}`}>
+                <th key={i} scope="col" className={i === 7 ? 'stats-heat-gap' : undefined} aria-label={ST.cellName(col.case, ru.numberCol[col.number])}>
                   {col.case}
                 </th>
               ))}
@@ -77,8 +76,8 @@ export function Heatmap({ progress, today }: { progress: Progress; today: number
             {ROWS.map((v, r) => (
               <tr key={v}>
                 <th scope="row">
-                  <span className={s.rowHead}>
-                    <span className={cx(c.gdot, GENDER_DOT[genderOf(v)])} aria-hidden="true" />
+                  <span className="stats-heat-row">
+                    <GenderDot gender={PATTERNS[v].gender} />
                     <span lang="cs">{v}</span>
                   </span>
                 </th>
@@ -86,14 +85,14 @@ export function Heatmap({ progress, today }: { progress: Progress; today: number
                   const hc = heatCell(progress, layer, v, col.case, col.number);
                   const pressed = sel?.vzor === v && sel.case === col.case && sel.number === col.number;
                   return (
-                    <td key={ci} className={ci === 7 ? s.afterGap : undefined}>
+                    <td key={ci} className={ci === 7 ? 'stats-heat-gap' : undefined}>
                       <button
                         type="button"
                         data-rc={`${r}-${ci}`}
-                        className={BOX_CLASS[hc.box]}
+                        className={`h${hc.box}`}
                         aria-pressed={pressed}
                         tabIndex={focus[0] === r && focus[1] === ci ? 0 : -1}
-                        aria-label={`${v}, ${col.case}. pád, ${NUM_RU[col.number]}: ${ST.boxName[hc.box]}`}
+                        aria-label={ST.heatCellLabel(v, ST.cellName(col.case, ru.numberCol[col.number]), ST.boxName[hc.box])}
                         onFocus={() => setFocus([r, ci])}
                         onKeyDown={(e) => onKey(e, r, ci)}
                         onClick={() => setSel(pressed ? null : { vzor: v, case: col.case, number: col.number })}
@@ -109,51 +108,49 @@ export function Heatmap({ progress, today }: { progress: Progress; today: number
         </table>
       </div>
 
-      <div className={s.legend} aria-label={ST.legendTitle}>
+      <div className="stats-legend" role="group" aria-label={ST.legendTitle}>
         <span>{ST.legendTitle}:</span>
-        {BOX_CLASS.map((cls, i) => (
-          <span key={i} className={s.legendItem}>
-            <i className={cx(s.sw, cls)}>{i}</i>
-            {i === 0 && ST.legend0}
-            {i === 5 && ST.legend5}
+        {BOXES.map((b) => (
+          <span key={b} className="stats-legend-item">
+            <BoxNum box={b} title={ST.boxName[b]} />
+            {b === 0 && ST.legend0}
+            {b === 5 && ST.legend5}
           </span>
         ))}
       </div>
 
       {cell && sel ? (
-        <div className={cx(c.card, s.cellCard, c.stackSm)} role="region" aria-label="Выбранная клетка" aria-live="polite">
-          <div className={c.row}>
+        <div className="card stack-sm stats-cell" role="region" aria-label={ST.cellRegion} aria-live="polite">
+          <div className="row">
             <b lang="cs">{cell.vzor}</b>
-            <span>· {CASE_INFO[cell.case].label}, {NUM_RU[cell.number]}</span>
-            <span className={c.spacer} />
-            <button type="button" className={cx(c.btn, s.iconBtn)} onClick={() => setSel(null)} aria-label={ST.cellClose}>×</button>
+            <span>
+              · {CASE_INFO[cell.case].label}, {ru.numberCol[cell.number]}
+            </span>
+            <span className="spacer" />
+            <IconButton icon="close" label={ru.close} onClick={() => setSel(null)} />
           </div>
           {cell.seen === 0 ? (
-            <p className={c.small}>Эту клетку вы ещё не тренировали.</p>
+            <p className="small">{ST.cellUnseen}</p>
           ) : (
-            <dl className={s.facts}>
-              <div><dt>Коробка</dt><dd>{cell.box}</dd></div>
-              <div><dt>Точность</dt><dd>{Math.round((cell.accuracy ?? 0) * 100)} %</dd></div>
-              <div><dt>Ответов</dt><dd>{cell.seen} (верно {cell.correct}, ошибок {cell.wrong})</dd></div>
-              <div><dt>Подряд верно</dt><dd>{cell.unit?.streak ?? 0}</dd></div>
-              <div><dt>Повторить</dt><dd>{due === null ? '—' : due <= 0 ? 'сегодня' : `через ${due} дн.`}</dd></div>
-              {cell.unit?.rtEma ? <div><dt>Время ответа</dt><dd>{(cell.unit.rtEma / 1000).toFixed(1).replace('.', ',')} с</dd></div> : null}
+            <dl className="stats-facts">
+              <div><dt>{ST.facts.box}</dt><dd>{cell.box}</dd></div>
+              <div><dt>{ST.facts.accuracy}</dt><dd>{Math.round((cell.accuracy ?? 0) * 100)} %</dd></div>
+              <div><dt>{ST.facts.answers}</dt><dd>{ST.answersDetail(cell.seen, cell.correct, cell.wrong)}</dd></div>
+              <div><dt>{ST.facts.streak}</dt><dd>{cell.unit?.streak ?? 0}</dd></div>
+              <div><dt>{ST.facts.due}</dt><dd>{due === null ? '—' : ST.dueIn(due)}</dd></div>
+              {cell.unit?.rtEma ? <div><dt>{ST.facts.rt}</dt><dd>{ST.seconds(cell.unit.rtEma)}</dd></div> : null}
             </dl>
           )}
-          <Link
-            className={cx(c.btn, c.btnPrimary)}
+          <ButtonLink
+            variant="primary"
             to={`/setup/${layer === 'pattern' ? 2 : 3}?vzor=${encodeURIComponent(cell.vzor)}&case=${cell.case}&number=${cell.number}`}
           >
             {ST.cellTrain}
-          </Link>
+          </ButtonLink>
         </div>
       ) : (
-        <p className={cx(c.small, c.muted)}>{ST.heatHint}</p>
+        <p className="small muted">{ST.heatHint}</p>
       )}
     </section>
   );
-}
-
-function genderOf(v: Vzor) {
-  return GENDERS.find((g) => VZORY_BY_GENDER[g].includes(v))!;
 }

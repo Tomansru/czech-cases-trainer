@@ -7,6 +7,7 @@ import { useState, type ReactNode } from 'react';
 import type { CaseNo, Forms, NumberKey, Vzor } from '../../domain/types';
 import { CASES, CASE_INFO } from '../../domain/cases';
 import { PATTERNS } from '../../domain/vzory';
+import { coincidenceTags } from '../../domain/screenModels';
 import { WordForm } from './WordForm';
 import { caseColor } from './Badge';
 import { ru } from '../../i18n/ru';
@@ -38,20 +39,7 @@ export function VzorTable({ vzor, noun, highlight, hideForms, groups, compact, c
   const [peek, setPeek] = useState<{ key: string; cells: Set<string> }>({ key: tableKey, cells: new Set() });
   const peeked = peek.key === tableKey ? peek.cells : new Set<string>();
 
-  // coinciding forms → letters
-  const tags = new Map<string, string>();
-  if (groups) {
-    const cnt = new Map<string, number>();
-    for (const n of numbers) for (const c of CASES) {
-      const f = word.forms[n][c - 1].join('/');
-      if (f) cnt.set(f, (cnt.get(f) ?? 0) + 1);
-    }
-    let letter = 0;
-    for (const n of numbers) for (const c of CASES) {
-      const f = word.forms[n][c - 1].join('/');
-      if (f && (cnt.get(f) ?? 0) > 1 && !tags.has(f)) tags.set(f, 'abcdefghijklmn'[letter++]);
-    }
-  }
+  const tags = groups && !hideForms ? coincidenceTags(word.forms, numbers) : null;
 
   const cap =
     caption === true ? (
@@ -87,9 +75,14 @@ export function VzorTable({ vzor, noun, highlight, hideForms, groups, compact, c
               const forms = word.forms[n][c - 1];
               const id = `${c}|${n}`;
               const hl = !!highlight && highlight.case === c && highlight.number === n;
-              const tag = tags.get(forms.join('/'));
+              const tag = tags?.[n][c - 1];
               let content: ReactNode;
-              if (forms.length === 0) content = <span className="empty">—</span>;
+              if (forms.length === 0)
+                content = (
+                  <span className="empty" aria-label={ru.table.noForm}>
+                    —
+                  </span>
+                );
               else if (hideForms && !peeked.has(id))
                 content = (
                   <button
@@ -105,8 +98,8 @@ export function VzorTable({ vzor, noun, highlight, hideForms, groups, compact, c
               return (
                 <td key={n} className={hl ? 'hl' : undefined} lang="cs" aria-current={hl ? 'true' : undefined}>
                   {content}
-                  {tag && !hideForms && (
-                    <span className="grp" title={ru.table.sameForms}>
+                  {tag && (
+                    <span className="grp" title={ru.table.sameForms} aria-label={ru.table.sameFormsTag(tag)}>
                       {tag}
                     </span>
                   )}

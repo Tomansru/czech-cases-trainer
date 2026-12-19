@@ -1,6 +1,4 @@
 /* Home, stage, setup and summary screens (design «Главная», «Этап», «Настройка», «Итог»). */
-.container > * + * { margin-top: var(--space-4); }
-.container > .section-title { margin-top: var(--space-6); }
 .grow { flex: 1; min-width: 0; }
 
 /* ---------- Главная ---------- */
@@ -36,7 +34,6 @@ button.card-link { width: 100%; text-align: left; font: inherit; cursor: pointer
 .stage-row-main { flex: 1; min-width: 180px; }
 .stage-row-title { font-size: var(--fs-lg); }
 .stage-row-bar { margin-top: 6px; max-width: 280px; }
-.list.card { padding-top: 0; padding-bottom: 0; }
 
 /* ---------- Настройка ---------- */
 .setup-form { padding-top: 0; padding-bottom: 0; }

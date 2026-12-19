@@ -1,13 +1,10 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import type { Progress, Settings } from '../../domain/types';
 import { emptyProgress, resetStage, totalAnswers } from '../../domain/progress';
 import { buildExport, exportFileName, parseImport, type ImportResult } from '../../storage/exportImport';
 import { useAppStore } from '../../app/store';
+import { Button, Checkbox, Modal } from '../components';
 import { ru } from '../../i18n/ru';
-import c from '../screens/common.module.css';
-import { cx } from '../screens/common';
-import { ConfirmDialog } from './ConfirmDialog';
-import s from './settings.module.css';
 
 const SE = ru.settings;
 
@@ -50,7 +47,7 @@ export function DataSection() {
     try {
       text = await f.text();
     } catch {
-      setMsg({ kind: 'err', text: 'Не удалось прочитать файл.' });
+      setMsg({ kind: 'err', text: SE.readError });
       return;
     }
     const r = parseImport(text);
@@ -62,82 +59,106 @@ export function DataSection() {
     setPending({ kind: 'import', result: r, fileName: f.name });
   };
 
-  const done = (text: string) => {
-    setPending(null);
-    setMsg({ kind: 'ok', text });
-  };
+  const cancel = () => setPending(null);
 
   const confirm = () => {
     if (!pending) return;
     const now = new Date().toISOString();
+    let text: string;
     if (pending.kind === 'import') {
       setProgress(pending.result.progress);
       if (applySettings && pending.result.settings) setSettings(pending.result.settings as Settings);
-      done('Прогресс загружен из файла.');
+      text = SE.imported;
     } else if (pending.kind === 'all') {
       setProgress(emptyProgress(now));
-      done('Прогресс сброшен.');
+      text = SE.resetDone;
     } else {
       const next: Progress = { ...resetStage(progress, pending.stage), updatedAt: now };
       setProgress(next);
-      done(`Этап ${pending.stage} сброшен.`);
+      text = SE.stageResetDone(pending.stage);
     }
+    setPending(null);
+    setMsg({ kind: 'ok', text });
   };
+
+  let dialog: { title: string; confirmLabel: string; body: ReactNode } | null = null;
+  if (pending?.kind === 'import')
+    dialog = {
+      title: SE.importTitle,
+      confirmLabel: SE.importConfirm,
+      body: (
+        <>
+          <dl className="settings-import">
+            <div><dt>{SE.importFile}</dt><dd>{pending.fileName}</dd></div>
+            <div><dt>{SE.importInFile}</dt><dd>{pending.result.answersInFile}</dd></div>
+            <div><dt>{SE.importNow}</dt><dd>{answers}</dd></div>
+          </dl>
+          <p className="small">{SE.importReplace}</p>
+          {pending.result.settings && <Checkbox checked={applySettings} onChange={setApplySettings} label={SE.importApplySettings} />}
+        </>
+      ),
+    };
+  else if (pending?.kind === 'all') dialog = { title: SE.resetAllTitle, confirmLabel: SE.resetAllConfirm, body: <p className="small">{SE.resetAllText}</p> };
+  else if (pending?.kind === 'stage')
+    dialog = {
+      title: SE.resetStageTitle(pending.stage),
+      confirmLabel: SE.resetStageConfirm,
+      body: <p className="small">{SE.resetStageText(ru.stages[pending.stage].title)}</p>,
+    };
 
   return (
     <>
-      <h2 className={c.sectionTitle}>{SE.data}</h2>
-      <section className={cx(c.card, c.stack)} aria-label={SE.data}>
-        <p className={cx(c.small, c.muted)}>{SE.dataNote}</p>
-        <p className={c.small}>Сейчас сохранено ответов: <b>{answers}</b>.</p>
-        <div className={c.row}>
-          <button type="button" className={c.btn} onClick={onExport}>{SE.export}</button>
-          <button type="button" className={c.btn} onClick={() => fileRef.current?.click()}>{SE.import}</button>
-          <input ref={fileRef} type="file" accept="application/json,.json" className={s.hiddenFile} tabIndex={-1} aria-hidden="true" onChange={onFile} />
+      <h2 className="section-title" id="data-h">{SE.data}</h2>
+      <section className="card stack" aria-labelledby="data-h">
+        <p className="small muted">{SE.dataNote}</p>
+        <p className="small">
+          {SE.saved}: <b>{answers}</b>.
+        </p>
+        <div className="row">
+          <Button onClick={onExport}>{SE.export}</Button>
+          <Button onClick={() => fileRef.current?.click()}>{SE.import}</Button>
+          <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
         </div>
         <div role="status" aria-live="polite">
-          {msg && <p className={cx(c.small, msg.kind === 'ok' ? s.ok : s.err)}>{msg.text}</p>}
+          {msg && <p className={`small settings-msg is-${msg.kind}`}>{msg.text}</p>}
         </div>
 
-        <div className={s.resetBlock}>
-          <h3 className={c.h3}>{SE.resetByStage}</h3>
-          <p className={cx(c.small, c.muted)}>{SE.resetStageHint}</p>
-          <div className={s.stageBtns}>
+        <div className="settings-reset stack-sm">
+          <h3>{SE.resetByStage}</h3>
+          <p className="small muted">{SE.resetStageHint}</p>
+          <div className="row">
             {ru.stages.map((st) => (
-              <button key={st.id} type="button" className={c.btn} onClick={() => setPending({ kind: 'stage', stage: st.id })} title={st.title}>
+              <Button key={st.id} className="settings-stage-btn" onClick={() => setPending({ kind: 'stage', stage: st.id })}>
                 {st.id}. {st.title}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
-        <div className={c.row}>
-          <span className={c.spacer} />
-          <button type="button" className={cx(c.btn, c.btnDanger)} onClick={() => setPending({ kind: 'all' })}>{SE.reset}</button>
+        <div className="row">
+          <span className="spacer" />
+          <Button variant="danger" onClick={() => setPending({ kind: 'all' })}>
+            {SE.reset}
+          </Button>
         </div>
       </section>
 
-      {pending?.kind === 'import' && (
-        <ConfirmDialog title={SE.importTitle} confirmLabel={SE.importConfirm} cancelLabel={SE.cancel} danger onConfirm={confirm} onCancel={() => setPending(null)}>
-          <p className={c.small}>Файл: <b>{pending.fileName}</b>. В нём ответов: <b>{pending.result.answersInFile}</b>; сейчас в браузере: <b>{answers}</b>.</p>
-          <p className={c.small}>Текущий прогресс будет заменён прогрессом из файла. Это нельзя отменить.</p>
-          {pending.result.settings && (
-            <label className={s.check}>
-              <input type="checkbox" checked={applySettings} onChange={(e) => setApplySettings(e.target.checked)} />
-              <span className={c.small}>{SE.importApplySettings}</span>
-            </label>
-          )}
-        </ConfirmDialog>
-      )}
-      {pending?.kind === 'all' && (
-        <ConfirmDialog title={SE.resetAllTitle} confirmLabel={SE.resetAllConfirm} cancelLabel={SE.cancel} danger onConfirm={confirm} onCancel={() => setPending(null)}>
-          <p className={c.small}>{SE.resetAllText}</p>
-        </ConfirmDialog>
-      )}
-      {pending?.kind === 'stage' && (
-        <ConfirmDialog title={`Сбросить этап ${pending.stage}?`} confirmLabel="Сбросить этап" cancelLabel={SE.cancel} danger onConfirm={confirm} onCancel={() => setPending(null)}>
-          <p className={c.small}>«{ru.stages[pending.stage].title}»: {SE.resetStageHint} Это нельзя отменить.</p>
-        </ConfirmDialog>
-      )}
+      <Modal
+        open={dialog !== null}
+        onClose={cancel}
+        title={dialog?.title}
+        actions={
+          <>
+            <Button onClick={cancel} data-autofocus>
+              {ru.cancel}
+            </Button>
+            <Button variant="danger" onClick={confirm}>
+              {dialog?.confirmLabel}
+            </Button>
+          </>
+        }
+      >
+        <div className="stack-sm">{dialog?.body}</div>
+      </Modal>
     </>
   );
 }

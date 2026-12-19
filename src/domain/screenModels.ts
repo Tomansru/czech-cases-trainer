@@ -44,17 +44,18 @@ function hasForm(n: Noun, q: string): boolean {
 }
 
 /**
- * Letters marking cells whose main form coincides with another cell (SPEC §4.5 "метки совпадающих форм").
- * Result: tags[number][caseIndex] = 'a' | 'b' | … | null.
+ * Letters marking cells whose forms (all variants) coincide with another cell (SPEC §4.5 "метки совпадающих форм").
+ * Only the given numbers are compared. Result: tags[number][caseIndex] = 'a' | 'b' | … | null.
  */
-export function coincidenceTags(forms: Forms): Record<NumberKey, (string | null)[]> {
+export function coincidenceTags(forms: Forms, numbers: readonly NumberKey[] = NUMBERS): Record<NumberKey, (string | null)[]> {
+  const key = (cell: string[]) => cell.join('/');
   const count = new Map<string, number>();
-  for (const n of NUMBERS) for (const c of forms[n]) if (c[0]) count.set(c[0], (count.get(c[0]) ?? 0) + 1);
+  for (const n of numbers) for (const cell of forms[n]) if (cell.length) count.set(key(cell), (count.get(key(cell)) ?? 0) + 1);
   const letters = new Map<string, string>();
   const out: Record<NumberKey, (string | null)[]> = { sg: [], pl: [] };
-  for (const n of NUMBERS) {
-    for (const c of forms[n]) {
-      const f = c[0];
+  for (const n of numbers) {
+    for (const cell of forms[n]) {
+      const f = key(cell);
       if (!f || (count.get(f) ?? 0) < 2) {
         out[n].push(null);
         continue;

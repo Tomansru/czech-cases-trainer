@@ -2,6 +2,7 @@
 import { Fragment } from 'react';
 import type { CaseNo, NumberKey, Vzor } from '../../domain/types';
 import { splitEnding } from '../../domain/endings';
+import { ru } from '../../i18n/ru';
 
 export interface FormTextProps {
   stem: string;
@@ -17,7 +18,7 @@ export function FormText({ stem, ending, zero = true }: FormTextProps) {
       {ending ? (
         <span className="end">{ending}</span>
       ) : zero ? (
-        <span className="end-zero" title="нулевое окончание">
+        <span className="end-zero" title={ru.table.zeroEnding}>
           ∅
         </span>
       ) : null}

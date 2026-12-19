@@ -1,8 +1,5 @@
 import { useDictionary, useTemplates } from '../../app/useData';
-import c from '../screens/common.module.css';
-import { cx } from '../screens/common';
 import { ru } from '../../i18n/ru';
-import s from './settings.module.css';
 
 const SE = ru.settings;
 
@@ -11,33 +8,42 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 export function AboutData() {
   const dict = useDictionary();
   const tpl = useTemplates();
+  const words = dict.status === 'ready' ? fmt(dict.data.nouns.length) : dict.status === 'loading' ? '…' : SE.notLoaded;
+  const templates = tpl.status === 'ready' ? fmt(tpl.data.templates.length) : tpl.status === 'loading' ? '…' : SE.notLoaded;
   return (
     <>
-      <h2 className={c.sectionTitle}>{SE.about}</h2>
-      <section className={cx(c.card, c.stackSm)} aria-label={SE.about}>
-        <dl className={s.facts}>
+      <h2 className="section-title" id="about-h">{SE.about}</h2>
+      <section className="card stack-sm" aria-labelledby="about-h">
+        <dl className="settings-facts">
           <div>
-            <dt>Слов в словаре</dt>
-            <dd>{dict.status === 'ready' ? fmt(dict.data.nouns.length) : dict.status === 'loading' ? '…' : 'не загружено'}</dd>
+            <dt>{SE.dictWords}</dt>
+            <dd>{words}</dd>
           </div>
           <div>
-            <dt>Шаблонов предложений</dt>
-            <dd>{tpl.status === 'ready' ? fmt(tpl.data.templates.length) : tpl.status === 'loading' ? '…' : 'не загружено'}</dd>
+            <dt>{SE.templates}</dt>
+            <dd>{templates}</dd>
           </div>
         </dl>
-        <h3 className={c.h3}>{SE.licenseTitle}</h3>
-        <ul className={s.sources}>
+        <h3>{SE.licenseTitle}</h3>
+        <ul className="settings-sources">
           {SE.aboutSources.map((x) => (
             <li key={x.href}>
-              <a href={x.href} target="_blank" rel="noopener noreferrer" className={c.link}>{x.name}</a>
-              <span className={cx(c.small, c.muted)}> — {x.what}. Лицензия: {x.license}.</span>
+              <a href={x.href} target="_blank" rel="noopener noreferrer">
+                {x.name}
+              </a>
+              <span className="small muted">
+                {' '}
+                — {x.what}. {SE.sourceLicense(x.license)}
+              </span>
             </li>
           ))}
         </ul>
-        <p className={cx(c.small, c.muted)}>
-          Словарь с формами — производная работа от Викисловаря и распространяется на условиях{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener noreferrer" className={c.link}>CC BY-SA 4.0</a>{' '}
-          (авторы: участники Викисловаря; выгрузка kaikki.org / Wiktextract). Шаблоны предложений написаны вручную.
+        <p className="small muted">
+          {SE.dictLicense[0]}{' '}
+          <a href={SE.dictLicenseLink.href} target="_blank" rel="noopener noreferrer">
+            {SE.dictLicenseLink.name}
+          </a>{' '}
+          {SE.dictLicense[1]}
         </p>
       </section>
     </>
