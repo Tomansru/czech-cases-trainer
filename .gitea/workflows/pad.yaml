@@ -1,0 +1,30 @@
+name: Publish Czech Cases Trainer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    if: gitea.ref == 'refs/heads/main'
+    runs-on: static
+    timeout-minutes: 20
+    steps:
+      - name: Verify, test, build and publish
+        shell: sh
+        env:
+          REVISION: ${{ gitea.sha }}
+        run: |
+          set -eu
+          remote() {
+            ssh -F /dev/null -T -o BatchMode=yes -o ConnectTimeout=10 \
+              -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile=/run/deploysh/known_hosts \
+              -i /run/deploysh/id_ed25519 -p 49001 deploystatic@deploy-host "$@"
+          }
+          remote dry-run pad "$REVISION"
+          remote build pad "$REVISION"
+          remote deploy pad "$REVISION"
+          active=$(remote status pad)
+          echo "$active"
+          test "$active" = "active $REVISION"
