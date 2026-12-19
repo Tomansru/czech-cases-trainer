@@ -37,7 +37,7 @@ export interface RuleText {
   examples: string[];
 }
 
-export const RULE_TEXTS: Record<RuleId, RuleText> = {
+const RULE_TEXTS: Record<RuleId, RuleText> = {
   variant: { id: 'variant', title: 'Несколько вариантов', text: 'В этой клетке допустимо несколько форм — засчитывается любая.', examples: ['pánovi / pánu', 'městě / městu', 'páni / pánové'] },
   'fleeting-e': { id: 'fleeting-e', title: 'Беглое -e-', text: 'Гласная -e- в последнем слоге исчезает, как только появляется окончание (и, наоборот, появляется в нулевом 2. pádě мн. ч.).', examples: ['pes → psa', 'otec → otce', 'píseň → písně', 'sestra → sester', 'okno → oken'] },
   'u-o': { id: 'u-o', title: 'ů → o', text: 'Долгое ů в основе становится o, когда к слову добавляется окончание.', examples: ['dům → domu', 'stůl → stolu', 'kůň → koně'] },

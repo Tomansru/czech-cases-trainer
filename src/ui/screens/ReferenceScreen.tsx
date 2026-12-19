@@ -4,7 +4,9 @@ import { isVzor } from '../../domain/cases';
 import c from './common.module.css';
 import { PatternPage } from '../reference/PatternPage';
 import { ReferenceIndex } from '../reference/ReferenceIndex';
-import { REF_TEXT as T } from '../reference/texts';
+import { ru } from '../../i18n/ru';
+
+const T = ru.reference;
 
 export default function ReferenceScreen() {
   const { vzor } = useParams();

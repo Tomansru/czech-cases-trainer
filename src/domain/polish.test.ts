@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { triggerLabel } from './templates';
-import { markTableUsed, sessionProgress, type SessionState } from './session';
+import { markTableUsed, type SessionState } from './session';
+import { sessionProgress } from './sessionSummary';
 
 describe('final polish', () => {
   it('trigger labels are Russian for functional keys, Czech for prepositions/verbs', () => {

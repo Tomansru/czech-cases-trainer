@@ -2,7 +2,6 @@
 import type { ReactNode } from 'react';
 import type { Box } from '../../domain/types';
 import { Icon, type IconName } from './Icon';
-import { Button } from './Button';
 import { Spinner } from './Controls';
 import { ru } from '../../i18n/ru';
 
@@ -58,17 +57,3 @@ export function LoadingState({ text = ru.loadingDict }: { text?: string }) {
   );
 }
 
-export function ErrorState({ text = ru.loadError, detail, onRetry }: { text?: string; detail?: string; onRetry?: () => void }) {
-  return (
-    <div className="state-box" role="alert">
-      <Icon name="alert" />
-      <p>{text}</p>
-      {detail && <p className="muted small">{detail}</p>}
-      {onRetry && (
-        <Button variant="primary" icon="repeat" onClick={onRetry}>
-          {ru.retry}
-        </Button>
-      )}
-    </div>
-  );
-}

@@ -46,8 +46,8 @@ export interface Noun {
   note?: string;
   /** small semantic classes ("dish", "visitable-building", "readable"), optional */
   sets?: string[];
-  /** vocabulary tier: 1 = core A1–A2, 2 = extended, 3 = rest (optional; fallback by rank, see vocab.ts) */
-  tier?: 1 | 2 | 3;
+  /** vocabulary tier: 1 = core A1–A2, 2 = extended, 3 = rest (see vocab.ts) */
+  tier: 1 | 2 | 3;
 }
 
 export interface CellRef {
@@ -65,22 +65,18 @@ export interface CaseNumber {
 
 export type AgrEntry = Record<Gender, string>;
 
-export interface SlotConstraint {
+interface SlotConstraint {
   gender?: Gender[];
-  tagsAny?: string[];
-  tagsNone?: string[];
   /** the word must belong to at least one of these semantic sets (Noun.sets) */
   sets?: string[];
-  vzor?: Vzor[];
   include?: string[];
   exclude?: string[];
   locPrep?: 'v' | 'na';
   /** words that came through `sets`: highest vocabulary tier (default 2, see templates.ts) */
   maxTier?: 1 | 2 | 3;
-  maxRank?: number;
 }
 
-export type TriggerKind = 'prep' | 'verb' | 'numeral' | 'quantity' | 'function' | 'address';
+type TriggerKind = 'prep' | 'verb' | 'numeral' | 'quantity' | 'function' | 'address';
 
 export interface Template {
   id: string;
@@ -153,7 +149,7 @@ export interface Option {
   hint?: string;
 }
 
-export interface TaskBase {
+interface TaskBase {
   /** sequence number in the session (0-based) */
   seq: number;
   exercise: ExerciseId;
@@ -190,7 +186,6 @@ export interface CasePair {
 /** Category pick (stages 0 and 1). */
 export interface ClassifyTask extends TaskBase {
   kind: 'classify';
-  prompt: string;
   /** the Czech word with highlighted last letter, or (E0.2) the sentence with the noun in brackets */
   subject?: { text: string; highlight?: [number, number] };
   /** extra badges, e.g. gender label */
@@ -243,7 +238,7 @@ export interface ReverseTask extends TaskBase {
   scope: string;
 }
 
-export type SentencePartKind = 'text' | 'prep' | 'agr' | 'slot';
+type SentencePartKind = 'text' | 'prep' | 'agr' | 'slot';
 
 export interface SentencePart {
   kind: SentencePartKind;
@@ -292,7 +287,7 @@ export type Task = ClassifyTask | FormTask | TableTask | ReverseTask | SentenceT
 
 // ---------------------------------------------------------------- answers & verdicts
 
-export type WrongReason = 'otherCell' | 'lengthMatters' | 'russism' | 'unknown';
+type WrongReason = 'otherCell' | 'lengthMatters' | 'russism' | 'unknown';
 
 export type Verdict =
   | { kind: 'correct'; variantIndex: number }
@@ -329,7 +324,7 @@ export interface AnswerEvent {
   countsAsAnswer?: boolean;
 }
 
-// ---------------------------------------------------------------- progress (localStorage schema v1)
+// ---------------------------------------------------------------- progress (stored in localStorage, see storage/)
 
 export type Box = 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -357,14 +352,13 @@ export interface SimpleStat {
   correct: number;
 }
 
-export interface DayStat {
+interface DayStat {
   answers: number;
   correct: number;
   ms: number;
 }
 
-export interface ProgressV1 {
-  version: 1;
+export interface Progress {
   createdAt: string;
   updatedAt: string;
   units: Record<Layer, Record<string, UnitState>>;
@@ -382,20 +376,10 @@ export interface ProgressV1 {
   moduleDone: Record<string, string>;
 }
 
-export type Progress = ProgressV1;
-
-export interface SettingsV1 {
-  version: 1;
+/** User preferences (the settings screen). Session parameters live in SessionConfig / SESSION_DEFAULTS. */
+export interface Settings {
   theme: 'system' | 'light' | 'dark';
   forgiveDiacritics: boolean;
-  numberMode: 'sg' | 'pl' | 'both';
-  sessionLength: 10 | 20 | 30 | 0;
-  answerMode: 'auto' | 'input' | 'choice';
-  maxRank: 500 | 1000 | 2000 | 0;
-  includeIrregular: boolean;
   showKeyboard: 'auto' | 'always' | 'never';
-  sound: boolean;
   dailyGoal: number;
 }
-
-export type Settings = SettingsV1;

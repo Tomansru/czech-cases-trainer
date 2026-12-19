@@ -5,8 +5,10 @@ import { CASES, CASE_INFO, GENDERS, NUMBERS, VZORY_BY_GENDER } from '../../domai
 import { daysUntilDue, heatCell, layerMastery, type StatsLayer } from '../../domain/screenModels';
 import c from '../screens/common.module.css';
 import { GENDER_DOT, cx } from '../screens/common';
-import { BOX_NAME, ST } from './texts';
+import { ru } from '../../i18n/ru';
 import s from './stats.module.css';
+
+const ST = ru.stats;
 
 const ROWS: Vzor[] = GENDERS.flatMap((g) => VZORY_BY_GENDER[g]);
 const COLS: { case: CaseNo; number: NumberKey }[] = NUMBERS.flatMap((n) => CASES.map((cs) => ({ case: cs, number: n })));
@@ -91,7 +93,7 @@ export function Heatmap({ progress, today }: { progress: Progress; today: number
                         className={BOX_CLASS[hc.box]}
                         aria-pressed={pressed}
                         tabIndex={focus[0] === r && focus[1] === ci ? 0 : -1}
-                        aria-label={`${v}, ${col.case}. pád, ${NUM_RU[col.number]}: ${BOX_NAME[hc.box]}`}
+                        aria-label={`${v}, ${col.case}. pád, ${NUM_RU[col.number]}: ${ST.boxName[hc.box]}`}
                         onFocus={() => setFocus([r, ci])}
                         onKeyDown={(e) => onKey(e, r, ci)}
                         onClick={() => setSel(pressed ? null : { vzor: v, case: col.case, number: col.number })}

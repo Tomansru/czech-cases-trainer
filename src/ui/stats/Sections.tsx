@@ -2,15 +2,17 @@ import { Link } from 'react-router';
 import type { Progress } from '../../domain/types';
 import { currentStreak } from '../../domain/progress';
 import {
-  activityDays, averageAnswerMs, hardTriggers, hardWordIds, recogByCell, stageMastery, topConfusions, vzorPickByVzor,
+  activityDays, averageAnswerMs, hardTriggers, hardWordIds, recogByCell, topConfusions, vzorPickByVzor,
 } from '../../domain/screenModels';
 import { CASE_INFO, CASES } from '../../domain/cases';
+import { allStages } from '../../domain/stages';
 import { useDictionary } from '../../app/useData';
 import { ru } from '../../i18n/ru';
 import c from '../screens/common.module.css';
 import { cx } from '../screens/common';
-import { ST, TRIGGER_KIND } from './texts';
 import s from './stats.module.css';
+
+const ST = ru.stats;
 
 const pct = (x: number | null) => (x === null ? '—' : `${Math.round(x * 100)} %`);
 
@@ -23,7 +25,7 @@ function Bar({ value, label, color }: { value: number | null; label: string; col
 }
 
 export function StageSection({ progress }: { progress: Progress }) {
-  const m = stageMastery(progress);
+  const m = allStages(progress).map((st) => st.mastery);
   return (
     <section className={cx(c.card, c.stackSm)} aria-labelledby="stg-h">
       <h2 id="stg-h">{ST.stages}</h2>
@@ -71,7 +73,7 @@ export function RecogSection({ progress }: { progress: Progress }) {
           {triggers.map((t) => (
             <li key={t.key}>
               <b lang="cs">{t.name}</b>
-              <span className={cx(c.muted, c.small)}>{TRIGGER_KIND[t.kind] ?? t.kind}</span>
+              <span className={cx(c.muted, c.small)}>{ST.triggerKind[t.kind] ?? t.kind}</span>
               <span className={c.spacer} />
               <span>ошибок {Math.round(t.wrongShare * 100)} % из {t.seen}</span>
             </li>

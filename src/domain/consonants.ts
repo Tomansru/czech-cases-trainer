@@ -1,9 +1,9 @@
 /** Consonant classes and the naive vzor choice (SPEC §4.6). */
 import type { ConsonantType, Gender, Vzor } from './types';
 
-export const HARD = ['h', 'ch', 'k', 'r', 'd', 't', 'n', 'g'] as const;
-export const SOFT = ['ž', 'š', 'č', 'ř', 'c', 'j', 'ď', 'ť', 'ň'] as const;
-export const AMBIGUOUS = ['b', 'f', 'l', 'm', 'p', 's', 'v', 'z'] as const;
+const HARD = ['h', 'ch', 'k', 'r', 'd', 't', 'n', 'g'] as const;
+const SOFT = ['ž', 'š', 'č', 'ř', 'c', 'j', 'ď', 'ť', 'ň'] as const;
+const AMBIGUOUS = ['b', 'f', 'l', 'm', 'p', 's', 'v', 'z'] as const;
 
 /** All letters trained in E1.1 (25: the 24 of the table + g from loanwords). */
 export const ALL_CONSONANTS: readonly string[] = [...HARD, ...SOFT, ...AMBIGUOUS];

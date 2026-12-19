@@ -9,9 +9,8 @@ import { generateReview } from './review';
 import type { GenContext, GenResult } from './context';
 
 export * from './context';
-export { buildReviewQueue, stage5Started } from './review';
-export { isE15Available, trapPools, VZOR_PAIRS } from './stage1';
-export { stage2Keys } from './forms';
+export { buildReviewQueue } from './review';
+export { isE15Available } from './stage1';
 export { sentenceLevelFields } from './sentences';
 
 function cloneTask(task: Task, ctx: GenContext): Task {

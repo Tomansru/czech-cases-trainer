@@ -1,15 +1,16 @@
 import { useDictionary, useTemplates } from '../../app/useData';
 import c from '../screens/common.module.css';
 import { cx } from '../screens/common';
-import { ABOUT_SOURCES, SE } from './texts';
+import { ru } from '../../i18n/ru';
 import s from './settings.module.css';
+
+const SE = ru.settings;
 
 const fmt = (n: number) => n.toLocaleString('ru-RU');
 
 export function AboutData() {
   const dict = useDictionary();
   const tpl = useTemplates();
-  const sample = (src?: string) => !!src && src.includes('sample');
   return (
     <>
       <h2 className={c.sectionTitle}>{SE.about}</h2>
@@ -24,12 +25,9 @@ export function AboutData() {
             <dd>{tpl.status === 'ready' ? fmt(tpl.data.templates.length) : tpl.status === 'loading' ? '…' : 'не загружено'}</dd>
           </div>
         </dl>
-        {(dict.status === 'ready' && sample(dict.data.source)) || (tpl.status === 'ready' && sample(tpl.data.source)) ? (
-          <p className={cx(c.small, s.err)}>Загружены демонстрационные данные: основной файл словаря или шаблонов недоступен.</p>
-        ) : null}
         <h3 className={c.h3}>{SE.licenseTitle}</h3>
         <ul className={s.sources}>
-          {ABOUT_SOURCES.map((x) => (
+          {SE.aboutSources.map((x) => (
             <li key={x.href}>
               <a href={x.href} target="_blank" rel="noopener noreferrer" className={c.link}>{x.name}</a>
               <span className={cx(c.small, c.muted)}> — {x.what}. Лицензия: {x.license}.</span>

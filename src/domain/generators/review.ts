@@ -30,7 +30,7 @@ export function buildReviewQueue(p: Progress, today: number, limit = 20): string
   return out;
 }
 
-export function stage5Started(p: Progress): boolean {
+function stage5Started(p: Progress): boolean {
   return Object.values(p.units.recog).reduce((s, u) => s + u.seen, 0) >= 20;
 }
 

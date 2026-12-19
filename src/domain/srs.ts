@@ -5,8 +5,6 @@ import type { AnswerMode, Box, Layer, Level, UnitState } from './types';
 export const INTERVALS = [0, 0, 1, 3, 7, 21] as const;
 
 export const MASTERED_BOX = 4;
-export const AUTOMATISM_RT_MS = 6000;
-
 export function newUnit(): UnitState {
   return { box: 0, due: 0, last: 0, seen: 0, correct: 0, wrong: 0, streak: 0, ema: 0 };
 }
@@ -78,8 +76,4 @@ export function isDue(u: UnitState | undefined, today: number): boolean {
 
 export function isMastered(u: UnitState | undefined): boolean {
   return !!u && u.box >= MASTERED_BOX;
-}
-
-export function isAutomatic(u: UnitState | undefined): boolean {
-  return !!u && u.box === 5 && (u.rtEma ?? Infinity) <= AUTOMATISM_RT_MS;
 }

@@ -6,7 +6,7 @@
 import type { PointerEvent, RefObject } from 'react';
 import { ru } from '../../i18n/ru';
 
-export const DIACRITIC_LETTERS = ['á', 'č', 'ď', 'é', 'ě', 'í', 'ň', 'ó', 'ř', 'š', 'ť', 'ú', 'ů', 'ý', 'ž'] as const;
+const DIACRITIC_LETTERS = ['á', 'č', 'ď', 'é', 'ě', 'í', 'ň', 'ó', 'ř', 'š', 'ť', 'ú', 'ů', 'ý', 'ž'] as const;
 
 type TextField = HTMLInputElement | HTMLTextAreaElement;
 
@@ -19,7 +19,7 @@ if (typeof document !== 'undefined') {
 }
 
 /** Insert text at the caret of a (React-controlled) field and notify React via a native input event. */
-export function insertAtCaret(el: TextField, text: string): void {
+function insertAtCaret(el: TextField, text: string): void {
   if (el.readOnly || el.disabled) return;
   const a = el.selectionStart ?? el.value.length;
   const b = el.selectionEnd ?? el.value.length;

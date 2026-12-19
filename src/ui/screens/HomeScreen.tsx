@@ -10,7 +10,7 @@ import { CASES, NUMBERS, VZORY, unitKey } from '../../domain/cases';
 import { ru } from '../../i18n/ru';
 import { Badge, Button, ButtonLink, Icon, ProgressBar, Ring } from '../components';
 import { useStart } from '../setup/useStart';
-import type { SessionState } from '../../domain/session';
+import { SESSION_DEFAULTS, type SessionState } from '../../domain/session';
 import './screens.css';
 
 function stageLabel(s: SessionState['config']['stage']): string {
@@ -157,7 +157,7 @@ export default function HomeScreen() {
           <Icon name="repeat" />
           <span className="hero-text">
             <span>{ru.home.review}</span>
-            <small>{reviewDisabled ? ru.loadingDict : ru.home.reviewSub(Math.min(due, settings.sessionLength || 20))}</small>
+            <small>{reviewDisabled ? ru.loadingDict : ru.home.reviewSub(Math.min(due, SESSION_DEFAULTS.length))}</small>
           </span>
           <span className="count" aria-label={ru.home.reviewCount(due)}>
             {due}

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { answer, createSession, finish, hint, next, setLevel, summary, type SessionDeps, type SessionState } from './session';
+import { answer, createSession, finish, hint, next, setLevel, type SessionDeps, type SessionState } from './session';
+import { summary } from './sessionSummary';
 import { NOW, TODAY, fixtureDict, fixtureTemplates, progress, settings } from './__fixtures__';
 import type { AnswerInput, Task } from './types';
 
-const deps: SessionDeps = { dict: fixtureDict(), templates: fixtureTemplates(), settings: { ...settings(), maxRank: 0 }, today: TODAY };
+const deps: SessionDeps = { dict: fixtureDict(), templates: fixtureTemplates(), settings: settings(), today: TODAY };
 const meta = { rtMs: 2000, nowIso: NOW };
 
 function correctInput(s: SessionState): AnswerInput {

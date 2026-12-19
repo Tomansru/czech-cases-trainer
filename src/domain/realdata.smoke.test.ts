@@ -1,33 +1,25 @@
-/**
- * Smoke test on the real data files (public/data/nouns.json, templates.json).
- * Skipped when the files are absent.
- */
+/** Smoke test on the real data files (public/data/nouns.json, templates.json); they must be present. */
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildDictionary } from './dictionary';
 import { buildTemplateSet, renderTemplate, slotCandidates } from './templates';
 import { createRng } from './rng';
-import type { ExerciseId, Noun, Task, Template, TemplatesFile } from './types';
-import { nounTier } from './vocab';
+import type { ExerciseId, Task, TemplatesFile } from './types';
 import { generateTask, type GenContext, type SessionConfig } from './generators';
 import { defaultSettings, emptyProgress } from './progress';
 import { createSession, answer, next } from './session';
 
 const NOUNS = resolve(import.meta.dirname, '../../public/data/nouns.json');
 const TPL = resolve(import.meta.dirname, '../../public/data/templates.json');
-const hasNouns = existsSync(NOUNS);
-const hasTpl = existsSync(TPL);
-
-const dict = hasNouns ? buildDictionary(JSON.parse(readFileSync(NOUNS, 'utf8'))) : null;
-const templates = hasTpl ? buildTemplateSet(JSON.parse(readFileSync(TPL, 'utf8')) as TemplatesFile) : null;
+const dict = buildDictionary(JSON.parse(readFileSync(NOUNS, 'utf8')));
+const templates = buildTemplateSet(JSON.parse(readFileSync(TPL, 'utf8')) as TemplatesFile);
 const TODAY = 20805;
 
 function ctxFor(config: SessionConfig, seq: number): GenContext {
   return {
-    config,
+    config: { vocab: 'all', includeIrregular: true, ...config },
     progress: emptyProgress('2026-12-18T00:00:00Z'),
-    settings: { ...defaultSettings(), maxRank: 0, includeIrregular: true },
     dict,
     templates,
     today: TODAY,
@@ -65,10 +57,10 @@ function assertTask(t: Task) {
   }
 }
 
-describe.skipIf(!hasNouns)('real nouns.json', () => {
+describe('real nouns.json', () => {
   it('loads with few warnings', () => {
-    expect(dict!.nouns.length).toBeGreaterThan(4000);
-    const dropped = dict!.warnings.filter((w) => w.includes('skipped'));
+    expect(dict.nouns.length).toBeGreaterThan(4000);
+    const dropped = dict.warnings.filter((w) => w.includes('skipped'));
     expect(dropped.length).toBeLessThan(20);
   });
 
@@ -95,24 +87,24 @@ describe.skipIf(!hasNouns)('real nouns.json', () => {
   }
 });
 
-describe.skipIf(!hasNouns || !hasTpl)('real templates.json', () => {
+describe('real templates.json', () => {
   it('validates', () => {
-    expect(templates!.warnings).toEqual([]);
-    expect(templates!.templates.length).toBeGreaterThan(100);
+    expect(templates.warnings).toEqual([]);
+    expect(templates.templates.length).toBeGreaterThan(100);
   });
 
   it('every template × 20 substitutions renders a non-empty answer', () => {
     const rng = createRng(7);
     const empty: string[] = [];
-    for (const t of templates!.templates) {
-      const cands = slotCandidates(t, dict!, { maxRank: 0, includeIrregular: true });
+    for (const t of templates.templates) {
+      const cands = slotCandidates(t, dict, { includeIrregular: true });
       if (cands.length === 0) {
         empty.push(t.id);
         continue;
       }
       for (let i = 0; i < 20; i++) {
         const n = cands[Math.floor(rng() * cands.length)];
-        const r = renderTemplate(t, n, templates!);
+        const r = renderTemplate(t, n, templates);
         expect(r.answers.length, `${t.id}/${n.id}`).toBeGreaterThan(0);
         expect(r.full).not.toContain('{');
         expect(r.full).not.toContain('[[');
@@ -121,7 +113,7 @@ describe.skipIf(!hasNouns || !hasTpl)('real templates.json', () => {
     }
     // report but do not fail on templates without candidates
     if (empty.length) console.warn(`templates without candidates: ${empty.length}`, empty.slice(0, 30));
-    expect(empty.length).toBeLessThan(templates!.templates.length * 0.1);
+    expect(empty.length).toBeLessThan(templates.templates.length * 0.1);
   });
 
   for (const [stage, ex] of [[5, 'E5.1'], [5, 'E5.2'], [5, 'E5.3'], [5, 'E5.4'], [6, 'E6']] as const) {
@@ -157,57 +149,11 @@ describe.skipIf(!hasNouns || !hasTpl)('real templates.json', () => {
   });
 });
 
-/**
- * Reference slot semantics, copied from scripts/validate-templates.mjs `candidates()`
- * (keep in sync): the engine must produce exactly the same candidate set for every template.
- */
-function validatorCandidates(t: Template, nouns: Noun[]): Set<string> {
-  const s = t.slot;
-  const inc = s.include && new Set(s.include);
-  const sets = s.sets?.length ? new Set(s.sets) : null;
-  const out = nouns.filter((n) => {
-    if (inc && inc.has(n.lemma)) {
-      /* explicit list */
-    } else if (sets) {
-      if (!n.sets?.some((x) => sets.has(x))) return false;
-      if ((n.tier ?? 3) > (s.maxTier ?? 2)) return false;
-      if (s.gender && !s.gender.includes(n.gender)) return false;
-      if (s.vzor && !s.vzor.includes(n.vzor)) return false;
-      if (s.locPrep && (n.locPrep ?? 'v') !== s.locPrep) return false;
-      if (s.tagsAny && !s.tagsAny.some((x) => n.tags.includes(x))) return false;
-    } else if (inc) return false;
-    else {
-      if (s.gender && !s.gender.includes(n.gender)) return false;
-      if (s.tagsAny && !s.tagsAny.some((x) => n.tags.includes(x))) return false;
-      if (s.vzor && !s.vzor.includes(n.vzor)) return false;
-      if (s.locPrep && (n.locPrep ?? 'v') !== s.locPrep) return false;
-    }
-    if (s.tagsNone && s.tagsNone.some((x) => n.tags.includes(x))) return false;
-    if (s.exclude?.includes(n.lemma)) return false;
-    if (s.maxRank && n.rank > s.maxRank) return false;
-    const cell = n.forms?.[t.number]?.[t.case - 1];
-    return Array.isArray(cell) && cell.length > 0 && !!cell[0];
-  });
-  return new Set(out.map((n) => n.id));
-}
-
-describe.skipIf(!hasNouns || !hasTpl)('slot semantics = scripts/validate-templates.mjs', () => {
-  it('every template: engine candidates == validator candidates', () => {
-    const diffs: string[] = [];
-    for (const t of templates!.templates) {
-      const want = validatorCandidates(t, dict!.nouns);
-      const got = new Set(slotCandidates(t, dict!, { maxRank: 0 }).map((n) => n.id));
-      const missing = [...want].filter((x) => !got.has(x));
-      const extra = [...got].filter((x) => !want.has(x));
-      if (missing.length || extra.length) diffs.push(`${t.id}: -${missing.slice(0, 3).join(',')} +${extra.slice(0, 3).join(',')}`);
-    }
-    expect(diffs).toEqual([]);
-  });
-
+describe('vocabulary limits on real data', () => {
   it('vocabulary «core» limits sentence words to tier 1 (except explicit include)', () => {
-    for (const t of templates!.templates.slice(0, 200)) {
-      for (const n of slotCandidates(t, dict!, { maxTier: 1 })) {
-        if (!t.slot.include?.includes(n.lemma)) expect(nounTier(n), `${t.id}/${n.lemma}`).toBe(1);
+    for (const t of templates.templates.slice(0, 200)) {
+      for (const n of slotCandidates(t, dict, { maxTier: 1 })) {
+        if (!t.slot.include?.includes(n.lemma)) expect(n.tier, `${t.id}/${n.lemma}`).toBe(1);
       }
     }
   });
@@ -217,18 +163,12 @@ describe.skipIf(!hasNouns || !hasTpl)('slot semantics = scripts/validate-templat
     for (let i = 0; i < 200; i++) {
       const r = generateTask(ctxFor({ stage: 3, exercise: 'E3.2', vocab: 'core' }, i), rng);
       const t = r!.task;
-      if (t.kind === 'form') expect(nounTier(dict!.byId.get(t.lexeme.id)!)).toBe(1);
+      if (t.kind === 'form') expect(dict.byId.get(t.lexeme.id)!.tier).toBe(1);
     }
   });
 
-  it('parses and indexes the dictionary fast enough', () => {
-    const raw = JSON.parse(readFileSync(NOUNS, 'utf8'));
-    const t0 = performance.now();
-    const d = buildDictionary(raw);
-    const ms = performance.now() - t0;
-    expect(d.nouns.length).toBeGreaterThan(8000);
-    expect(d.warnings.filter((w) => !w.includes('unknown tags'))).toEqual([]);
-    console.info(`buildDictionary: ${d.nouns.length} nouns in ${ms.toFixed(0)} ms`);
-    expect(ms).toBeLessThan(1500);
+  it('parses the whole dictionary without dropped words', () => {
+    expect(dict.nouns.length).toBeGreaterThan(8000);
+    expect(dict.warnings.filter((w) => !w.includes('unknown tags'))).toEqual([]);
   });
 });

@@ -6,7 +6,9 @@ import c from './common.module.css';
 import { cx } from './common';
 import { Heatmap } from '../stats/Heatmap';
 import { ActivitySection, HardWordsSection, PickSection, RecogSection, StageSection } from '../stats/Sections';
-import { ST } from '../stats/texts';
+import { ru } from '../../i18n/ru';
+
+const ST = ru.stats;
 
 export default function StatsScreen() {
   const { progress, today } = useAppStore();

@@ -1,20 +1,22 @@
-/** Export / import of progress (SPEC §11.4). */
+/** Export / import of progress (SPEC §11.4). Only files of the current STORAGE_VERSION are accepted. */
 import type { Progress, Settings } from '../domain/types';
 import { dayKey } from '../domain/dates';
 import { totalAnswers } from '../domain/progress';
-import { migrateProgress, migrateSettings } from './migrate';
+import { STORAGE_VERSION } from './storage';
+import { parseProgress, parseSettings } from './validate';
 
-export const APP_ID = 'czech-cases-trainer';
+const APP_ID = 'czech-cases-trainer';
 
-export interface ExportFile {
+interface ExportFile {
   app: typeof APP_ID;
+  version: number;
   exportedAt: string;
   progress: Progress;
   settings: Settings;
 }
 
 export function buildExport(progress: Progress, settings: Settings, nowIso: string): string {
-  const f: ExportFile = { app: APP_ID, exportedAt: nowIso, progress, settings };
+  const f: ExportFile = { app: APP_ID, version: STORAGE_VERSION, exportedAt: nowIso, progress, settings };
   return JSON.stringify(f, null, 1);
 }
 
@@ -22,13 +24,13 @@ export function exportFileName(today: number): string {
   return `czech-cases-progress-${dayKey(today)}.json`;
 }
 
-export type ImportError = 'notJson' | 'wrongApp' | 'future' | 'invalid';
+export type ImportError = 'notJson' | 'wrongApp' | 'version' | 'invalid';
 
 export type ImportResult =
   | { ok: true; progress: Progress; settings: Settings | null; answersInFile: number }
   | { ok: false; error: ImportError };
 
-export function parseImport(text: string, nowIso: string): ImportResult {
+export function parseImport(text: string): ImportResult {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -36,17 +38,10 @@ export function parseImport(text: string, nowIso: string): ImportResult {
     return { ok: false, error: 'notJson' };
   }
   if (!raw || typeof raw !== 'object') return { ok: false, error: 'invalid' };
-  const f = raw as Partial<ExportFile>;
+  const f = raw as Partial<Record<keyof ExportFile, unknown>>;
   if (f.app !== APP_ID) return { ok: false, error: 'wrongApp' };
-  const p = migrateProgress(f.progress, nowIso);
-  if (!p.ok) return { ok: false, error: p.reason === 'future' ? 'future' : 'invalid' };
-  const s = f.settings ? migrateSettings(f.settings) : null;
-  return { ok: true, progress: p.value, settings: s && s.ok ? s.value : null, answersInFile: totalAnswers(p.value) };
+  if (f.version !== STORAGE_VERSION) return { ok: false, error: 'version' };
+  const progress = parseProgress(f.progress);
+  if (!progress) return { ok: false, error: 'invalid' };
+  return { ok: true, progress, settings: parseSettings(f.settings), answersInFile: totalAnswers(progress) };
 }
-
-export const IMPORT_ERRORS: Record<ImportError, string> = {
-  notJson: 'Файл не является JSON.',
-  wrongApp: 'Это не файл прогресса тренажёра.',
-  future: 'Файл создан более новой версией приложения.',
-  invalid: 'Файл повреждён или имеет неверную структуру.',
-};

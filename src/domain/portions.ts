@@ -2,7 +2,7 @@
 import type { CaseNo, CaseNumber, NumberKey, Progress, Vzor } from './types';
 import { unitKey } from './cases';
 
-export const PORTIONS: CaseNumber[][] = [
+const PORTIONS: CaseNumber[][] = [
   [{ case: 1, number: 'sg' }, { case: 4, number: 'sg' }, { case: 2, number: 'sg' }],
   [{ case: 6, number: 'sg' }, { case: 3, number: 'sg' }, { case: 7, number: 'sg' }],
   [{ case: 5, number: 'sg' }],

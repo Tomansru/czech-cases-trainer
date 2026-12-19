@@ -1,12 +1,11 @@
 /**
  * /#/debug — text-only driver for the engine: pick a stage/exercise, run tasks, see verdicts and feedback.
- * Not a production screen.
+ * Not a production screen: the route and its chunk exist only in the dev build (import.meta.env.DEV).
  */
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import type { AnswerInput, CaseNo, CaseNumber, ExerciseId, Level, NumberKey, SentenceTask, Task, Vzor } from '../../domain/types';
+import type { AnswerInput, CaseNumber, Level, NumberKey, SentenceTask, Task, Vzor } from '../../domain/types';
 import type { SessionConfig } from '../../domain/session';
 import { CASES, CASE_INFO, GENDER_LABEL, VZORY, cellKey } from '../../domain/cases';
-import { PATTERNS } from '../../domain/vzory';
 import { triggerLabel } from '../../domain/templates';
 import { LEVEL_NAMES } from '../../domain/hints';
 import { useSession } from '../../app/useSession';
@@ -15,17 +14,8 @@ import { useAppStore } from '../../app/store';
 import { emptyProgress } from '../../domain/progress';
 import { dueCount } from '../../domain/mastery';
 import { ru } from '../../i18n/ru';
-
-const EXERCISES: Record<string, (ExerciseId | 'auto')[]> = {
-  '0': ['auto', 'E0.1', 'E0.2'],
-  '1': ['auto', 'E1.1', 'E1.2', 'E1.3', 'E1.4', 'E1.5'],
-  '2': ['auto', 'E2.2', 'E2.3', 'E2.4', 'E2.5'],
-  '3': ['auto', 'E3.1', 'E3.2', 'E3.3', 'E3.4', 'E3.5'],
-  '4': ['auto', 'E3.1', 'E3.2', 'E3.5', 'E4.1'],
-  '5': ['auto', 'E5.1', 'E5.2', 'E5.3', 'E5.4'],
-  '6': ['auto'],
-  review: ['auto'],
-};
+import { STAGE_IDS, stageChoices, type ExerciseChoice, type StageId } from '../../domain/exercises';
+import { VzorTable } from '../components';
 
 function SupportBadges({ task, supports }: { task: Task; supports: NonNullable<ReturnType<typeof useSession>['supports']> }) {
   if (task.kind !== 'form' && task.kind !== 'sentence') return null;
@@ -35,29 +25,6 @@ function SupportBadges({ task, supports }: { task: Task; supports: NonNullable<R
   if (supports.caseName) b.push(CASE_INFO[task.cell.case].label);
   if (task.kind === 'form' || task.showNumber) b.push(task.cell.number === 'sg' ? 'ед.' : 'мн.');
   return <p className="muted">{b.join(' · ')} · L{task.level} «{LEVEL_NAMES[task.level]}»</p>;
-}
-
-function PatternTable({ vzor, highlight }: { vzor: Vzor; highlight?: { case: CaseNo; number: NumberKey } }) {
-  const p = PATTERNS[vzor];
-  return (
-    <table>
-      <thead>
-        <tr><th>{vzor}</th><th>ед.</th><th>мн.</th></tr>
-      </thead>
-      <tbody>
-        {CASES.map((c) => (
-          <tr key={c}>
-            <th>{c}.</th>
-            {(['sg', 'pl'] as const).map((n) => (
-              <td key={n} className={highlight && highlight.case === c && highlight.number === n ? 'hl' : ''}>
-                {p.forms[n][c - 1].join(' / ')}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
 }
 
 function Sentence({ task, reveal }: { task: SentenceTask; reveal: boolean }) {
@@ -101,7 +68,7 @@ function TaskView({ s }: { s: ReturnType<typeof useSession> }) {
 
       {task.kind === 'classify' && (
         <>
-          <p>{task.prompt}</p>
+          <p>{ru.tasks.classifyPrompt[task.exercise]}</p>
           {task.subject && (
             <p className="big" lang="cs">
               {task.subject.highlight ? (
@@ -133,7 +100,7 @@ function TaskView({ s }: { s: ReturnType<typeof useSession> }) {
             {task.cell.number === 'sg' ? 'ед.' : 'мн.'}
           </p>
           {supports && <SupportBadges task={task} supports={supports} />}
-          {supports?.table && <PatternTable vzor={task.lexeme.vzor} highlight={supports.cell ? task.cell : undefined} />}
+          {supports?.table && <VzorTable vzor={task.lexeme.vzor} highlight={supports.cell ? task.cell : null} compact />}
         </>
       )}
 
@@ -317,28 +284,26 @@ export default function DebugScreen() {
   const s = useSession({ dict, templates });
 
   const [stage, setStage] = useState<string>('2');
-  const [exercise, setExercise] = useState<ExerciseId | 'auto'>('auto');
+  const [exercise, setExercise] = useState<ExerciseChoice>('auto');
   const [number, setNumber] = useState<'sg' | 'pl' | 'both'>('both');
   const [level, setLevel] = useState<'auto' | Level>('auto');
   const [length, setLength] = useState(10);
   const [vzor, setVzor] = useState<'' | Vzor>('');
   const [answerMode, setAnswerMode] = useState<'auto' | 'input' | 'choice'>('auto');
   const [portions, setPortions] = useState(true);
-  const [exam, setExam] = useState(false);
 
   const config: SessionConfig = useMemo(
     () => ({
       stage: stage === 'review' ? 'review' : (Number(stage) as SessionConfig['stage']),
-      exercise,
+      ...(exercise === 'exam' ? { exam: true } : { exercise }),
       number,
       level,
       length,
       answerMode,
       usePortions: portions,
-      exam,
       ...(vzor ? { vzory: [vzor] } : {}),
     }),
-    [stage, exercise, number, level, length, vzor, answerMode, portions, exam],
+    [stage, exercise, number, level, length, vzor, answerMode, portions],
   );
 
   // keyboard: H = hint, Enter after feedback = next
@@ -359,9 +324,9 @@ export default function DebugScreen() {
     <section className="debug">
       <h1>{ru.screens.debug}</h1>
       <p className="muted">
-        Словарь: {dictState.status === 'ready' ? `${dictState.data.nouns.length} слов (${dictState.data.source})` : dictState.status}
+        Словарь: {dictState.status === 'ready' ? `${dictState.data.nouns.length} слов` : dictState.status}
         {' · '}
-        Шаблоны: {tplState.status === 'ready' ? `${tplState.data.templates.length} (${tplState.data.source})` : tplState.status}
+        Шаблоны: {tplState.status === 'ready' ? `${tplState.data.templates.length}` : tplState.status}
         {' · '}К повторению: {dueCount(progress, today)}
         {(dictState.status === 'error' || tplState.status === 'error') && (
           <button onClick={() => { dictState.retry(); tplState.retry(); }}>{ru.retry}</button>
@@ -372,12 +337,12 @@ export default function DebugScreen() {
         <legend>Сессия</legend>
         <label>Этап
           <select value={stage} onChange={(e) => { setStage(e.target.value); setExercise('auto'); }}>
-            {['0', '1', '2', '3', '4', '5', '6', 'review'].map((x) => <option key={x} value={x}>{x}</option>)}
+            {[...STAGE_IDS.map(String), 'review'].map((x) => <option key={x} value={x}>{x}</option>)}
           </select>
         </label>
         <label>Упражнение
-          <select value={exercise} onChange={(e) => setExercise(e.target.value as ExerciseId | 'auto')}>
-            {EXERCISES[stage].map((x) => <option key={x} value={x}>{x}</option>)}
+          <select value={exercise} onChange={(e) => setExercise(e.target.value as ExerciseChoice)}>
+            {(stage === 'review' ? (['auto'] as const) : stageChoices(Number(stage) as StageId)).map((x) => <option key={x} value={x}>{x}</option>)}
           </select>
         </label>
         <label>Образец
@@ -404,7 +369,6 @@ export default function DebugScreen() {
         </label>
         <label>Длина <input type="number" min={0} max={100} value={length} onChange={(e) => setLength(Number(e.target.value))} style={{ width: '4rem' }} /></label>
         <label><input type="checkbox" checked={portions} onChange={(e) => setPortions(e.target.checked)} /> порции (этап 2)</label>
-        <label><input type="checkbox" checked={exam} onChange={(e) => setExam(e.target.checked)} /> экзамен (этап 6)</label>
         <p>
           <button onClick={() => s.start(config)}>{ru.start}</button>{' '}
           <button onClick={() => { if (confirm('Сбросить весь прогресс?')) setProgress(emptyProgress(new Date().toISOString())); }}>Сбросить прогресс</button>
@@ -428,7 +392,7 @@ export default function DebugScreen() {
               <thead><tr><th>Задание</th><th>Ваш ответ</th><th>Верно</th></tr></thead>
               <tbody>
                 {s.summary.mistakes.map((m) => (
-                  <tr key={m.seq}><td lang="cs">{m.prompt}</td><td>{m.yourAnswer}</td><td lang="cs">{m.expected}</td></tr>
+                  <tr key={m.seq}><td lang="cs">{ru.tasks.mistakeText(m.prompt, m.exercise)}</td><td>{m.yourAnswer}</td><td lang="cs">{m.expected}</td></tr>
                 ))}
               </tbody>
             </table>

@@ -10,15 +10,15 @@ import { priority } from '../srs';
 import { pickUnit, wordWeight } from '../scheduler';
 import { expectedVzor } from '../consonants';
 import {
-  answerModeFor, cfgCases, cfgIncludeIrregular, cfgMaxRank, cfgMaxTier, cfgNumbers, levelFor, supportsAt, wordCtx,
+  answerModeFor, cfgCases, cfgIncludeIrregular, cfgMaxTier, cfgNumbers, levelFor, supportsAt, wordCtx,
   type GenContext, type GenMemo, type GenResult,
 } from './context';
 
-export function sentenceScope(ctx: GenContext): 'm5' | 'm6' {
+function sentenceScope(ctx: GenContext): 'm5' | 'm6' {
   return ctx.config.stage === 6 ? 'm6' : 'm5';
 }
 
-export function triggerStatKey(t: Template): string {
+function triggerStatKey(t: Template): string {
   return `${t.trigger.kind}:${t.trigger.key}`;
 }
 
@@ -46,7 +46,7 @@ function templateAllowed(ctx: GenContext, t: Template, level: Level): boolean {
 }
 
 function filterOpts(ctx: GenContext) {
-  return { maxRank: cfgMaxRank(ctx), maxTier: cfgMaxTier(ctx), includeIrregular: cfgIncludeIrregular(ctx) };
+  return { maxTier: cfgMaxTier(ctx), includeIrregular: cfgIncludeIrregular(ctx) };
 }
 
 function candidatesFor(ctx: GenContext, t: Template, vzor?: Vzor): Noun[] {
@@ -54,8 +54,7 @@ function candidatesFor(ctx: GenContext, t: Template, vzor?: Vzor): Noun[] {
   const ids = ctx.config.wordIds && ctx.config.wordIds.length ? new Set(ctx.config.wordIds) : null;
   const filter = (n: Noun) => (!vzor || n.vzor === vzor) && (!ids || ids.has(n.id));
   let c = slotCandidates(t, ctx.dict, filterOpts(ctx)).filter(filter);
-  if (c.length === 0 && (cfgMaxRank(ctx) || cfgMaxTier(ctx)))
-    c = slotCandidates(t, ctx.dict, { ...filterOpts(ctx), maxRank: 0, maxTier: 0 }).filter(filter);
+  if (c.length === 0 && cfgMaxTier(ctx)) c = slotCandidates(t, ctx.dict, { ...filterOpts(ctx), maxTier: 0 }).filter(filter);
   return c;
 }
 
@@ -121,7 +120,7 @@ export function sentenceLevelFields(
   };
 }
 
-export function buildSentenceTask(
+function buildSentenceTask(
   ctx: GenContext,
   rng: Rng,
   t: Template,
@@ -202,7 +201,7 @@ export function sentenceForCell(
   return null;
 }
 
-export function recogKeys(ctx: GenContext): string[] {
+function recogKeys(ctx: GenContext): string[] {
   if (!ctx.templates) return [];
   const level = levelFor(ctx, sentenceScope(ctx));
   const out: string[] = [];

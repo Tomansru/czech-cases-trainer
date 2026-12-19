@@ -1,17 +1,14 @@
-/** Pure progress reducer: AnswerEvent[] → new ProgressV1 (SPEC §10.3, §11, §13). */
+/** Pure progress reducer: AnswerEvent[] → new Progress (SPEC §10.3, §11, §13). */
 import type { AnswerEvent, Layer, Progress, Settings, SimpleStat } from './types';
 import { updateUnit } from './srs';
 import { dayKey, dayIndexFromKey } from './dates';
 
-export const PROGRESS_VERSION = 1;
-export const SETTINGS_VERSION = 1;
-export const HARD_WORDS_MAX = 300;
-export const DAYS_MAX = 400;
-export const STREAK_MIN_ANSWERS = 10;
+const HARD_WORDS_MAX = 300;
+const DAYS_MAX = 400;
+const STREAK_MIN_ANSWERS = 10;
 
 export function emptyProgress(nowIso: string): Progress {
   return {
-    version: 1,
     createdAt: nowIso,
     updatedAt: nowIso,
     units: { pattern: {}, apply: {}, recog: {}, vzorPick: {} },
@@ -32,16 +29,9 @@ export function emptyProgress(nowIso: string): Progress {
 
 export function defaultSettings(): Settings {
   return {
-    version: 1,
     theme: 'system',
     forgiveDiacritics: true,
-    numberMode: 'both',
-    sessionLength: 20,
-    answerMode: 'auto',
-    maxRank: 1000,
-    includeIrregular: false,
     showKeyboard: 'auto',
-    sound: false,
     dailyGoal: 40,
   };
 }

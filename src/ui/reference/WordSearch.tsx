@@ -6,8 +6,10 @@ import { useDictionary } from '../../app/useData';
 import c from '../screens/common.module.css';
 import { GenderBadge, cx } from '../screens/common';
 import { PatternTable } from './PatternTable';
-import { REF_TEXT as T } from './texts';
+import { ru } from '../../i18n/ru';
 import s from './reference.module.css';
+
+const T = ru.reference;
 
 export function WordSearch() {
   const dict = useDictionary();

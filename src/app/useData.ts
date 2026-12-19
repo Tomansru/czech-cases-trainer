@@ -1,6 +1,8 @@
 /** Hook around the lazy data loaders. */
 import { useCallback, useEffect, useState } from 'react';
-import { loadDictionary, loadTemplates, type LoadedDictionary, type LoadedTemplates } from '../data/loaders';
+import { loadDictionary, loadTemplates } from '../data/loaders';
+import type { Dictionary } from '../domain/dictionary';
+import type { TemplateSet } from '../domain/templates';
 
 export type DataState<T> = { status: 'loading' } | { status: 'ready'; data: T } | { status: 'error'; error: string };
 
@@ -24,5 +26,5 @@ function useLoader<T>(load: () => Promise<T>): DataState<T> & { retry: () => voi
   return { ...state, retry };
 }
 
-export const useDictionary = () => useLoader<LoadedDictionary>(loadDictionary);
-export const useTemplates = () => useLoader<LoadedTemplates>(loadTemplates);
+export const useDictionary = () => useLoader<Dictionary>(loadDictionary);
+export const useTemplates = () => useLoader<TemplateSet>(loadTemplates);

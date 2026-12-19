@@ -1,7 +1,7 @@
 /** Aggregates for the UI (SPEC §10.5, §13). */
 import type { CaseNo, Layer, NumberKey, Progress, Vzor } from './types';
 import { CASES, NUMBERS, VZORY, unitKey } from './cases';
-import { isAutomatic, isDue, isMastered } from './srs';
+import { isDue, isMastered } from './srs';
 import { dayKey } from './dates';
 
 export function vzorUnitKeys(v: Vzor): string[] {
@@ -29,10 +29,6 @@ export function dueCount(p: Progress, today: number): number {
   return n;
 }
 
-/** «Автоматизм» badge: all 14 apply cells in box 5 with rtEma ≤ 6 s. */
-export function vzorAutomatic(p: Progress, v: Vzor): boolean {
-  return vzorUnitKeys(v).every((k) => isAutomatic(p.units.apply[k]));
-}
 
 export function todayStat(p: Progress, today: number): { answers: number; correct: number; accuracy: number } {
   const d = p.days[dayKey(today)];

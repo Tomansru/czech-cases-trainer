@@ -10,11 +10,12 @@
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173  (отладка движка: /#/debug)
-npm test           # юнит-тесты (vitest), в т.ч. смоук-тесты на реальных данных
+npm run dev        # http://localhost:5173  (отладка движка, только в dev: /#/debug)
+npm test           # юнит-тесты (vitest), в т.ч. проверки на реальных данных (нужны файлы public/data)
 npm run typecheck
 npm run lint
 npm run build      # статическая сборка в dist/
+npm run templates:sample -- --samples=5 --out=sample.txt   # случайные подстановки шаблонов для вычитки
 ```
 
 `npm run build` создаёт папку `dist/` — чисто статический сайт (base `./`, hash-роутинг, без бэкенда): её можно выложить на любой статический хостинг или подпуть (nginx, GitHub Pages, S3…). Локальный просмотр сборки: `npm run preview`.
@@ -37,23 +38,24 @@ npm run build      # статическая сборка в dist/
 src/
   domain/          чистый TS без React/DOM: типы, образцы (vzory.ts — единственный источник таблиц),
                    согласные, проверка ответа, правила-объяснения, дистракторы, вокализация предлогов,
-                   шаблоны предложений, Лейтнер/планировщик, лестница подсказок, генераторы заданий
-                   (generators/), оценка ответа (evaluate.ts), сессия-автомат (session.ts)
+                   шаблоны предложений, Лейтнер/планировщик, лестница подсказок, реестр упражнений
+                   (exercises.ts), генераторы заданий (generators/), оценка ответа (evaluate.ts),
+                   сессия-автомат (session.ts), освоение этапов (stages.ts)
     __fixtures__/  60 выверенных слов всех образцов + 23 шаблона для тестов
-  storage/         localStorage: версия схемы, миграции, отложенная запись, экспорт/импорт
-  data/loaders.ts  ленивая загрузка public/data/*.json (фолбэк на *.sample.json)
+  storage/         localStorage: одна версия хранилища, проверка формы, отложенная запись, экспорт/импорт
+  data/loaders.ts  ленивая загрузка public/data/nouns.json и templates.json
   app/             App (роуты), store (прогресс+настройки), useSession, useData
-  ui/              экраны, компоненты, справочник, статистика, настройки, стили
-  i18n/ru.ts       строки интерфейса
-public/data/       nouns.json (словарь), templates.json (шаблоны предложений), *.sample.json
-scripts/           сборка словаря из Викисловаря (scripts/data), валидатор шаблонов
+  ui/              экраны, экран задания (session/), компоненты, справочник, статистика, настройки, стили
+  i18n/ru/         строки интерфейса по разделам
+public/data/       nouns.json (словарь), templates.json (шаблоны предложений), LICENSE.md
+scripts/           сборка словаря из Викисловаря (scripts/data), templates-sample.ts
 design/            макеты дизайнера
 ```
 
 ## Данные
 
-- `public/data/nouns.json` — 8447 существительных со всеми падежными формами (ед. и мн. число), переводами, тегами, классами `sets` и уровнем `tier` (1 — ядро, 1100 слов); собраны скриптами `scripts/data/` из Викисловаря и вычитаны; схема — SPEC §5.2. Точечные правки (формы, переводы, `only`, понижение сомнительных слов) — `scripts/data/forms_fixes.json` + `python3 -I scripts/data/apply_fixes.py`; проверка: `python3 -I scripts/data/validate.py` (должно быть `ERRORS 0`).
-- `public/data/templates.json` — 502 шаблона предложений; проверка: `node scripts/validate-templates.mjs` (сэмпл подстановок для ручной вычитки: `--new=6 --seed=N --newout=файл`).
+- `public/data/nouns.json` — 8447 существительных со всеми падежными формами (ед. и мн. число), переводами, тегами, классами `sets` и уровнем `tier` (1 — ядро, 1100 слов); собраны скриптами `scripts/data/` из Викисловаря и вычитаны; схема — SPEC §5.1. Ручные правки (отбор слов, добавленные слова, правки форм и переводов) — `scripts/data/manual/{selection,words,patches}.json`; сборка: `python3 -I scripts/data/04_build.py`, проверка: `python3 -I scripts/data/validate.py` (должно быть `ERRORS 0`).
+- `public/data/templates.json` — 502 шаблона предложений; проверяются тестом на реальных данных (`src/domain/templates.realdata.test.ts`, входит в `npm test`); подстановки для ручной вычитки: `npm run templates:sample -- --samples=6 --seed=N --out=файл`.
 - Таблицы 14 образцов — `src/domain/vzory.ts` (SPEC §4).
 
 ### Источники и лицензии
@@ -62,7 +64,7 @@ design/            макеты дизайнера
 - Частотность слов — [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles 2018), данные CC BY-SA 4.0.
 - Русские переводы и теги подготовлены с помощью языковых моделей и вычитаны.
 
-**Сырые дампы (около 450 МБ) в репозитории не хранятся.** Готовый `nouns.json` пересобирать не нужно; для полной пересборки словаря дампы нужно скачать заново — команды и порядок скриптов в [`scripts/data/README.md`](scripts/data/README.md). Переводы закэшированы в `scripts/data/translations/`.
+Итоговая сборка воспроизводима из репозитория: `python3 -I scripts/data/04_build.py` детерминированно собирает `nouns.json` из `scripts/data/intermediate/candidates.jsonl.gz`, закэшированных переводов (`scripts/data/translations/`) и `scripts/data/manual/`. Сырые дампы (около 450 МБ) не хранятся; шаги 01–02 на свежих дампах kaikki.org могут дать несколько иной список слов. Подробности — [`scripts/data/README.md`](scripts/data/README.md).
 
 ## Известные ограничения
 

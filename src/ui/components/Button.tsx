@@ -3,9 +3,9 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router';
 import { Icon, type IconName } from './Icon';
 
-export type ButtonVariant = 'default' | 'primary' | 'ghost' | 'danger';
+type ButtonVariant = 'default' | 'primary' | 'ghost' | 'danger';
 
-export interface ButtonStyleProps {
+interface ButtonStyleProps {
   variant?: ButtonVariant;
   size?: 'md' | 'lg';
   block?: boolean;
@@ -15,7 +15,7 @@ export interface ButtonStyleProps {
   kbd?: string;
 }
 
-export function buttonClass({ variant = 'default', size = 'md', block }: ButtonStyleProps, extra?: string): string {
+function buttonClass({ variant = 'default', size = 'md', block }: ButtonStyleProps, extra?: string): string {
   return [
     'btn',
     variant !== 'default' ? `btn-${variant}` : '',

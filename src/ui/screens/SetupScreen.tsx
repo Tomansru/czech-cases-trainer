@@ -2,17 +2,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { CaseNo, Gender, Level, Vzor } from '../../domain/types';
-import type { StageId } from '../../domain/generators';
+import { stageChoices, stageHasAnswerMode, stageLevels, type ExerciseChoice, type StageId } from '../../domain/exercises';
 import { isE15Available } from '../../domain/generators';
 import { CASES, CASE_INFO, GENDERS, VZORY_BY_GENDER } from '../../domain/cases';
 import { LEVEL_NAMES } from '../../domain/hints';
-import { useAppStore } from '../../app/store';
 import { useAppSession } from '../../app/sessionContext';
 import { ru } from '../../i18n/ru';
 import { Button, Chip, Field, GenderDot, Kbd, Segmented, Switch } from '../components';
 import {
-  STAGE_EXERCISES, applyQuery, chosenVzory, formBlocked, hasAnswerMode, hasGrammarFilters, hasPatterns, hasTriggers,
-  hasVocab, loadForm, saveForm, stageLevels, toConfig, type SetupExercise, type SetupForm,
+  applyQuery, chosenVzory, formBlocked, hasGrammarFilters, hasPatterns, hasTriggers,
+  hasVocab, loadForm, saveForm, toConfig, type SetupForm,
 } from '../setup/setupModel';
 import { needsDict, needsTemplates, useStart } from '../setup/useStart';
 import type { EmptyReason } from '../../domain/session';
@@ -28,9 +27,8 @@ export default function SetupScreen() {
   const navigate = useNavigate();
   const valid = Number.isInteger(id) && id >= 0 && id <= 6;
   const stage = (valid ? id : 0) as StageId;
-  const { settings } = useAppStore();
   const [query] = useSearchParams();
-  const [form, setForm] = useState<SetupForm>(() => applyQuery(stage, loadForm(stage, settings), query));
+  const [form, setForm] = useState<SetupForm>(() => applyQuery(stage, loadForm(stage), query));
   const [engineEmpty, setEngineEmpty] = useState<EmptyReason | null>(null);
   const { dictState, tplState } = useAppSession();
   const start = useStart();
@@ -50,7 +48,7 @@ export default function SetupScreen() {
   const tplWait = needsTemplates(config) && tplState.status !== 'ready';
   const loadErr = (needsDict(config) && dictState.status === 'error') || (needsTemplates(config) && tplState.status === 'error');
   const e15 = dictState.status === 'ready' ? isE15Available(dictState.data) : true;
-  const exercises = STAGE_EXERCISES[stage].filter((e) => e !== 'E1.5' || e15);
+  const exercises = stageChoices(stage).filter((e) => e !== 'E1.5' || e15);
   const levels = stageLevels(stage);
   const disabled = blocked || dictWait || tplWait;
 
@@ -122,10 +120,10 @@ export default function SetupScreen() {
           </Field>
         )}
         <Field label={ru.setup.kind} labelFor="f-kind" hint={stage === 2 || stage === 3 ? ru.setup.mixHint23 : undefined}>
-          <select id="f-kind" className="select" value={form.exercise} onChange={(e) => set('exercise', e.target.value as SetupExercise)}>
+          <select id="f-kind" className="select" value={form.exercise} onChange={(e) => set('exercise', e.target.value as ExerciseChoice)}>
             {exercises.map((x) => (
               <option key={x} value={x}>
-                {x === 'auto' && stage === 6 ? ru.setup.kinds.E6 : ru.setup.kinds[x]}
+                {x === 'auto' && stage === 6 ? ru.exercises.E6 : ru.exercises[x]}
               </option>
             ))}
           </select>
@@ -160,7 +158,7 @@ export default function SetupScreen() {
             </Field>
           </>
         )}
-        {hasAnswerMode(stage) && (
+        {stageHasAnswerMode(stage) && (
           <Field label={ru.setup.mode} hint={ru.setup.modeHint}>
             <Segmented
               label={ru.setup.mode}

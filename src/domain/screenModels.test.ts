@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activityDays, coincidenceTags, hardTriggers, heatCell, isProgressEmpty, searchNouns, stageMastery, topConfusions } from './screenModels';
+import { activityDays, coincidenceTags, hardTriggers, heatCell, isProgressEmpty, searchNouns, topConfusions } from './screenModels';
 import { emptyProgress } from './progress';
 import { applyEvents } from './progress';
 import { PATTERNS } from './vzory';
@@ -7,7 +7,7 @@ import { indexNouns } from './dictionary';
 import type { AnswerEvent, Noun } from './types';
 
 const noun = (lemma: string, ru: string, rank: number): Noun => ({
-  id: lemma, lemma, ru, rank, gender: 'mi', vzor: 'hrad', tags: [], irregular: false,
+  id: lemma, lemma, ru, rank, tier: 1, gender: 'mi', vzor: 'hrad', tags: [], irregular: false,
   forms: { sg: PATTERNS.hrad.forms.sg, pl: PATTERNS.hrad.forms.pl },
 });
 const dict = indexNouns([noun('stůl', 'стол', 5), noun('stolek', 'столик', 50), noun('dům', 'дом', 2)]);
@@ -39,10 +39,9 @@ describe('stats helpers', () => {
   const ev = (over: Partial<AnswerEvent>): AnswerEvent => ({
     layer: 'apply', key: 'pán|3|sg', correct: true, hinted: false, diacriticSlip: false, mode: 'input', effectiveLevel: 3, rtMs: 3000, countsAsAnswer: true, ...over,
   });
-  it('empty progress is empty; stage mastery is zeros', () => {
+  it('empty progress is empty', () => {
     const p = emptyProgress('2026-01-01T00:00:00Z');
     expect(isProgressEmpty(p)).toBe(true);
-    expect(stageMastery(p)).toEqual([0, 0, 0, 0, 0, 0, 0]);
     expect(activityDays(p, 20000, 30)).toHaveLength(30);
   });
   it('reads heat cells, confusions and triggers', () => {

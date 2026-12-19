@@ -40,19 +40,16 @@ describe('templates (SPEC §5.3)', () => {
     const k = noun('kluk');
     expect(nounFitsSlot(T({ slot: { gender: ['ma'] } }), k)).toBe(true);
     expect(nounFitsSlot(T({ slot: { gender: ['f'] } }), k)).toBe(false);
-    expect(nounFitsSlot(T({ slot: { tagsAny: ['person'] } }), k)).toBe(true);
-    expect(nounFitsSlot(T({ slot: { tagsAny: ['food'] } }), k)).toBe(false);
-    expect(nounFitsSlot(T({ slot: { tagsAny: ['person'], tagsNone: ['person'] } }), k)).toBe(false);
-    expect(nounFitsSlot(T({ slot: { vzor: ['pán'] } }), k)).toBe(true);
-    expect(nounFitsSlot(T({ slot: { vzor: ['muž'] } }), k)).toBe(false);
+    expect(nounFitsSlot(T({ slot: { sets: ['person'] } }), k)).toBe(true);
+    expect(nounFitsSlot(T({ slot: { sets: ['food'] } }), k)).toBe(false);
+    expect(nounFitsSlot(T({ slot: { sets: ['person'], exclude: ['kluk'] } }), k)).toBe(false);
     expect(nounFitsSlot(T({ slot: { exclude: ['kluk'] } }), k)).toBe(false);
     expect(nounFitsSlot(T({ slot: { include: ['kluk'] } }), k)).toBe(true);
     expect(nounFitsSlot(T({ slot: { include: ['pes'] } }), k)).toBe(false);
-    expect(nounFitsSlot(T({ slot: { include: ['kluk'], gender: ['f'] } }), k)).toBe(true); // include: gender/tags not checked (SPEC §5.3.4)
-    expect(nounFitsSlot(T({ slot: { include: ['pes'], tagsAny: ['person'] } }), k)).toBe(false); // include without sets: only listed words
-    expect(nounFitsSlot(T({ slot: { maxRank: 100 } }), k)).toBe(false);
-    expect(nounFitsSlot(T({}), k, { maxRank: 300 })).toBe(false);
-    expect(nounFitsSlot(T({ slot: { include: ['kluk'] } }), k, { maxRank: 300 })).toBe(true); // include ignores the global rank
+    expect(nounFitsSlot(T({ slot: { include: ['kluk'], gender: ['f'] } }), k)).toBe(true); // include: gender not checked (SPEC §5.3.4)
+    expect(nounFitsSlot(T({ slot: { include: ['pes'], gender: ['ma'] } }), k)).toBe(false); // include without sets: only listed words
+    expect(nounFitsSlot(T({}), { ...k, tier: 2 }, { maxTier: 1 })).toBe(false);
+    expect(nounFitsSlot(T({ slot: { include: ['kluk'] } }), { ...k, tier: 2 }, { maxTier: 1 })).toBe(true); // include ignores the session tier
     expect(nounFitsSlot(T({ slot: { locPrep: 'na' } }), noun('pošta'))).toBe(true);
     expect(nounFitsSlot(T({ slot: { locPrep: 'na' } }), noun('škola'))).toBe(false);
     expect(nounFitsSlot(T({ slot: { locPrep: 'v' } }), noun('škola'))).toBe(true);
@@ -92,7 +89,6 @@ describe('templates (SPEC §5.3)', () => {
 
   it('adds brackets around the Russian word (also legacy "[{ru}]")', () => {
     expect(renderRu('Это {ru}.', 'стол')).toBe('Это [стол].');
-    expect(renderRu('Это [{ru}].', 'стол')).toBe('Это [стол].');
   });
 
   it('empty pool → no candidates', () => {

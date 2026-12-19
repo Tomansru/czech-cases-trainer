@@ -1,14 +1,15 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import type { Progress, Settings } from '../../domain/types';
 import { emptyProgress, resetStage, totalAnswers } from '../../domain/progress';
-import { buildExport, exportFileName, IMPORT_ERRORS, parseImport, type ImportResult } from '../../storage/exportImport';
+import { buildExport, exportFileName, parseImport, type ImportResult } from '../../storage/exportImport';
 import { useAppStore } from '../../app/store';
 import { ru } from '../../i18n/ru';
 import c from '../screens/common.module.css';
 import { cx } from '../screens/common';
 import { ConfirmDialog } from './ConfirmDialog';
-import { SE } from './texts';
 import s from './settings.module.css';
+
+const SE = ru.settings;
 
 type Pending =
   | { kind: 'import'; result: Extract<ImportResult, { ok: true }>; fileName: string }
@@ -52,9 +53,9 @@ export function DataSection() {
       setMsg({ kind: 'err', text: 'Не удалось прочитать файл.' });
       return;
     }
-    const r = parseImport(text, new Date().toISOString());
+    const r = parseImport(text);
     if (!r.ok) {
-      setMsg({ kind: 'err', text: IMPORT_ERRORS[r.error] });
+      setMsg({ kind: 'err', text: ru.importErrors[r.error] });
       return;
     }
     setApplySettings(true);

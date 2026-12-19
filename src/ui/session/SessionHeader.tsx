@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import type { Level, SupportKey } from '../../domain/types';
 import type { LevelChoice, SessionState } from '../../domain/session';
 import { LEVEL_SUPPORTS, getLevelState, levelRange } from '../../domain/hints';
-import { sessionProgress } from '../../domain/session';
+import { sessionProgress } from '../../domain/sessionSummary';
 import { ru } from '../../i18n/ru';
 import { IconButton, ProgressBar, Switch } from '../components';
 

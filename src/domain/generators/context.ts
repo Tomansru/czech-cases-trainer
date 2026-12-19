@@ -1,6 +1,6 @@
 /** Shared types and helpers for task generators. */
 import type {
-  CaseNo, CellRef, ExerciseId, Gender, Layer, Level, Noun, NumberKey, Progress, Settings, Supports, Task, Vzor,
+  CaseNo, CellRef, ExerciseId, Gender, Layer, Level, Noun, NumberKey, Progress, Supports, Task, Vzor,
 } from '../types';
 import type { Dictionary } from '../dictionary';
 import type { TemplateSet } from '../templates';
@@ -10,9 +10,9 @@ import { isInterestingCell } from '../rules';
 import { pickWord, type WordContext } from '../scheduler';
 import type { Rng } from '../rng';
 import { chance } from '../rng';
-import { fitsTier, maxTierFor, type VocabSize } from '../vocab';
+import { maxTierFor, type VocabSize } from '../vocab';
 
-export type StageId = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+import type { StageId } from '../exercises';
 
 export interface SessionConfig {
   stage: StageId | 'review';
@@ -27,11 +27,9 @@ export interface SessionConfig {
   answerMode?: 'auto' | 'input' | 'choice';
   /** 'auto' (default) = level from progress with auto-adjustment; a number fixes it */
   level?: 'auto' | Level;
-  /** tasks in the main part; 0 = unlimited (default: settings.sessionLength) */
+  /** tasks in the main part; 0 = unlimited */
   length?: number;
-  /** 0 = all words (default: settings.maxRank; ignored — treated as 0 — when `vocab` is set) */
-  maxRank?: number;
-  /** vocabulary size by `Noun.tier` (see vocab.ts); when set, the global settings.maxRank is not applied */
+  /** vocabulary size by `Noun.tier` (see vocab.ts) */
   vocab?: VocabSize;
   includeIrregular?: boolean;
   /** stages 5–6 */
@@ -51,6 +49,15 @@ export interface SessionConfig {
   errorsRound?: boolean;
   seed?: number;
 }
+
+/** Values used when a SessionConfig field is not set (also the initial values of the setup form). */
+export const SESSION_DEFAULTS = {
+  number: 'both',
+  answerMode: 'auto',
+  length: 20,
+  vocab: 'core',
+  includeIrregular: false,
+} as const satisfies Required<Pick<SessionConfig, 'number' | 'answerMode' | 'length' | 'vocab' | 'includeIrregular'>>;
 
 export interface HistoryEntry {
   seq: number;
@@ -85,7 +92,6 @@ export interface GenMemo {
 export interface GenContext {
   config: SessionConfig;
   progress: Progress;
-  settings: Settings;
   dict: Dictionary | null;
   templates: TemplateSet | null;
   today: number;
@@ -108,7 +114,7 @@ export interface GenResult {
 // ---------------------------------------------------------------- helpers
 
 export function cfgNumbers(ctx: GenContext): NumberKey[] {
-  return numbersFor(ctx.config.number ?? ctx.settings.numberMode);
+  return numbersFor(ctx.config.number ?? SESSION_DEFAULTS.number);
 }
 
 export function cfgCases(ctx: GenContext): CaseNo[] {
@@ -132,30 +138,25 @@ export function vzorGender(v: Vzor): Gender {
   return VZOR_GENDER[v];
 }
 
-export function cfgMaxRank(ctx: GenContext): number {
-  return ctx.config.maxRank ?? (ctx.config.vocab ? 0 : ctx.settings.maxRank);
-}
-
 /** Highest allowed vocabulary tier (0 = no limit). */
 export function cfgMaxTier(ctx: GenContext): number {
-  return maxTierFor(ctx.config.vocab);
+  return maxTierFor(ctx.config.vocab ?? SESSION_DEFAULTS.vocab);
 }
 
-/** Apply the rank and tier limits; if nothing is left, the limits are relaxed (DECISIONS §15). */
-export function limitVocab<T extends Pick<Noun, 'rank' | 'tier'>>(ctx: GenContext, pool: T[]): T[] {
-  const maxRank = cfgMaxRank(ctx);
+/** Apply the vocabulary (tier) limit; if nothing is left, the limit is relaxed (docs/DECISIONS.md). */
+export function limitVocab<T extends Pick<Noun, 'tier'>>(ctx: GenContext, pool: T[]): T[] {
   const maxTier = cfgMaxTier(ctx);
-  if (!maxRank && !maxTier) return pool;
-  const limited = pool.filter((w) => (!maxRank || w.rank <= maxRank) && fitsTier(w, maxTier));
+  if (!maxTier) return pool;
+  const limited = pool.filter((w) => w.tier <= maxTier);
   return limited.length ? limited : pool;
 }
 
 export function cfgIncludeIrregular(ctx: GenContext): boolean {
-  return ctx.config.includeIrregular ?? ctx.settings.includeIrregular;
+  return ctx.config.includeIrregular ?? SESSION_DEFAULTS.includeIrregular;
 }
 
-export function cfgAnswerMode(ctx: GenContext): 'auto' | 'input' | 'choice' {
-  return ctx.config.answerMode ?? ctx.settings.answerMode;
+function cfgAnswerMode(ctx: GenContext): 'auto' | 'input' | 'choice' {
+  return ctx.config.answerMode ?? SESSION_DEFAULTS.answerMode;
 }
 
 export function cellAllowed(ctx: GenContext, cell: CellRef): boolean {
@@ -192,7 +193,7 @@ export function recentUnits(ctx: GenContext): string[] {
   return ctx.history.map((h) => h.unit ?? '');
 }
 
-export function usedWords(ctx: GenContext): Set<string> {
+function usedWords(ctx: GenContext): Set<string> {
   return new Set(ctx.history.map((h) => h.wordId).filter((x): x is string => !!x));
 }
 
@@ -211,7 +212,7 @@ export interface WordPoolOptions {
  * Words of a vzor usable for a cell: non-empty cell, irregular filter, rank filter
  * (relaxed if the pool would be empty), wordIds filter.
  */
-export function wordPool(ctx: GenContext, vzor: Vzor, c: CaseNo, n: NumberKey): Noun[] {
+function wordPool(ctx: GenContext, vzor: Vzor, c: CaseNo, n: NumberKey): Noun[] {
   if (!ctx.dict) return [];
   const irr = cfgIncludeIrregular(ctx);
   const ids = ctx.config.wordIds && ctx.config.wordIds.length ? new Set(ctx.config.wordIds) : null;

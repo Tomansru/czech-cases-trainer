@@ -24,7 +24,7 @@ function highlightLast(lemma: string): [number, number] {
   return [lemma.length - len, lemma.length];
 }
 
-export function genE11(ctx: GenContext, rng: Rng): GenResult {
+function genE11(ctx: GenContext, rng: Rng): GenResult {
   const last = ctx.history[ctx.history.length - 1]?.letter;
   const pool = ALL_CONSONANTS.filter((l) => l !== last);
   const letter = weightedPick(rng, pool, (l) => {
@@ -35,7 +35,6 @@ export function genE11(ctx: GenContext, rng: Rng): GenResult {
   const type = consonantType(letter)!;
   const task: ClassifyTask = {
     kind: 'classify', seq: ctx.seq, exercise: 'E1.1', origin: ctx.origin,
-    prompt: 'Какая это согласная?',
     subject: { text: letter },
     options: TYPE_OPTIONS, correct: [type],
     explain: CONSONANT_MNEMONIC[type],
@@ -48,7 +47,7 @@ function usable(n: Noun): boolean {
   return !n.irregular && n.only !== 'pl';
 }
 
-export function genE12(ctx: GenContext, rng: Rng): GenResult | null {
+function genE12(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
   let pool = ctx.dict.nouns.filter((n) => usable(n) && n.rank <= 1500 && finalConsonant(n.lemma));
   if (pool.length === 0) pool = ctx.dict.nouns.filter((n) => usable(n) && finalConsonant(n.lemma));
@@ -64,7 +63,6 @@ export function genE12(ctx: GenContext, rng: Rng): GenResult | null {
   const letter = finalConsonant(noun.lemma)!;
   const task: ClassifyTask = {
     kind: 'classify', seq: ctx.seq, exercise: 'E1.2', origin: ctx.origin,
-    prompt: 'На какую согласную кончается слово?',
     subject: { text: noun.lemma, highlight: highlightLast(noun.lemma) },
     options: TYPE_OPTIONS, correct: [t],
     explain: `${noun.lemma}: ${letter} — ${CONSONANT_LABEL[t]}. ${CONSONANT_MNEMONIC[t]}`,
@@ -77,7 +75,6 @@ function vzorTask(ctx: GenContext, exercise: ExerciseId, noun: Noun, options: Vz
   const gen = noun.forms.sg[1]?.[0];
   return {
     kind: 'classify', seq: ctx.seq, exercise, origin: ctx.origin,
-    prompt: `По какому образцу склоняется слово?`,
     subject: { text: noun.lemma, highlight: highlightLast(noun.lemma) },
     badges: [GENDER_LABEL[noun.gender]],
     options: options.map((v) => ({ id: v, label: v })),
@@ -97,7 +94,7 @@ function rankLimited(ctx: GenContext, pool: Noun[]): Noun[] {
   return limitVocab(ctx, pool);
 }
 
-export function genE13(ctx: GenContext, rng: Rng): GenResult | null {
+function genE13(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
   const dict = ctx.dict;
   const pairs = VZOR_PAIRS.filter((p) => p.pair.every((v) => dict.byVzor[v].some((n) => usable(n) && finalConsonant(n.lemma))));
@@ -109,7 +106,7 @@ export function genE13(ctx: GenContext, rng: Rng): GenResult | null {
   return { task: vzorTask(ctx, 'E1.3', noun, pair, `E1.3:${pair.join('-')}`) };
 }
 
-export function genE14(ctx: GenContext, rng: Rng): GenResult | null {
+function genE14(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
   const dict = ctx.dict;
   const genders = (['ma', 'mi', 'f', 'n'] as Gender[]).filter((g) => VZORY_BY_GENDER[g].some((v) => dict.byVzor[v].some(usable)));
@@ -125,7 +122,7 @@ export function genE14(ctx: GenContext, rng: Rng): GenResult | null {
 const trapCache = new WeakMap<Dictionary, { traps: Noun[]; ordinary: Noun[] }>();
 
 /** E1.5 pools, computed once per dictionary (a full scan per task was O(tasks × words)). */
-export function trapPools(dict: Dictionary): { traps: Noun[]; ordinary: Noun[] } {
+function trapPools(dict: Dictionary): { traps: Noun[]; ordinary: Noun[] } {
   let r = trapCache.get(dict);
   if (!r) {
     r = computeTrapPools(dict);
@@ -147,7 +144,7 @@ export function isE15Available(dict: Dictionary | null, minTraps = 20): boolean 
   return !!dict && trapPools(dict).traps.length >= minTraps;
 }
 
-export function genE15(ctx: GenContext, rng: Rng): GenResult | null {
+function genE15(ctx: GenContext, rng: Rng): GenResult | null {
   if (!ctx.dict) return null;
   const min = ctx.config.minTraps ?? 20;
   const { traps, ordinary } = trapPools(ctx.dict);

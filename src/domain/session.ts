@@ -5,34 +5,26 @@
  *   s = answer(s, input, deps, { rtMs, nowIso });        // → 'feedback' (or next step of a multi-step task)
  *   s = hint(s);                                          // reveal next support / give up
  *   s = next(s, deps);                                    // → next 'question' or 'done'
- *   summary(s);
+ *   summary(s);                                          // sessionSummary.ts
  *
  * All functions return a NEW state; the state is plain JSON (can be saved to localStorage).
  * `state.progress` is the updated progress — persist it after every answer.
  */
-import type {
-  AnswerEvent, AnswerInput, Box, CellRef, Layer, Level, Progress, Settings, SupportKey, Supports, Task, Vzor,
-} from './types';
+import type { AnswerInput, Box, CellRef, Layer, Level, Progress, Settings, SupportKey, Supports, Task, Vzor } from './types';
 import type { Dictionary } from './dictionary';
 import type { TemplateSet } from './templates';
 import { mulberry32 } from './rng';
-import { applyEvents } from './progress';
-import { advancePortions } from './portions';
+import { clampLevel, getLevelState, revealNext, supportsFor, type LevelChange } from './hints';
+import { newUnitLimit } from './scheduler';
+import { unitKey } from './cases';
 import {
-  clampLevel, effectiveLevel, getLevelState, recordLevelResult, revealNext, supportsFor, type LevelChange,
-} from './hints';
-import { newUnitLimit, repeatOffset } from './scheduler';
-import { parseUnitKey, unitKey } from './cases';
-import { MASTERED_BOX } from './srs';
-import {
-  buildReviewQueue, generateTask, sentenceLevelFields, type ForcedSpec, type GenContext, type GenMemo, type HistoryEntry, type SessionConfig,
+  buildReviewQueue, generateTask, sentenceLevelFields, SESSION_DEFAULTS, type ForcedSpec, type GenContext, type GenMemo, type HistoryEntry, type SessionConfig,
 } from './generators';
-import {
-  describeTask, evalCaseStep, evalClassify, evalForm, evalReverse, evalSentence, evalTable, evalVzorStep, expectedText,
-  type EvalContext, type EvalResult, type Feedback, type StepResult,
-} from './evaluate';
+import { evalCaseStep, evalVzorStep, type Feedback, type StepResult } from './evaluate';
+import { evalCtx, finishTask } from './sessionFinish';
 
 export type { SessionConfig } from './generators';
+export { SESSION_DEFAULTS } from './generators';
 export type { Feedback, StepResult } from './evaluate';
 
 export interface SessionDeps {
@@ -50,7 +42,7 @@ export interface AnswerMeta {
   nowIso: string;
 }
 
-export type SessionPhase = 'question' | 'feedback' | 'done';
+type SessionPhase = 'question' | 'feedback' | 'done';
 export type EmptyReason = 'noDictionary' | 'noTemplates' | 'noTasks' | 'nothingDue';
 
 export interface TaskRecord {
@@ -108,7 +100,7 @@ export interface SessionState {
 // ---------------------------------------------------------------- creation
 
 export function createSession(config: SessionConfig, progress: Progress, deps: SessionDeps, seed = config.seed ?? 1): SessionState {
-  const length = config.length ?? deps.settings.sessionLength;
+  const length = config.length ?? SESSION_DEFAULTS.length;
   let s: SessionState = {
     config,
     rngState: seed >>> 0,
@@ -156,7 +148,6 @@ function genCtx(s: SessionState, deps: SessionDeps, origin: Task['origin'], forc
   return {
     config: s.config,
     progress: s.progress,
-    settings: deps.settings,
     dict: deps.dict,
     templates: deps.templates,
     today: deps.today,
@@ -373,223 +364,3 @@ export function answer(s: SessionState, input: AnswerInput, deps: SessionDeps, m
   }
   return finishTask(s, deps, meta, input, false);
 }
-
-function evalCtx(s: SessionState, deps: SessionDeps, meta: AnswerMeta, gaveUp: boolean): EvalContext {
-  return {
-    settings: deps.settings,
-    dict: deps.dict,
-    rtMs: meta.rtMs,
-    hinted: s.revealed.length > 0 || gaveUp,
-    gaveUp,
-    effectiveLevel: s.supports ? effectiveLevel(s.supports) : 1,
-  };
-}
-
-function mainUnit(task: Task): { layer: 'pattern' | 'apply'; key: string; cell: CellRef } | null {
-  if (task.kind === 'form') return { layer: task.layer, key: unitKey(task.cell.vzor, task.cell.case, task.cell.number), cell: task.cell };
-  if (task.kind === 'sentence' && task.steps.includes('form'))
-    return { layer: 'apply', key: unitKey(task.cell.vzor, task.cell.case, task.cell.number), cell: task.cell };
-  if (task.kind === 'reverse')
-    return { layer: task.layer, key: unitKey(task.source.vzor, task.source.case, task.source.number), cell: task.source };
-  return null;
-}
-
-function retrySpec(task: Task): ForcedSpec {
-  if (task.kind === 'form') return { kind: 'cell', layer: task.layer, exercise: task.exercise, cell: task.cell, wordId: task.lexeme.id };
-  if (task.kind === 'sentence' && task.mode !== 'caseOnly')
-    return { kind: 'cell', layer: 'apply', exercise: task.exercise, cell: task.cell, wordId: task.lexeme.id, sentence: true };
-  return { kind: 'clone', task };
-}
-
-function finishTask(
-  s: SessionState,
-  deps: SessionDeps,
-  meta: AnswerMeta,
-  input: AnswerInput | null,
-  gaveUp: boolean,
-): SessionState {
-  const task = s.task!;
-  const ctx = evalCtx(s, deps, meta, gaveUp);
-  let res: EvalResult | null = null;
-  switch (task.kind) {
-    case 'classify':
-      if (gaveUp || !input) return s;
-      res = evalClassify(task, input, ctx);
-      break;
-    case 'form':
-      res = evalForm(task, input ?? { kind: 'text', value: '' }, ctx);
-      break;
-    case 'table':
-      if (!input) return s;
-      res = evalTable(task, input, ctx);
-      break;
-    case 'reverse':
-      if (!input) return s;
-      res = evalReverse(task, input, ctx);
-      break;
-    case 'sentence': {
-      const formInput = task.steps[s.stepIndex] === 'form' ? input : null;
-      let steps = s.stepResults;
-      if (gaveUp) {
-        // remaining choice steps count as wrong
-        steps = [...steps];
-        for (let i = s.stepIndex; i < task.steps.length; i++) {
-          const st = task.steps[i];
-          if (st === 'vzor') steps.push({ step: 'vzor', correct: false, chosen: '', expected: task.lexeme.vzor, explain: '' });
-          if (st === 'case') steps.push({ step: 'case', correct: false, chosen: '', expected: String(task.cell.case), explain: task.why });
-        }
-      } else if (task.steps[s.stepIndex] === 'case' && input?.kind === 'case') {
-        steps = [...steps, evalCaseStep(task, input)];
-      }
-      res = evalSentence(task, steps, formInput ?? (gaveUp ? { kind: 'text', value: '' } : null), ctx);
-      break;
-    }
-  }
-  if (!res) return s; // empty input: nothing happens
-
-  // ---- progress
-  const touched = { ...s.boxesBefore };
-  for (const e of res.events) {
-    if (e.layer === 'simple') continue;
-    const k = `${e.layer}#${e.key}`;
-    if (!(k in touched)) touched[k] = s.progress.units[e.layer][e.key]?.box ?? 0;
-  }
-  let progress = applyEvents(s.progress, res.events, deps.today, meta.nowIso);
-  for (const e of res.events) {
-    if (e.layer === 'pattern') progress = advancePortions(progress, parseUnitKey(e.key).vzor);
-  }
-
-  // ---- hint-level window
-  let banner: LevelChange | null = null;
-  const levelChanges = [...s.levelChanges];
-  const scope = 'scope' in task ? task.scope : null;
-  const autoLevel = s.config.level === undefined || s.config.level === 'auto';
-  if (scope && (task.kind === 'form' || task.kind === 'sentence') && autoLevel) {
-    const st = getLevelState(scope, progress);
-    const { state, change } = recordLevelResult(st, scope, res.feedback.correct);
-    progress = { ...progress, levels: { ...progress.levels, [scope]: state } };
-    if (change) {
-      banner = change;
-      levelChanges.push(change);
-    }
-  }
-
-  // ---- in-session repeat (box 1, due today) and errors round
-  let repeats = s.repeats;
-  let errorQueue = s.errorQueue;
-  const mu = mainUnit(task);
-  if (mu && task.origin !== 'errors' && task.kind !== 'reverse') {
-    const u = progress.units[mu.layer][mu.key];
-    const pending = repeats.some((r) => r.unit === `${mu.layer}#${mu.key}`);
-    if (u && u.due <= deps.today && !pending) {
-      const r = mulberry32(s.rngState);
-      const at = s.seq + repeatOffset(r.next) - 1;
-      s = { ...s, rngState: r.getState() };
-      repeats = [...repeats, { at, unit: `${mu.layer}#${mu.key}`, spec: retrySpec(task) }];
-    }
-  }
-  if (!res.feedback.correct && task.origin !== 'errors') errorQueue = [...errorQueue, retrySpec(task)];
-
-  const ok = res.feedback.status !== 'wrong' && !res.feedback.hinted;
-  const streak = ok ? s.streak + 1 : 0;
-  const record: TaskRecord = {
-    seq: task.seq,
-    exercise: task.exercise,
-    origin: task.origin,
-    correct: res.feedback.correct,
-    status: res.feedback.status,
-    prompt: describeTask(task),
-    yourAnswer: res.yourAnswer,
-    expected: expectedText(task),
-    rtMs: meta.rtMs,
-    ...(mu ? { cell: mu.cell, layer: mu.layer } : {}),
-  };
-  const history = s.history.slice();
-  if (history.length) history[history.length - 1] = { ...history[history.length - 1], correct: res.feedback.correct };
-  return {
-    ...s,
-    phase: 'feedback',
-    feedback: res.feedback,
-    stepFeedback: null,
-    stepResults: res.feedback.steps ?? s.stepResults,
-    progress,
-    boxesBefore: touched,
-    banner,
-    levelChanges,
-    repeats,
-    errorQueue,
-    history,
-    streak,
-    bestStreak: Math.max(s.bestStreak, streak),
-    mainAnswered: s.mainAnswered + (task.origin === 'errors' ? 0 : 1),
-    records: [...s.records, record],
-  };
-}
-
-// ---------------------------------------------------------------- summary
-
-export interface SessionSummary {
-  answered: number;
-  correct: number;
-  accuracy: number;
-  durationMs: number;
-  bestStreak: number;
-  advanced: number;
-  regressed: number;
-  newlyMastered: number;
-  levelChanges: LevelChange[];
-  mistakes: TaskRecord[];
-  /** up to 3 cells with the most errors in this session */
-  weakCells: { cell: CellRef; layer: Layer; errors: number }[];
-  /** errors left untrained (session finished before/without the errors round) */
-  pendingErrors: number;
-}
-
-export function summary(s: SessionState): SessionSummary {
-  const answered = s.records.length;
-  const correct = s.records.filter((r) => r.correct).length;
-  let advanced = 0;
-  let regressed = 0;
-  let newlyMastered = 0;
-  for (const [k, before] of Object.entries(s.boxesBefore)) {
-    const [layer, key] = k.split('#') as [Layer, string];
-    const after = s.progress.units[layer][key]?.box ?? 0;
-    if (after > before) advanced++;
-    if (after < before) regressed++;
-    if (before < MASTERED_BOX && after >= MASTERED_BOX) newlyMastered++;
-  }
-  const errCount = new Map<string, { cell: CellRef; layer: Layer; errors: number }>();
-  for (const r of s.records) {
-    if (r.correct || !r.cell || !r.layer) continue;
-    const k = `${r.layer}#${unitKey(r.cell.vzor, r.cell.case, r.cell.number)}`;
-    const e = errCount.get(k) ?? { cell: r.cell, layer: r.layer, errors: 0 };
-    e.errors++;
-    errCount.set(k, e);
-  }
-  return {
-    answered,
-    correct,
-    accuracy: answered ? correct / answered : 0,
-    durationMs: s.records.reduce((t, r) => t + r.rtMs, 0),
-    bestStreak: s.bestStreak,
-    advanced,
-    regressed,
-    newlyMastered,
-    levelChanges: s.levelChanges,
-    mistakes: s.records.filter((r) => !r.correct),
-    weakCells: [...errCount.values()].sort((a, b) => b.errors - a.errors).slice(0, 3),
-    pendingErrors: s.phase === 'done' && s.part === 'main' ? s.errorQueue.length : 0,
-  };
-}
-
-/** Progress of the session bar: answered / total (total = 0 for unlimited); in the errors round — progress over the errors. */
-export function sessionProgress(s: SessionState): { done: number; total: number; part: 'main' | 'errors' } {
-  if (s.part === 'errors') {
-    const done = s.records.filter((r) => r.origin === 'errors').length;
-    const current = s.phase === 'question' && s.task?.origin === 'errors' ? 1 : 0;
-    return { done, total: done + s.errorQueue.length + current, part: 'errors' };
-  }
-  return { done: s.mainAnswered, total: s.length, part: s.part };
-}
-
-export type { AnswerEvent };

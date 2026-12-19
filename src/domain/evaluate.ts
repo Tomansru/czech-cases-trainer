@@ -15,9 +15,9 @@ import { triggerLabel } from './templates';
 import { pairStatKey } from './data/stage0';
 import type { Dictionary } from './dictionary';
 
-export type Status = 'correct' | 'diacritics' | 'wrong';
+type Status = 'correct' | 'diacritics' | 'wrong';
 
-export interface FormFeedback {
+interface FormFeedback {
   verdict: Verdict;
   status: Status;
   input: string;
@@ -42,7 +42,7 @@ export interface StepResult {
   explain: string;
 }
 
-export interface ChainLink {
+interface ChainLink {
   label: string;
   value: string;
   correct: boolean | null;
@@ -86,7 +86,7 @@ export interface EvalContext {
   effectiveLevel: Level;
 }
 
-export function paradigmOf(lexeme: { id: string; vzor: Vzor }, dict: Dictionary | null): Paradigm {
+function paradigmOf(lexeme: { id: string; vzor: Vzor }, dict: Dictionary | null): Paradigm {
   if (lexeme.id.startsWith('vzor:')) return patternParadigm(lexeme.vzor);
   const n: Noun | undefined = dict?.byId.get(lexeme.id);
   if (!n) return patternParadigm(lexeme.vzor);
@@ -99,7 +99,7 @@ function statusOf(v: Verdict, forgive: boolean): Status {
   return 'wrong';
 }
 
-export function formFeedback(
+function formFeedback(
   p: Paradigm,
   c: FormTask['cell'],
   answers: string[],
@@ -142,7 +142,7 @@ export function formFeedback(
   return fb;
 }
 
-export function describeCell(c: CaseNumber): string {
+function describeCell(c: CaseNumber): string {
   return `${c.case}. pád ${NUMBER_LABEL[c.number]} ч.`;
 }
 
@@ -421,11 +421,11 @@ export function evalSentence(
   };
 }
 
-/** Short text describing a task, for the mistakes list. */
+/** Short text describing a task, for the mistakes list (a classify task: its subject; the UI adds the question). */
 export function describeTask(task: import('./types').Task): string {
   switch (task.kind) {
     case 'classify':
-      return task.subject ? `${task.subject.text} — ${task.prompt}` : task.prompt;
+      return task.subject?.text ?? '';
     case 'form':
       return `${task.lexeme.lemma} · ${task.cell.case}. pád · ${NUMBER_LABEL[task.cell.number]}`;
     case 'table':

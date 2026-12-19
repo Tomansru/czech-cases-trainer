@@ -8,7 +8,7 @@ import { CASE_PAIRS, pairStatKey, sameAsRussian } from '../data/stage0';
 import { evalClassify } from '../evaluate';
 
 const ctx = (p: Progress): GenContext => ({
-  config: { stage: 0 }, progress: p, settings: settings(), dict: null, templates: null,
+  config: { stage: 0 }, progress: p, dict: null, templates: null,
   today: 0, history: [], seq: 1, memo: {}, newUsed: 0, newLimit: 0, origin: 'main',
 });
 

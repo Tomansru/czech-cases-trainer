@@ -4,7 +4,7 @@ import type { Progress, Settings } from '../domain/types';
 import { dayIndexFromDate } from '../domain/dates';
 import {
   browserStorage, createProgressSaver, loadProgress, loadSettings, saveSettings, STORAGE_KEYS, type LoadStatus,
-} from '../storage/progress';
+} from '../storage/storage';
 
 interface AppStore {
   progress: Progress;
@@ -26,7 +26,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [settings, setSettingsState] = useState<Settings>(() => loadSettings(kv));
   const [writeFailed, setWriteFailed] = useState(false);
   const [today, setToday] = useState(() => dayIndexFromDate(new Date()));
-  const saver = useRef(createProgressSaver(kv, { readOnly: initial.readOnly, onError: () => setWriteFailed(true) }));
+  const saver = useRef(createProgressSaver(kv, { onError: () => setWriteFailed(true) }));
 
   const setProgress = useCallback((p: Progress) => {
     setProgressState(p);

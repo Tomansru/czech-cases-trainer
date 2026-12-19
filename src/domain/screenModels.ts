@@ -4,8 +4,8 @@ import type { CaseNo, Forms, Layer, Noun, NumberKey, Progress, UnitState, Vzor }
 import { CASES, NUMBERS, VZORY, unitKey } from './cases';
 import { dayKey } from './dates';
 import { stripDiacritics } from './normalize';
-import { isMastered, MASTERED_BOX } from './srs';
-import { simpleMastered, vzorUnitKeys } from './mastery';
+import { isMastered } from './srs';
+import { vzorUnitKeys } from './mastery';
 
 // ---------------------------------------------------------------- reference
 
@@ -196,42 +196,6 @@ export function averageAnswerMs(p: Progress): number {
 export function isProgressEmpty(p: Progress): boolean {
   const anyUnit = (['pattern', 'apply', 'recog', 'vzorPick'] as Layer[]).some((l) => Object.keys(p.units[l]).length > 0);
   return !anyUnit && Object.keys(p.simple).length === 0 && Object.keys(p.days).length === 0;
-}
-
-const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
-
-/** Partial credit for stage 0/1 simple exercises: correct among the last 20, capped at 18 → 1. */
-function simpleShare(p: Progress, keys: string[]): number {
-  return mean(
-    keys.map((k) => {
-      if (simpleMastered(p, k)) return 1;
-      const s = p.simple[k];
-      return s ? Math.min(1, s.recent.filter(Boolean).length / 18) : 0;
-    }),
-  );
-}
-
-const share = (p: Progress, layer: Layer, keys: string[], min: number) =>
-  keys.length ? keys.filter((k) => (p.units[layer][k]?.box ?? 0) >= min).length / keys.length : 0;
-
-/**
- * Mastery (0..1) of each of the 7 stages.
- * 0, 1: simple exercises (≥ 18 of the last 20); 2: pattern cells box ≥ 4; 3: word (apply) cells box ≥ 4;
- * 4: apply cells in box 5; 5: recognition cells (14) box ≥ 4; 6: recognition cells box 5.
- */
-export function stageMastery(p: Progress): number[] {
-  const allVzorKeys = VZORY.flatMap(vzorUnitKeys);
-  const recogKeys = CASES.flatMap((c) => NUMBERS.map((n) => `${c}|${n}`));
-  const pairs = ['hrad-stroj', 'pán-muž', 'píseň-kost'].map((x) => `E1.3:${x}`);
-  return [
-    simpleShare(p, ['E0.1', 'E0.2']),
-    simpleShare(p, ['E1.1', 'E1.2', ...pairs, 'E1.4']),
-    share(p, 'pattern', allVzorKeys, MASTERED_BOX),
-    share(p, 'apply', allVzorKeys, MASTERED_BOX),
-    share(p, 'apply', allVzorKeys, 5),
-    share(p, 'recog', recogKeys, MASTERED_BOX),
-    share(p, 'recog', recogKeys, 5),
-  ];
 }
 
 /** Share of the 196 cells of a layer mastered (box ≥ 4). */

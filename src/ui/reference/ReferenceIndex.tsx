@@ -6,8 +6,10 @@ import { useAppStore } from '../../app/store';
 import c from '../screens/common.module.css';
 import { GENDER_DOT, GENDER_VAR, cx } from '../screens/common';
 import { WordSearch } from './WordSearch';
-import { ALTERNATIONS, CHOOSE_ROWS, CHOOSE_TIPS, CONSONANTS, GENDER_GROUPS, REF_TEXT as T, VZOR_NOTE } from './texts';
+import { ru } from '../../i18n/ru';
 import s from './reference.module.css';
+
+const T = ru.reference;
 
 const pct = (x: number) => Math.round(x * 100);
 
@@ -18,7 +20,7 @@ export function ReferenceIndex() {
       <div className={c.pageTitle}><h1>{T.title}</h1></div>
       <WordSearch />
 
-      {GENDER_GROUPS.map((g) => (
+      {T.genderGroups.map((g) => (
         <section key={g.gender} aria-labelledby={`g-${g.gender}`}>
           <h2 className={c.sectionTitle} id={`g-${g.gender}`}>
             <span className={c.row}>
@@ -38,7 +40,7 @@ export function ReferenceIndex() {
                     to={`/reference/${encodeURIComponent(v)}`}
                   >
                     <b lang="cs">{v}</b>
-                    <small>{VZOR_NOTE[v]}</small>
+                    <small>{T.vzorNote[v]}</small>
                     <span className={c.bar} role="img" aria-label={`Освоено: таблица ${pat} %, слова ${app} %`}>
                       <span style={{ width: `${Math.max(pat, app)}%` }} />
                     </span>
@@ -65,13 +67,13 @@ export function ReferenceIndex() {
 
       <h2 className={c.sectionTitle}>{T.chooseTitle}</h2>
       <section className={cx(c.card, c.stackSm)}>
-        <ul className={s.notes}>{CHOOSE_TIPS.map((t) => <li key={t}>{t}</li>)}</ul>
+        <ul className={s.notes}>{T.chooseTips.map((t) => <li key={t}>{t}</li>)}</ul>
         <div className={s.tableWrap}>
           <table className={s.plain}>
             <caption className={c.srOnly}>Выбор образца по роду и концовке</caption>
             <thead><tr><th scope="col">Род</th><th scope="col">Концовка</th><th scope="col">Образец</th><th scope="col">Примеры</th></tr></thead>
             <tbody>
-              {CHOOSE_ROWS.map(([g, end, v, ex]) => (
+              {T.chooseRows.map(([g, end, v, ex]) => (
                 <tr key={v}>
                   <td>{g}</td>
                   <td>{end}</td>
@@ -87,7 +89,7 @@ export function ReferenceIndex() {
       <h2 className={c.sectionTitle}>{T.consTitle}</h2>
       <section className={c.card}>
         <ul className={c.list}>
-          {CONSONANTS.map(([name, letters, mn]) => (
+          {T.consonantRows.map(([name, letters, mn]) => (
             <li key={name}><b>{name}</b><span lang="cs">{letters}</span><span className={cx(c.small, c.muted)}>{mn}</span></li>
           ))}
         </ul>
@@ -95,7 +97,7 @@ export function ReferenceIndex() {
 
       <h2 className={c.sectionTitle}>{T.alterTitle}</h2>
       <ul className={cx(c.card, s.sheets)}>
-        {ALTERNATIONS.map(([t, ex]) => (
+        {T.alternations.map(([t, ex]) => (
           <li key={t}>
             <details>
               <summary>{t}</summary>

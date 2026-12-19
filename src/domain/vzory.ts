@@ -8,7 +8,7 @@
  * Notation in the compact strings below: cells separated by spaces (Nom Gen Dat Acc Voc Loc Ins),
  * variants inside a cell separated by "/", the first variant is the main one. In ending strings "-" = zero ending.
  */
-import type { CaseForms, Forms, Gender, NumberKey, Vzor } from './types';
+import type { CaseForms, Forms, Gender, Vzor } from './types';
 import { VZORY } from './cases';
 
 export interface Pattern {
@@ -285,11 +285,4 @@ export const PATTERNS: Record<Vzor, Pattern> = Object.fromEntries(
   }),
 ) as Record<Vzor, Pattern>;
 
-export function getPattern(v: Vzor): Pattern {
-  return PATTERNS[v];
-}
 
-/** Main ending of the pattern for a cell ("" = zero). */
-export function patternEnding(v: Vzor, c: number, n: NumberKey): string {
-  return PATTERNS[v].endings[n][c - 1][0];
-}

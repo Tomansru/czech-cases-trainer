@@ -18,7 +18,7 @@ import {
 
 // ---------------------------------------------------------------- shared
 
-export function scopeFor(ctx: GenContext, layer: 'pattern' | 'apply', vzor: Vzor): string {
+function scopeFor(ctx: GenContext, layer: 'pattern' | 'apply', vzor: Vzor): string {
   if (layer === 'pattern') return `m2:${vzor}`;
   if (ctx.config.stage === 4) {
     const g = ctx.config.genders;
@@ -103,7 +103,7 @@ function tableTask(ctx: GenContext, p: Paradigm, layer: 'pattern' | 'apply', cel
 
 // ---------------------------------------------------------------- stage 2 (pattern layer)
 
-export function stage2Keys(ctx: GenContext): string[] {
+function stage2Keys(ctx: GenContext): string[] {
   const numbers = cfgNumbers(ctx);
   const cases = cfgCases(ctx);
   const usePortions = ctx.config.usePortions ?? true;
@@ -147,7 +147,7 @@ export function generateStage2(ctx: GenContext, rng: Rng, exercise: ExerciseId |
 // ---------------------------------------------------------------- stages 3–4 (apply layer)
 
 /** Stage-4 interleaving constraints on candidate unit keys (SPEC §7.4). */
-export function stage4Filter(ctx: GenContext, keys: string[]): string[] {
+function stage4Filter(ctx: GenContext, keys: string[]): string[] {
   const hist = ctx.history.filter((h) => h.vzor && h.case);
   const last = hist[hist.length - 1];
   const prev = hist[hist.length - 2];

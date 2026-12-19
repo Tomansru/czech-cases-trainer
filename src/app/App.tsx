@@ -12,7 +12,8 @@ import SessionScreen from '../ui/screens/SessionScreen';
 import SummaryScreen from '../ui/screens/SummaryScreen';
 import './App.css';
 
-const DebugScreen = lazy(() => import('../ui/screens/DebugScreen'));
+/** Engine driver for development; `import.meta.env.DEV` is false in the production build, so the chunk is dropped. */
+const DebugScreen = import.meta.env.DEV ? lazy(() => import('../ui/screens/DebugScreen')) : null;
 const ReferenceScreen = lazy(() => import('../ui/screens/ReferenceScreen'));
 const StatsScreen = lazy(() => import('../ui/screens/StatsScreen'));
 const SettingsScreen = lazy(() => import('../ui/screens/SettingsScreen'));
@@ -61,7 +62,7 @@ function ThemeButton() {
 
 function StorageNotice() {
   const { loadStatus, writeFailed } = useAppStore();
-  const msg = writeFailed ? ru.storage.writeFailed : loadStatus === 'broken' ? ru.storage.broken : loadStatus === 'future' ? ru.storage.future : null;
+  const msg = writeFailed ? ru.storage.writeFailed : loadStatus === 'reset' ? ru.storage.reset : null;
   return msg ? <div className="notice" role="status">{msg}</div> : null;
 }
 
@@ -113,7 +114,7 @@ function Shell() {
           <Route path="/reference/:vzor" element={<ReferenceScreen />} />
           <Route path="/stats" element={<StatsScreen />} />
           <Route path="/settings" element={<SettingsScreen />} />
-          <Route path="/debug" element={<DebugScreen />} />
+          {DebugScreen && <Route path="/debug" element={<DebugScreen />} />}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

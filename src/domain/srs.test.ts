@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INTERVALS, boxCap, newUnit, priority, updateUnit, isAutomatic } from './srs';
+import { INTERVALS, boxCap, newUnit, priority, updateUnit } from './srs';
 import type { UnitState } from './types';
 
 const T = 100;
@@ -71,10 +71,5 @@ describe('srs (SPEC §10)', () => {
     expect(priority(notDue, T)).toBeCloseTo(0.2);
     const veryOverdue: UnitState = { ...due, due: T - 30, ema: 1 };
     expect(priority(veryOverdue, T)).toBeCloseTo(3 + 2.1 + 1.2);
-  });
-
-  it('automatism', () => {
-    expect(isAutomatic({ ...newUnit(), box: 5, rtEma: 5000 })).toBe(true);
-    expect(isAutomatic({ ...newUnit(), box: 5, rtEma: 7000 })).toBe(false);
   });
 });

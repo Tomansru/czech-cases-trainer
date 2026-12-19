@@ -1,6 +1,6 @@
 /**
  * Lazy loading of the dictionary and templates (SPEC §14.1): promise singletons fetched
- * relative to the site base; fall back to *.sample.json when the real file is absent.
+ * relative to the site base. A failed load rejects; the screens show the load-error state with «Повторить».
  */
 import { buildDictionary, type Dictionary } from '../domain/dictionary';
 import { buildTemplateSet, type TemplateSet } from '../domain/templates';
@@ -17,28 +17,16 @@ async function fetchJson(path: string): Promise<unknown> {
   return JSON.parse(text);
 }
 
-async function fetchWithFallback(main: string, sample: string): Promise<{ data: unknown; source: string }> {
-  try {
-    return { data: await fetchJson(main), source: main };
-  } catch (e) {
-    console.warn(`[data] ${String(e)} — using ${sample}`);
-    return { data: await fetchJson(sample), source: sample };
-  }
-}
+let dictPromise: Promise<Dictionary> | null = null;
+let tplPromise: Promise<TemplateSet> | null = null;
 
-export type LoadedDictionary = Dictionary & { source: string };
-export type LoadedTemplates = TemplateSet & { source: string };
-
-let dictPromise: Promise<LoadedDictionary> | null = null;
-let tplPromise: Promise<LoadedTemplates> | null = null;
-
-export function loadDictionary(): Promise<LoadedDictionary> {
+export function loadDictionary(): Promise<Dictionary> {
   if (!dictPromise) {
-    dictPromise = fetchWithFallback('data/nouns.json', 'data/nouns.sample.json')
-      .then(({ data, source }) => {
+    dictPromise = fetchJson('data/nouns.json')
+      .then((data) => {
         const d = buildDictionary(data);
         if (d.warnings.length) console.warn(`[data] nouns: ${d.warnings.length} warnings`, d.warnings.slice(0, 20));
-        return Object.assign(d, { source });
+        return d;
       })
       .catch((e) => {
         dictPromise = null; // allow «Повторить»
@@ -48,13 +36,13 @@ export function loadDictionary(): Promise<LoadedDictionary> {
   return dictPromise;
 }
 
-export function loadTemplates(): Promise<LoadedTemplates> {
+export function loadTemplates(): Promise<TemplateSet> {
   if (!tplPromise) {
-    tplPromise = fetchWithFallback('data/templates.json', 'data/templates.sample.json')
-      .then(({ data, source }) => {
+    tplPromise = fetchJson('data/templates.json')
+      .then((data) => {
         const t = buildTemplateSet(data as TemplatesFile);
         if (t.warnings.length) console.warn(`[data] templates: ${t.warnings.length} warnings`, t.warnings.slice(0, 20));
-        return Object.assign(t, { source });
+        return t;
       })
       .catch((e) => {
         tplPromise = null;

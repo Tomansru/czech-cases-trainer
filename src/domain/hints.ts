@@ -20,7 +20,7 @@ export const LEVEL_NAMES: Record<Level, string> = {
   6: 'Без подсказок',
 };
 
-export const SUPPORT_NAMES: Record<SupportKey, string> = {
+const SUPPORT_NAMES: Record<SupportKey, string> = {
   cell: 'подсветка клетки',
   table: 'таблица',
   vzor: 'образец',
@@ -30,7 +30,7 @@ export const SUPPORT_NAMES: Record<SupportKey, string> = {
 };
 
 /** Order in which the «Подсказка» button reveals hidden supports: O5/O6 → O4 → O3 → O2 → O1. */
-export const REVEAL_ORDER: SupportKey[][] = [['trigger', 'gender'], ['caseName'], ['vzor'], ['table'], ['cell']];
+const REVEAL_ORDER: SupportKey[][] = [['trigger', 'gender'], ['caseName'], ['vzor'], ['table'], ['cell']];
 
 export function supportsFor(level: Level): Supports {
   return { ...LEVEL_SUPPORTS[level] };

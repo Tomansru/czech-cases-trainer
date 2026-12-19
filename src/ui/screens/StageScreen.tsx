@@ -1,14 +1,14 @@
 /** /stage/:id — stage page (SPEC §12.3, design #/stage/:id): goal, theory, sub-sections with progress, exercise list. */
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import type { ExerciseId, Gender, Vzor } from '../../domain/types';
+import type { Gender, Vzor } from '../../domain/types';
 import type { SessionConfig } from '../../domain/session';
-import type { StageId } from '../../domain/generators';
+import { STAGE_PLAN, stageChoices, type StageId } from '../../domain/exercises';
 import { isE15Available } from '../../domain/generators';
 import { GENDERS, VZORY_BY_GENDER } from '../../domain/cases';
 import { PATTERNS } from '../../domain/vzory';
-import { vzorMastery, vzorUnitKeys } from '../../domain/mastery';
-import { stageInfo } from '../../domain/stages';
+import { vzorMastery } from '../../domain/mastery';
+import { stage3VzorMastery, stage4CellShare, stageInfo } from '../../domain/stages';
 import { useAppStore } from '../../app/store';
 import { useAppSession } from '../../app/sessionContext';
 import { ru } from '../../i18n/ru';
@@ -17,16 +17,6 @@ import { useStart } from '../setup/useStart';
 import './screens.css';
 
 type Tab = Gender | 'all';
-
-const EXERCISES: Record<StageId, { code: string; ex: ExerciseId | 'auto' | 'exam' | 'view' }[]> = {
-  0: [{ code: 'E0.1', ex: 'E0.1' }, { code: 'E0.2', ex: 'E0.2' }],
-  1: [{ code: 'E1.1', ex: 'E1.1' }, { code: 'E1.2', ex: 'E1.2' }, { code: 'E1.3', ex: 'E1.3' }, { code: 'E1.4', ex: 'E1.4' }, { code: 'E1.5', ex: 'E1.5' }],
-  2: [{ code: 'E2.1', ex: 'view' }, { code: 'E2.2', ex: 'E2.2' }, { code: 'E2.3', ex: 'E2.3' }, { code: 'E2.4', ex: 'E2.4' }, { code: 'E2.5', ex: 'E2.5' }],
-  3: [{ code: 'E3.1', ex: 'E3.1' }, { code: 'E3.2', ex: 'E3.2' }, { code: 'E3.3', ex: 'E3.3' }, { code: 'E3.4', ex: 'E3.4' }, { code: 'E3.5', ex: 'E3.5' }],
-  4: [{ code: 'E3.1', ex: 'E3.1' }, { code: 'E3.2', ex: 'E3.2' }, { code: 'E3.5', ex: 'E3.5' }, { code: 'E4.1', ex: 'E4.1' }],
-  5: [{ code: 'E5.1', ex: 'E5.1' }, { code: 'E5.2', ex: 'E5.2' }, { code: 'E5.3', ex: 'E5.3' }, { code: 'E5.4', ex: 'E5.4' }],
-  6: [{ code: 'L4–L6', ex: 'auto' }, { code: ru.stage.examLabel, ex: 'exam' }],
-};
 
 export default function StageScreen() {
   const params = useParams();
@@ -56,15 +46,8 @@ export default function StageScreen() {
     if (r) setMsg(ru.empty[r]);
   };
 
-  const vzorProgress = (v: Vzor) => {
-    if (stage === 2) return vzorMastery(progress, 'pattern', v);
-    const keys = vzorUnitKeys(v);
-    return Math.min(1, keys.filter((k) => (progress.units.apply[k]?.box ?? 0) >= 3).length / 12);
-  };
-  const genderProgress = (gs: Gender[]) => {
-    const keys = gs.flatMap((g) => VZORY_BY_GENDER[g].flatMap((v) => vzorUnitKeys(v)));
-    return keys.filter((k) => (progress.units.apply[k]?.box ?? 0) >= 2).length / keys.length;
-  };
+  const vzorProgress = (v: Vzor) => (stage === 2 ? vzorMastery(progress, 'pattern', v) : stage3VzorMastery(progress, v));
+  const genderProgress = (gs: Gender[]) => stage4CellShare(progress, gs);
   const levelOf = (scope: string) => {
     const l = progress.levels[scope]?.level;
     return l ? `L${l}` : '—';
@@ -183,31 +166,29 @@ export default function StageScreen() {
 
       <h2 className="section-title">{ru.stage.exercises}</h2>
       <ul className="list card">
-        {EXERCISES[stage]
-          .filter((e) => e.ex !== 'E1.5' || e15)
-          .map((e) => (
-            <li key={e.code}>
-              <Badge>{e.code}</Badge>
-              <span className="grow">
-                {e.ex === 'view'
-                  ? ru.stage.view
-                  : e.ex === 'exam'
-                    ? ru.stage.examNote
-                    : e.ex === 'auto'
-                      ? ru.setup.kinds.E6
-                      : ru.setup.kinds[e.ex]}
-              </span>
-              {e.ex === 'view' ? (
-                <ButtonLink variant="ghost" to="/reference/pán">
+        {stage === 2 && (
+          <li>
+            <Badge>E2.1</Badge>
+            <span className="grow">{ru.stage.view}</span>
+            <ButtonLink variant="ghost" to="/reference/pán">
+              {ru.stage.run} <Icon name="arrow" size="sm" />
+            </ButtonLink>
+          </li>
+        )}
+        {[...STAGE_PLAN[stage].exercises, ...(STAGE_PLAN[stage].exam ? (['exam'] as const) : [])]
+          .filter((e) => e !== 'E1.5' || e15)
+          .map((e) => {
+            const choice = stageChoices(stage).includes(e) ? e : 'auto';
+            return (
+              <li key={e}>
+                <Badge>{e === 'exam' ? ru.stage.examLabel : e}</Badge>
+                <span className="grow">{e === 'exam' ? ru.stage.examNote : ru.exercises[e]}</span>
+                <ButtonLink variant="ghost" to={`/setup/${stage}?exercise=${encodeURIComponent(choice)}`}>
                   {ru.stage.run} <Icon name="arrow" size="sm" />
                 </ButtonLink>
-              ) : (
-                <ButtonLink variant="ghost" to={`/setup/${stage}?exercise=${encodeURIComponent(e.ex)}`}>
-                  {ru.stage.run} <Icon name="arrow" size="sm" />
-                </ButtonLink>
-              )}
-            </li>
-          ))}
+              </li>
+            );
+          })}
       </ul>
     </main>
   );

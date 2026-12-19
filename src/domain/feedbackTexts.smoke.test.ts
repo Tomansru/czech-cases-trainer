@@ -1,9 +1,9 @@
 /**
  * Scans every Russian/Czech text of tasks and feedback (explanations, rules, chains) produced from the real data
- * for artefacts: "?" placeholders, "undefined"/"null"/"NaN", doubled punctuation, empty brackets. Skipped without data files.
+ * for artefacts: "?" placeholders, "undefined"/"null"/"NaN", doubled punctuation, empty brackets. The data files must be present.
  */
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildDictionary } from './dictionary';
 import { buildTemplateSet } from './templates';
@@ -14,10 +14,9 @@ import { answer, createSession, hint, next, type SessionState } from './session'
 
 const NOUNS = resolve(import.meta.dirname, '../../public/data/nouns.json');
 const TPL = resolve(import.meta.dirname, '../../public/data/templates.json');
-const has = existsSync(NOUNS) && existsSync(TPL);
-const dict = has ? buildDictionary(JSON.parse(readFileSync(NOUNS, 'utf8'))) : null;
-const templates = has ? buildTemplateSet(JSON.parse(readFileSync(TPL, 'utf8')) as TemplatesFile) : null;
-const deps = { dict, templates, settings: { ...defaultSettings(), maxRank: 0 as const, includeIrregular: true }, today: 20805 };
+const dict = buildDictionary(JSON.parse(readFileSync(NOUNS, 'utf8')));
+const templates = buildTemplateSet(JSON.parse(readFileSync(TPL, 'utf8')) as TemplatesFile);
+const deps = { dict, templates, settings: defaultSettings(), today: 20805 };
 const meta = { rtMs: 1000, nowIso: '2026-12-19T00:00:00Z' };
 
 function strings(v: unknown, out: string[] = []): string[] {
@@ -43,7 +42,7 @@ const BAD: [string, RegExp][] = [
 
 function drive(config: Parameters<typeof createSession>[0], wrongEvery: number): string[] {
   const texts: string[] = [];
-  let s: SessionState = createSession(config, emptyProgress('x'), deps, config.seed);
+  let s: SessionState = createSession({ vocab: 'all', includeIrregular: true, ...config }, emptyProgress('x'), deps, config.seed);
   let guard = 0;
   let n = 0;
   while (s.phase !== 'done' && guard++ < 500) {
@@ -76,7 +75,7 @@ function drive(config: Parameters<typeof createSession>[0], wrongEvery: number):
   return texts;
 }
 
-describe.skipIf(!has)('feedback / task texts on real data', () => {
+describe('feedback / task texts on real data', () => {
   it('have no artefacts (300 tasks per stage, right and given-up answers)', () => {
     const found = new Map<string, string>();
     let total = 0;
@@ -95,7 +94,7 @@ describe.skipIf(!has)('feedback / task texts on real data', () => {
 
   it('explainVzorChoice never prints a "?" placeholder', () => {
     const bad: string[] = [];
-    for (const n of dict!.nouns) {
+    for (const n of dict.nouns) {
       const t = explainVzorChoice(n.lemma, n.gender, n.vzor, n.forms.sg[1]?.[0]);
       for (const [name, re] of BAD) if (re.test(t)) bad.push(`${name}: ${t}`);
     }

@@ -2,20 +2,19 @@
  * Roadmap aggregates (SPEC §12.2): per-stage mastery 0..1, status and the recommended stage.
  * The exact «освоено» criteria of SPEC §7 need answer histories that the progress model does not keep
  * (accuracy of the last N answers per pattern/level); the shares below are approximations built only
- * from what ProgressV1 stores — see docs/DECISIONS.md («Дорожная карта»).
+ * from what Progress stores — see docs/DECISIONS.md («Дорожная карта»).
  */
-import type { Gender, Level, Progress } from './types';
+import type { Gender, Progress, Vzor } from './types';
 import { CASES, GENDERS, NUMBERS, VZORY, VZORY_BY_GENDER, cellKey } from './cases';
 import { vzorMastery, vzorUnitKeys } from './mastery';
 import { levelRange } from './hints';
 import { VZOR_PAIRS } from './generators/stage1';
+import { STAGE_IDS, STAGE_PLAN, type StageId } from './exercises';
 
-export type StageNo = 0 | 1 | 2 | 3 | 4 | 5 | 6;
-export const STAGE_IDS: readonly StageNo[] = [0, 1, 2, 3, 4, 5, 6];
-export type StageStatus = 'new' | 'progress' | 'done';
+type StageStatus = 'new' | 'progress' | 'done';
 
 export interface StageInfo {
-  id: StageNo;
+  id: StageId;
   /** 0..1 */
   mastery: number;
   started: boolean;
@@ -44,17 +43,28 @@ function boxShare(p: Progress, layer: 'apply' | 'recog' | 'vzorPick', keys: stri
   return keys.filter((k) => (p.units[layer][k]?.box ?? 0) >= minBox).length / keys.length;
 }
 
-export const STAGE1_KEYS = ['E1.1', 'E1.2', 'E1.4'] as const;
-export const stage1PairKeys = () => VZOR_PAIRS.map((x) => `E1.3:${x.pair.join('-')}`);
+/** Stage-1 exercises with one simple stat each (E1.3 has one per pattern pair, the E1.5 traps do not count). */
+const STAGE1_KEYS = ['E1.1', 'E1.2', 'E1.4'] as const;
+const stage1PairKeys = () => VZOR_PAIRS.map((x) => `E1.3:${x.pair.join('-')}`);
 
 function genderApplyKeys(g: Gender): string[] {
   return VZORY_BY_GENDER[g].flatMap((v) => vzorUnitKeys(v));
 }
 
-export function stageMastery(p: Progress, stage: StageNo): number {
+/** Stage 3, one pattern: ≥ 12 of its 14 apply cells in box ≥ 3. */
+export function stage3VzorMastery(p: Progress, v: Vzor): number {
+  return clamp01(boxShare(p, 'apply', vzorUnitKeys(v), 3) * (14 / 12));
+}
+
+/** Stage 4, cell part for a set of types: apply cells in box ≥ 2. */
+export function stage4CellShare(p: Progress, genders: Gender[]): number {
+  return boxShare(p, 'apply', genders.flatMap(genderApplyKeys), 2);
+}
+
+export function stageMastery(p: Progress, stage: StageId): number {
   switch (stage) {
     case 0:
-      return mean(['E0.1', 'E0.2'].map((k) => simpleShare(p, k)));
+      return mean(STAGE_PLAN[0].exercises.map((k) => simpleShare(p, k)));
     case 1: {
       const e13 = mean(stage1PairKeys().map((k) => simpleShare(p, k)));
       return mean([...STAGE1_KEYS.map((k) => simpleShare(p, k)), e13]);
@@ -62,11 +72,10 @@ export function stageMastery(p: Progress, stage: StageNo): number {
     case 2:
       return mean(VZORY.map((v) => vzorMastery(p, 'pattern', v)));
     case 3:
-      // ≥ 12 of 14 apply cells in box ≥ 3
-      return mean(VZORY.map((v) => clamp01(boxShare(p, 'apply', vzorUnitKeys(v), 3) * (14 / 12))));
+      return mean(VZORY.map((v) => stage3VzorMastery(p, v)));
     case 4:
       // per type: half — cells in box ≥ 2, half — hint level of m4:<type> (L2 → L4)
-      return mean(GENDERS.map((g) => 0.5 * boxShare(p, 'apply', genderApplyKeys(g), 2) + 0.5 * levelShare(p, `m4:${g}`)));
+      return mean(GENDERS.map((g) => 0.5 * stage4CellShare(p, [g]) + 0.5 * levelShare(p, `m4:${g}`)));
     case 5: {
       const keys = NUMBERS.flatMap((n) => CASES.map((c) => cellKey(c, n)));
       return 0.5 * boxShare(p, 'recog', keys, 4) + 0.5 * levelShare(p, 'm5');
@@ -76,11 +85,11 @@ export function stageMastery(p: Progress, stage: StageNo): number {
   }
 }
 
-export function stageStarted(p: Progress, stage: StageNo): boolean {
+function stageStarted(p: Progress, stage: StageId): boolean {
   const any = (keys: string[], layer: 'pattern' | 'apply' | 'recog' | 'vzorPick') => keys.some((k) => (p.units[layer][k]?.seen ?? 0) > 0);
   switch (stage) {
     case 0:
-      return ['E0.1', 'E0.2'].some((k) => (p.simple[k]?.seen ?? 0) > 0);
+      return STAGE_PLAN[0].exercises.some((k) => (p.simple[k]?.seen ?? 0) > 0);
     case 1:
       return [...STAGE1_KEYS, 'E1.5', ...stage1PairKeys()].some((k) => (p.simple[k]?.seen ?? 0) > 0);
     case 2:
@@ -96,7 +105,7 @@ export function stageStarted(p: Progress, stage: StageNo): boolean {
   }
 }
 
-export function stageInfo(p: Progress, stage: StageNo): StageInfo {
+export function stageInfo(p: Progress, stage: StageId): StageInfo {
   const mastery = stageMastery(p, stage);
   const started = stageStarted(p, stage) || mastery > 0;
   return { id: stage, mastery, started, status: mastery >= 0.999 ? 'done' : started ? 'progress' : 'new' };
@@ -110,7 +119,7 @@ export function allStages(p: Progress): StageInfo[] {
  * First stage that is not mastered; a stage at ≥ 70 % counts as «enough to move on»
  * when the next stage has not been started yet (SPEC §12.2).
  */
-export function recommendedStage(stages: StageInfo[]): StageNo {
+export function recommendedStage(stages: StageInfo[]): StageId {
   for (let i = 0; i < stages.length; i++) {
     const s = stages[i];
     if (s.status === 'done') continue;
@@ -121,7 +130,3 @@ export function recommendedStage(stages: StageInfo[]): StageNo {
   return 6;
 }
 
-/** Current hint level of a scope for display («L3»), or null if the scope was never trained. */
-export function scopeLevel(p: Progress, scope: string): Level | null {
-  return p.levels[scope]?.level ?? null;
-}

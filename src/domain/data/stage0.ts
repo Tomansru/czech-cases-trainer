@@ -5,7 +5,7 @@
 import type { CaseNo, CasePair, RuCase } from '../types';
 
 /** Russian case ↔ Czech case number; the vocative (5) has no Russian counterpart. */
-export const RU_CASE_TO_CS: Record<RuCase, CaseNo> = { nom: 1, gen: 2, dat: 3, acc: 4, loc: 6, ins: 7 };
+const RU_CASE_TO_CS: Record<RuCase, CaseNo> = { nom: 1, gen: 2, dat: 3, acc: 4, loc: 6, ins: 7 };
 
 /** Same case in Czech and in Russian? */
 export const sameAsRussian = (p: Pick<CasePair, 'case' | 'ruCase'>): boolean => RU_CASE_TO_CS[p.ruCase] === p.case;

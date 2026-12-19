@@ -1,20 +1,20 @@
 /**
  * App-wide exercise session: one useSession instance shared by /setup → /session → /summary,
- * the dictionary/templates loaders, and persistence of an unfinished session (SPEC §11: cct.session.v1).
+ * the dictionary/templates loaders, and persistence of an unfinished session (SPEC §11: STORAGE_KEYS.session).
  */
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { useSession } from './useSession';
 import { useDictionary, useTemplates } from './useData';
 import type { SessionState } from '../domain/session';
-import { browserStorage, clearSessionState, readSavedSession, saveSessionState } from '../storage/progress';
+import { browserStorage, readStored, removeStored, STORAGE_KEYS, writeStored } from '../storage/storage';
 
-const SAVED_VERSION = 2;
+/** The session is stored without `progress` (that one is saved separately). */
+type SavedSession = Omit<SessionState, 'progress'>;
 
-interface SavedSession {
-  v: number;
-  savedAt: string;
-  state: Omit<SessionState, 'progress'>;
-}
+const isUnfinished = (x: unknown): x is SavedSession => {
+  const s = x as Partial<SavedSession> | null;
+  return !!s && typeof s === 'object' && !!s.task && !!s.config && s.phase !== 'done';
+};
 
 type SessionApi = ReturnType<typeof useSession> & {
   dictState: ReturnType<typeof useDictionary>;
@@ -28,12 +28,13 @@ const Ctx = createContext<SessionApi | null>(null);
 const kv = browserStorage();
 
 /** Interrupted session saved in localStorage (or null). */
-export function loadSavedSession(): Omit<SessionState, 'progress'> | null {
-  return readSavedSession<SavedSession['state']>(kv, SAVED_VERSION);
+export function loadSavedSession(): SavedSession | null {
+  const r = readStored(kv, STORAGE_KEYS.session, (d) => (isUnfinished(d) ? d : null));
+  return r.status === 'ok' ? r.value : null;
 }
 
 export function discardSavedSession(): void {
-  clearSessionState(kv);
+  removeStored(kv, STORAGE_KEYS.session);
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -48,13 +49,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!state) return;
     if (state.phase === 'done') {
-      clearSessionState(kv);
+      discardSavedSession();
       return;
     }
-    const rest: Omit<SessionState, 'progress'> & { progress?: unknown } = { ...state };
+    const rest: SavedSession & { progress?: unknown } = { ...state };
     delete rest.progress;
-    const saved: SavedSession = { v: SAVED_VERSION, savedAt: new Date().toISOString(), state: rest };
-    saveSessionState(kv, saved);
+    writeStored(kv, STORAGE_KEYS.session, rest);
   }, [state]);
 
   const active = !!state && state.phase !== 'done';

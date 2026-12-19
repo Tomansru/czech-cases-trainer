@@ -2,14 +2,13 @@
 import type { ReactNode } from 'react';
 import type { CasePair, ClassifyTask, FormTask, ReverseTask, SentenceTask, Supports, TableTask, Task } from '../../domain/types';
 import type { SessionState } from '../../domain/session';
-import { CASE_INFO } from '../../domain/cases';
 import { triggerLabel } from '../../domain/templates';
 import { ru } from '../../i18n/ru';
 import { Badge, CaseBadge, GenderBadge, HiddenBadge, Icon, NumberBadge, TriggerBadge, VzorBadge, WordForm } from '../components';
 
 const STEP_LABEL = ru.session.steps;
 
-export function metaLine(s: SessionState, task: Task): string {
+function metaLine(s: SessionState, task: Task): string {
   const st = s.config.stage;
   const ex = task.exercise;
   const lvl = (task.kind === 'form' || task.kind === 'sentence') && !(task.kind === 'sentence' && task.exam) ? ` · L${task.level}` : '';
@@ -113,7 +112,7 @@ function triggerText(task: SentenceTask, withCase: boolean): string {
 }
 
 /** E0.2 Czech sentence: the noun in brackets (question) or its correct form with the ending highlighted (answered). */
-export function PairSentence({ pair, filled }: { pair: CasePair; filled?: null | { bad: boolean } }) {
+function PairSentence({ pair, filled }: { pair: CasePair; filled?: null | { bad: boolean } }) {
   const [before, after] = pair.cs.split('{slot}');
   const atStart = before === '';
   const cap = (w: string) => (atStart ? w[0].toLocaleUpperCase('cs') + w.slice(1) : w);
@@ -134,7 +133,7 @@ export function PairSentence({ pair, filled }: { pair: CasePair; filled?: null |
 }
 
 /** Russian sentence with the **highlighted** word in bold. */
-export function RuWithBold({ text }: { text: string }) {
+function RuWithBold({ text }: { text: string }) {
   return (
     <>
       {text.split('**').map((part, i) => (i % 2 ? <b key={i}>{part}</b> : <span key={i}>{part}</span>))}
@@ -156,7 +155,7 @@ function PairCard({ s, task, pair, filled }: { s: SessionState; task: ClassifyTa
         </div>
       )}
       <p className="ask" id="task-q">
-        {task.prompt}
+        {ru.tasks.classifyPrompt[task.exercise]}
       </p>
     </section>
   );
@@ -180,7 +179,7 @@ function ClassifyCard({ s, task, filled }: { s: SessionState; task: ClassifyTask
     <section className="card task" aria-labelledby="task-q">
       <Meta s={s} task={task} />
       <p className="ask" id="task-q">
-        {task.prompt}
+        {ru.tasks.classifyPrompt[task.exercise]}
       </p>
       {subject}
       {task.lexeme?.ru && <div className="tr">{task.lexeme.ru}</div>}
@@ -369,6 +368,3 @@ export function TaskCard({ s, filled }: { s: SessionState; filled?: null | { bad
   }
 }
 
-export function caseName(c: keyof typeof CASE_INFO): string {
-  return `${c}. pád · ${CASE_INFO[c].ru}`;
-}

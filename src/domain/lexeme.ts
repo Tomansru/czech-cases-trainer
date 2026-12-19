@@ -1,5 +1,5 @@
 /** Helpers to treat pattern words and dictionary nouns uniformly. */
-import type { CaseForms, CaseNo, CaseNumber, Forms, Gender, Lexeme, Noun, NumberKey, Vzor } from './types';
+import type { CaseNo, CaseNumber, Forms, Gender, Lexeme, Noun, NumberKey, Vzor } from './types';
 import { PATTERNS } from './vzory';
 import { CASES, NUMBERS } from './cases';
 
@@ -33,14 +33,7 @@ export function toLexeme(p: Paradigm | Noun): Lexeme {
   };
 }
 
-export function cellForms(p: { forms: Forms }, c: CaseNo, n: NumberKey): string[] {
-  return p.forms[n]?.[c - 1] ?? [];
-}
 
-export function hasNumber(p: { forms: Forms; only?: NumberKey }, n: NumberKey): boolean {
-  if (p.only && p.only !== n) return false;
-  return (p.forms[n] as CaseForms).some((c) => c.length > 0);
-}
 
 /** All (form, case, number) triples of a paradigm. */
 export function allFormEntries(p: { forms: Forms }): { form: string; case: CaseNo; number: NumberKey }[] {

@@ -3,7 +3,7 @@ import { splitEnding } from '../../domain/endings';
 import s from './reference.module.css';
 
 /** A Czech form with the ending highlighted (stem in normal colour). */
-export function FormText({ form, vzor, lemma, c, n }: { form: string; vzor: Vzor; lemma: string; c: CaseNo; n: NumberKey }) {
+function FormText({ form, vzor, lemma, c, n }: { form: string; vzor: Vzor; lemma: string; c: CaseNo; n: NumberKey }) {
   const sp = splitEnding(form, { vzor, lemma }, c, n);
   if (!sp.ending) return <span className={s.stem}>{form}</span>;
   return (

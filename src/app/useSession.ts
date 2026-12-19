@@ -15,9 +15,10 @@ import type { Dictionary } from '../domain/dictionary';
 import type { TemplateSet } from '../domain/templates';
 import {
   answer as answerFn, createSession, repeatErrors as repeatErrorsFn, finish as finishFn, hint as hintFn, markTableUsed as markTableUsedFn, next as nextFn, setLevel as setLevelFn,
-  setSessionLevel as setSessionLevelFn, summary as summaryFn, type LevelChoice, type SessionConfig, type SessionDeps,
+  setSessionLevel as setSessionLevelFn, type LevelChoice, type SessionConfig, type SessionDeps,
   type SessionState,
 } from '../domain/session';
+import { summary as summaryFn } from '../domain/sessionSummary';
 import { useAppStore } from './store';
 
 export interface UseSessionData {

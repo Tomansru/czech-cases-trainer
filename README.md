@@ -37,12 +37,13 @@ Requires Node.js and npm.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (engine debug page: /#/debug)
-npm test           # unit tests (vitest), including smoke tests on the real data
+npm run dev        # http://localhost:5173 (engine debug page, dev only: /#/debug)
+npm test           # unit tests (vitest), including checks on the real data (public/data must be present)
 npm run typecheck
 npm run lint
 npm run build      # static build into dist/
 npm run preview    # serve the built site locally
+npm run templates:sample -- --samples=5 --out=sample.txt   # random template substitutions for proofreading
 ```
 
 `npm run build` produces a plain static folder `dist/` (relative base `./`, hash routing). Upload it to any static host (nginx, GitHub Pages, S3, ...), including a sub-path.
@@ -53,24 +54,25 @@ npm run preview    # serve the built site locally
 src/
   domain/          pure TypeScript (no React/DOM): types, patterns (vzory.ts is the single source
                    of the tables), consonants, answer checking, explanations, distractors, preposition
-                   vocalisation, sentence templates, Leitner scheduler, hint ladder, exercise
-                   generators, answer evaluation, session state machine
+                   vocalisation, sentence templates, Leitner scheduler, hint ladder, exercise registry
+                   (exercises.ts), exercise generators, answer evaluation, session state machine,
+                   stage mastery
     __fixtures__/  hand-checked words and templates used in tests
-  storage/         localStorage: schema version, migrations, debounced writes, export/import
-  data/loaders.ts  lazy loading of public/data/*.json (falls back to *.sample.json)
+  storage/         localStorage: one storage version, validation, debounced writes, export/import
+  data/loaders.ts  lazy loading of public/data/nouns.json and templates.json
   app/             routes, store (progress + settings), session and data hooks
-  ui/              screens, components, reference, statistics, settings, styles
-  i18n/ru.ts       interface strings (Russian)
-public/data/       nouns.json, templates.json, *.sample.json, LICENSE.md
-scripts/           dictionary build pipeline (scripts/data), template validator
+  ui/              screens, session view, components, reference, statistics, settings, styles
+  i18n/ru/         interface strings (Russian), split by section
+public/data/       nouns.json, templates.json, LICENSE.md
+scripts/           dictionary build pipeline (scripts/data), templates-sample.ts
 docs/              specification and decision log (Russian)
 design/            design mockups
 ```
 
 ## Data
 
-- `public/data/nouns.json`: 8447 nouns with all forms, Russian translations, tags, semantic classes and a `tier` (1 = core, 1100 words; 2 = 2554; 3 = 4793). Schema: SPEC section 5.2.
-- `public/data/templates.json`: 502 sentence templates. Validate with `node scripts/validate-templates.mjs`.
+- `public/data/nouns.json`: 8447 nouns with all forms, Russian translations, tags, semantic classes and a `tier` (1 = core, 1100 words; 2 = 2554; 3 = 4793). Schema: SPEC section 5.1.
+- `public/data/templates.json`: 502 sentence templates. They are checked by a test on the real data (`src/domain/templates.realdata.test.ts`, part of `npm test`); `npm run templates:sample` prints substitutions for proofreading.
 - The tables of the 14 patterns live in `src/domain/vzory.ts`.
 
 How the dictionary was built:
@@ -78,9 +80,9 @@ How the dictionary was built:
 - Inflected forms and grammatical data come from Wiktionary (Czech, English and Russian editions) via [kaikki.org](https://kaikki.org) (Wiktextract) dumps.
 - Word frequencies come from [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles 2018).
 - Russian translations, tags, semantic classes and sentence markup were generated with language models and then reviewed.
-- Hand corrections are in `scripts/data/forms_fixes.json` (apply with `python3 -I scripts/data/apply_fixes.py`); check with `python3 -I scripts/data/validate.py` (should print `ERRORS 0`).
+- Hand edits (word selection, added words, form and translation patches) are in `scripts/data/manual/{selection,words,patches}.json`.
 
-The raw dumps (about 450 MB) are not stored in the repository. Rebuilding is optional, since `nouns.json` is committed; commands and script order are in [`scripts/data/README.md`](scripts/data/README.md). Model translations are cached in `scripts/data/translations/`.
+`nouns.json` is committed, and the final build is reproducible from the repository: `python3 -I scripts/data/04_build.py` rebuilds it deterministically from `scripts/data/intermediate/candidates.jsonl.gz`, the cached model translations (`scripts/data/translations/`) and `scripts/data/manual/`; check with `python3 -I scripts/data/validate.py` (should print `ERRORS 0`). The raw dumps (about 450 MB) are not stored; re-running steps 1-2 on fresh kaikki.org dumps may give a somewhat different word list. Details: [`scripts/data/README.md`](scripts/data/README.md).
 
 ## Known limitations
 

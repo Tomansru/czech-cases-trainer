@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generateTask, isE15Available, type GenContext, type SessionConfig } from './generators';
 import { createRng } from './rng';
-import { TODAY, fixtureDict, fixtureTemplates, progress, settings } from './__fixtures__';
+import { TODAY, fixtureDict, fixtureTemplates, progress } from './__fixtures__';
 import type { ExerciseId, Task } from './types';
 import { normalize } from './normalize';
 
@@ -15,7 +15,7 @@ function run(config: SessionConfig, n = 500, seed = 1): Task[] {
   const history: GenContext['history'][number][] = [];
   for (let i = 0; i < n; i++) {
     const ctx: GenContext = {
-      config, progress: progress(), settings: { ...settings(), maxRank: 0 }, dict, templates, today: TODAY,
+      config, progress: progress(), dict, templates, today: TODAY,
       history, seq: i, memo, newUsed: 0, newLimit: 6, origin: 'main',
     };
     const r = generateTask(ctx, rng);
@@ -209,7 +209,7 @@ describe('generator constraints', () => {
 
   it('returns null without data for stages that need it', () => {
     const ctx: GenContext = {
-      config: { stage: 3 }, progress: progress(), settings: settings(), dict: null, templates: null, today: TODAY,
+      config: { stage: 3 }, progress: progress(), dict: null, templates: null, today: TODAY,
       history: [], seq: 0, memo: {}, newUsed: 0, newLimit: 6, origin: 'main',
     };
     expect(generateTask(ctx, createRng(1))).toBeNull();

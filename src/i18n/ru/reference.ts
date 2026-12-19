@@ -1,6 +1,7 @@
-import type { Vzor } from '../../domain/types';
+/** Reference screen («Справочник»). */
+import type { Gender, Vzor } from '../../domain/types';
 
-export const REF_TEXT = {
+const text = {
   title: 'Справочник',
   back: '← Справочник',
   searchLabel: 'Поиск слова в словаре',
@@ -29,7 +30,7 @@ export const REF_TEXT = {
   noForm: 'нет формы',
 };
 
-export const GENDER_GROUPS: { gender: 'ma' | 'mi' | 'f' | 'n'; title: string }[] = [
+const genderGroups: { gender: Gender; title: string }[] = [
   { gender: 'ma', title: 'Ma · мужской одушевлённый' },
   { gender: 'mi', title: 'Mi · мужской неодушевлённый' },
   { gender: 'f', title: 'F · женский' },
@@ -37,7 +38,7 @@ export const GENDER_GROUPS: { gender: 'ma' | 'mi' | 'f' | 'n'; title: string }[]
 ];
 
 /** One short line for each vzor on the list (SPEC §4.6). */
-export const VZOR_NOTE: Record<Vzor, string> = {
+const vzorNote: Record<Vzor, string> = {
   pán: 'твёрдая или двойственная согласная',
   muž: 'мягкая согласная, -tel, -ec, -ář',
   předseda: 'мужской род на -a',
@@ -54,7 +55,7 @@ export const VZOR_NOTE: Record<Vzor, string> = {
   stavení: 'на -í',
 };
 
-export const CHOOSE_ROWS: [string, string, Vzor, string][] = [
+const chooseRows: [string, string, Vzor, string][] = [
   ['Ma', 'твёрдая или двойственная согласная', 'pán', 'student, doktor, pes, kluk, bratr'],
   ['Ma', 'мягкая согласная; -tel, -ec, -ář, -íř, -eč', 'muž', 'lékař, učitel, otec, cizinec, přítel'],
   ['Ma', '-a', 'předseda', 'kolega, táta, turista'],
@@ -71,7 +72,7 @@ export const CHOOSE_ROWS: [string, string, Vzor, string][] = [
   ['N', '-í', 'stavení', 'nádraží, náměstí, cvičení'],
 ];
 
-export const CHOOSE_TIPS: string[] = [
+const chooseTips: string[] = [
   'Сначала род и одушевлённость (они известны вместе со словом), потом концовка начальной формы.',
   'Двойственные согласные (b, f, l, m, p, s, v, z) по умолчанию ведут себя как твёрдые: les, dům → hrad; pes → pán. Исключения запоминаются со словом.',
   'Слова на -l коварны: -tel → muž (učitel); král → muž, но generál, anděl → pán; cíl, pytel, kotel → stroj, но stůl, hotel, kostel → hrad.',
@@ -80,13 +81,13 @@ export const CHOOSE_TIPS: string[] = [
   'Женские на согласную: 2. pád на -e → píseň (skříň → skříně), на -i → kost (věc → věci). Все слова на -ost → kost.',
 ];
 
-export const CONSONANTS: [string, string, string][] = [
+const consonantRows: [string, string, string][] = [
   ['Твёрдые', 'h, ch, k, r, d, t, n (+ g)', 'после них пишется y: hy, chy, ky, ry, dy, ty, ny'],
   ['Мягкие', 'ž, š, č, ř, c, j, ď, ť, ň', 'после них пишется i: ži, ši, či, ři, ci, ji'],
   ['Двойственные', 'b, f, l, m, p, s, v, z', 'бывает и i, и y; по умолчанию ведут себя как твёрдые'],
 ];
 
-export const ALTERNATIONS: [string, string][] = [
+const alternations: [string, string][] = [
   ['Беглое -e-', 'pes → psa, otec → otce, den → dne; sestra → sester, okno → oken'],
   ['ů → o', 'dům → domu, stůl → stolu, vůz → vozu; kůň → koně'],
   ['Сокращение гласной', 'vítr → větru, mráz → mrazu, kráva → krav'],
@@ -101,3 +102,5 @@ export const ALTERNATIONS: [string, string][] = [
   ['Нулевой 2. pád мн. ч.', 'ulice → ulic, přítelkyně → přítelkyň, letiště → letišť'],
   ['Варианты в одной клетке', 'pánovi / pánu, městě / městu, páni / pánové — допустимы оба'],
 ];
+
+export const reference = { ...text, genderGroups, vzorNote, chooseRows, chooseTips, consonantRows, alternations };

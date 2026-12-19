@@ -1,8 +1,9 @@
 /** Domain additions for the UI: vocabulary tiers, roadmap aggregates, manual level choice in a session. */
 import { describe, expect, it } from 'vitest';
-import { fitsTier, maxTierFor, nounTier } from './vocab';
+import { maxTierFor } from './vocab';
 import { nounFitsSlot } from './templates';
-import { allStages, recommendedStage, stageInfo, stageMastery, type StageInfo } from './stages';
+import { allStages, recommendedStage, stage3VzorMastery, stageInfo, stageMastery, type StageInfo } from './stages';
+import { vzorUnitKeys } from './mastery';
 import { answer, createSession, setSessionLevel, type SessionDeps } from './session';
 import { buildDictionary } from './dictionary';
 import { NOW, TODAY, fixtureDict, fixtureTemplates, progress, settings } from './__fixtures__';
@@ -12,29 +13,24 @@ const deps: SessionDeps = { dict: fixtureDict(), templates: fixtureTemplates(), 
 const meta = { rtMs: 1500, nowIso: NOW };
 
 describe('vocabulary tiers', () => {
-  it('uses the explicit tier, else rank buckets', () => {
-    expect(nounTier({ tier: 3, rank: 5 })).toBe(3);
-    expect(nounTier({ rank: 1000 })).toBe(1);
-    expect(nounTier({ rank: 1001 })).toBe(2);
-    expect(nounTier({ rank: 3500 })).toBe(2);
-    expect(nounTier({ rank: 3501 })).toBe(3);
+  it('vocabulary size → highest tier', () => {
     expect(maxTierFor('core')).toBe(1);
     expect(maxTierFor('extended')).toBe(2);
     expect(maxTierFor('all')).toBe(0);
-    expect(fitsTier({ rank: 5000 }, 0)).toBe(true);
-    expect(fitsTier({ rank: 5000 }, 2)).toBe(false);
   });
 
-  it('buildDictionary keeps a valid tier and drops an invalid one', () => {
+  it('buildDictionary requires a valid tier', () => {
     const base = { lemma: 'x', gender: 'mi', vzor: 'hrad', tags: [], forms: { sg: Array(7).fill(['x']), pl: Array(7).fill(['xy']) } };
-    const d = buildDictionary([{ ...base, id: 'a', tier: 2 }, { ...base, id: 'b', tier: 7 }]);
+    const d = buildDictionary([{ ...base, id: 'a', tier: 2 }, { ...base, id: 'b', tier: 7 }, { ...base, id: 'c' }]);
     expect(d.byId.get('a')!.tier).toBe(2);
-    expect(d.byId.get('b')!.tier).toBeUndefined();
+    expect(d.byId.has('b')).toBe(false);
+    expect(d.byId.has('c')).toBe(false);
+    expect(d.warnings).toHaveLength(2);
   });
 
   it('slot filter honours maxTier except for explicitly included words', () => {
     const n = { ...fixtureDict().byId.get('hrad')!, tier: 3 } as Noun;
-    const t = { slot: { tagsAny: n.tags }, case: 2, number: 'sg' } as unknown as Template;
+    const t = { slot: {}, case: 2, number: 'sg' } as unknown as Template;
     expect(nounFitsSlot(t, n, {})).toBe(true);
     expect(nounFitsSlot(t, n, { maxTier: 2 })).toBe(false);
     const inc = { slot: { include: ['hrad'] }, case: 2, number: 'sg' } as unknown as Template;
@@ -70,6 +66,16 @@ describe('roadmap aggregates', () => {
     p.simple['E0.2'] = { recent: Array(9).fill(true), seen: 9, correct: 9 };
     expect(stageMastery(p, 0)).toBeCloseTo((1 + 0.5) / 2);
     expect(stageInfo(p, 0).status).toBe('progress');
+  });
+
+  it('stage 3: 12 of 14 cells of a pattern in box ≥ 3 = mastered', () => {
+    const p: Progress = progress();
+    const u = { box: 3 as const, due: 0, last: 0, seen: 3, correct: 3, wrong: 0, streak: 3, ema: 1 };
+    for (const k of vzorUnitKeys('pán').slice(0, 6)) p.units.apply[k] = u;
+    expect(stage3VzorMastery(p, 'pán')).toBeCloseTo(0.5);
+    for (const k of vzorUnitKeys('pán').slice(0, 12)) p.units.apply[k] = u;
+    expect(stage3VzorMastery(p, 'pán')).toBe(1);
+    expect(stageMastery(p, 3)).toBeCloseTo(1 / 14);
   });
 
   it('recommended: first unfinished; ≥ 70 % lets you move on if the next one is untouched', () => {
@@ -127,22 +133,19 @@ describe('setSessionLevel', () => {
   });
 });
 
-describe('slot semantics with sets (SPEC §5.3.4, scripts/validate-templates.mjs)', () => {
+describe('slot semantics with sets (SPEC §5.3.4)', () => {
   const kluk = () => ({ ...fixtureDict().byId.get('kluk')!, sets: ['young'] }) as Noun;
   const T = (slot: Template['slot']) => ({ slot, case: 2, number: 'sg' }) as unknown as Template;
-  it('words from sets obey gender / vzor / tagsAny and maxTier (default 2)', () => {
+  it('words from sets obey gender and maxTier (default 2)', () => {
     expect(nounFitsSlot(T({ sets: ['young'] }), { ...kluk(), tier: 2 })).toBe(true);
     expect(nounFitsSlot(T({ sets: ['young'] }), { ...kluk(), tier: 3 })).toBe(false); // default maxTier 2
     expect(nounFitsSlot(T({ sets: ['young'], maxTier: 3 }), { ...kluk(), tier: 3 })).toBe(true);
     expect(nounFitsSlot(T({ sets: ['young'], gender: ['f'] }), kluk())).toBe(false);
-    expect(nounFitsSlot(T({ sets: ['young'], vzor: ['muž'] }), kluk())).toBe(false);
-    expect(nounFitsSlot(T({ sets: ['young'], tagsAny: ['food'] }), kluk())).toBe(false);
   });
-  it('include ignores gender / tags / tier; exclude and tagsNone apply to everyone', () => {
+  it('include ignores gender / sets / tier; exclude applies to everyone', () => {
     const n = { ...kluk(), tier: 3 } as Noun;
     expect(nounFitsSlot(T({ include: ['kluk'], sets: ['dish'], gender: ['f'] }), n)).toBe(true);
     expect(nounFitsSlot(T({ include: ['kluk'], exclude: ['kluk'] }), n)).toBe(false);
-    expect(nounFitsSlot(T({ include: ['kluk'], tagsNone: n.tags.slice(0, 1) }), n)).toBe(n.tags.length === 0);
   });
 });
 

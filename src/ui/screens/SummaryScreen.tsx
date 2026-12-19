@@ -141,7 +141,7 @@ export default function SummaryScreen() {
             {sum.mistakes.map((m, i) => (
               <li key={i}>
                 <span className="grow" lang="cs">
-                  {m.prompt}
+                  {ru.tasks.mistakeText(m.prompt, m.exercise)}
                 </span>
                 {m.yourAnswer && (
                   <span className="strike" lang="cs">

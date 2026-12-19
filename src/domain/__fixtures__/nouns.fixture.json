@@ -60,7 +60,11 @@
   "tags": [
    "person"
   ],
+  "sets": [
+   "person"
+  ],
   "rank": 250,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -123,7 +127,11 @@
   "tags": [
    "person"
   ],
+  "sets": [
+   "person"
+  ],
   "rank": 180,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -185,7 +193,11 @@
   "tags": [
    "person"
   ],
+  "sets": [
+   "person"
+  ],
   "rank": 320,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -248,7 +260,11 @@
   "tags": [
    "animal"
   ],
+  "sets": [
+   "animal"
+  ],
   "rank": 210,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -312,7 +328,12 @@
    "family",
    "person"
   ],
+  "sets": [
+   "family",
+   "person"
+  ],
   "rank": 150,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -376,7 +397,12 @@
    "profession",
    "person"
   ],
+  "sets": [
+   "profession",
+   "person"
+  ],
   "rank": 400,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -424,7 +450,12 @@
    "name",
    "person"
   ],
+  "sets": [
+   "name",
+   "person"
+  ],
   "rank": 600,
+  "tier": 1,
   "irregular": false,
   "alt": true,
   "only": "sg"
@@ -490,7 +521,11 @@
   "tags": [
    "person"
   ],
+  "sets": [
+   "person"
+  ],
   "rank": 1,
+  "tier": 1,
   "irregular": true,
   "alt": true
  },
@@ -555,7 +590,11 @@
   "tags": [
    "person"
   ],
+  "sets": [
+   "person"
+  ],
   "rank": 90,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -618,7 +657,12 @@
    "profession",
    "person"
   ],
+  "sets": [
+   "profession",
+   "person"
+  ],
   "rank": 260,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -683,7 +727,12 @@
    "family",
    "person"
   ],
+  "sets": [
+   "family",
+   "person"
+  ],
   "rank": 120,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -747,7 +796,12 @@
    "profession",
    "person"
   ],
+  "sets": [
+   "profession",
+   "person"
+  ],
   "rank": 300,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -808,7 +862,12 @@
    "profession",
    "person"
   ],
+  "sets": [
+   "profession",
+   "person"
+  ],
   "rank": 420,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -869,7 +928,11 @@
   "tags": [
    "person"
   ],
+  "sets": [
+   "person"
+  ],
   "rank": 900,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -934,7 +997,12 @@
    "profession",
    "person"
   ],
+  "sets": [
+   "profession",
+   "person"
+  ],
   "rank": 700,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -999,7 +1067,12 @@
    "profession",
    "person"
   ],
+  "sets": [
+   "profession",
+   "person"
+  ],
   "rank": 1200,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -1060,7 +1133,11 @@
   "tags": [
    "building"
   ],
+  "sets": [
+   "building"
+  ],
   "rank": 800,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1121,7 +1198,11 @@
   "tags": [
    "furniture"
   ],
+  "sets": [
+   "furniture"
+  ],
   "rank": 350,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -1183,7 +1264,11 @@
   "tags": [
    "building"
   ],
+  "sets": [
+   "building"
+  ],
   "rank": 60,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -1245,7 +1330,12 @@
    "building",
    "institution"
   ],
+  "sets": [
+   "building",
+   "institution"
+  ],
   "rank": 380,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1307,7 +1397,12 @@
    "nature",
    "place"
   ],
+  "sets": [
+   "nature",
+   "place"
+  ],
   "rank": 330,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1367,7 +1462,11 @@
   "tags": [
    "place"
   ],
+  "sets": [
+   "place"
+  ],
   "rank": 650,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -1428,7 +1527,11 @@
   "tags": [
    "vehicle"
   ],
+  "sets": [
+   "vehicle"
+  ],
   "rank": 720,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1488,7 +1591,11 @@
   "tags": [
    "vehicle"
   ],
+  "sets": [
+   "vehicle"
+  ],
   "rank": 600,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -1551,7 +1658,12 @@
    "food",
    "event"
   ],
+  "sets": [
+   "food",
+   "event"
+  ],
   "rank": 750,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1612,7 +1724,12 @@
    "tool",
    "object"
   ],
+  "sets": [
+   "tool",
+   "object"
+  ],
   "rank": 900,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1672,7 +1789,11 @@
   "tags": [
    "drink"
   ],
+  "sets": [
+   "drink"
+  ],
   "rank": 1100,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -1732,7 +1853,11 @@
   "tags": [
    "room"
   ],
+  "sets": [
+   "room"
+  ],
   "rank": 500,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1793,7 +1918,12 @@
    "person",
    "family"
   ],
+  "sets": [
+   "person",
+   "family"
+  ],
   "rank": 80,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1854,7 +1984,12 @@
    "building",
    "institution"
   ],
+  "sets": [
+   "building",
+   "institution"
+  ],
   "rank": 140,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -1915,7 +2050,12 @@
    "object",
    "document"
   ],
+  "sets": [
+   "object",
+   "document"
+  ],
   "rank": 200,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -1977,7 +2117,12 @@
    "family",
    "person"
   ],
+  "sets": [
+   "family",
+   "person"
+  ],
   "rank": 230,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -2038,7 +2183,11 @@
   "tags": [
    "drink"
   ],
+  "sets": [
+   "drink"
+  ],
   "rank": 950,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -2100,7 +2249,12 @@
    "institution",
    "building"
   ],
+  "sets": [
+   "institution",
+   "building"
+  ],
   "rank": 1000,
+  "tier": 1,
   "irregular": false,
   "locPrep": "na"
  },
@@ -2147,7 +2301,11 @@
   "tags": [
    "geo"
   ],
+  "sets": [
+   "geo"
+  ],
   "rank": 170,
+  "tier": 1,
   "irregular": false,
   "alt": true,
   "only": "sg"
@@ -2196,7 +2354,12 @@
    "name",
    "person"
   ],
+  "sets": [
+   "name",
+   "person"
+  ],
   "rank": 1300,
+  "tier": 2,
   "irregular": false,
   "only": "sg"
  },
@@ -2258,7 +2421,12 @@
    "nature",
    "object"
   ],
+  "sets": [
+   "nature",
+   "object"
+  ],
   "rank": 2100,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -2318,7 +2486,11 @@
   "tags": [
    "place"
   ],
+  "sets": [
+   "place"
+  ],
   "rank": 270,
+  "tier": 1,
   "irregular": false,
   "locPrep": "na"
  },
@@ -2380,7 +2552,12 @@
    "building",
    "institution"
   ],
+  "sets": [
+   "building",
+   "institution"
+  ],
   "rank": 880,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -2426,7 +2603,11 @@
   "tags": [
    "object"
   ],
+  "sets": [
+   "object"
+  ],
   "rank": 360,
+  "tier": 1,
   "irregular": true,
   "alt": true,
   "only": "pl"
@@ -2488,7 +2669,11 @@
   "tags": [
    "abstract"
   ],
+  "sets": [
+   "abstract"
+  ],
   "rank": 1400,
+  "tier": 2,
   "irregular": false,
   "alt": true
  },
@@ -2549,7 +2734,11 @@
   "tags": [
    "furniture"
   ],
+  "sets": [
+   "furniture"
+  ],
   "rank": 1600,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -2609,7 +2798,11 @@
   "tags": [
    "furniture"
   ],
+  "sets": [
+   "furniture"
+  ],
   "rank": 1250,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -2669,7 +2862,11 @@
   "tags": [
    "vehicle"
   ],
+  "sets": [
+   "vehicle"
+  ],
   "rank": 1500,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -2729,7 +2926,11 @@
   "tags": [
    "body"
   ],
+  "sets": [
+   "body"
+  ],
   "rank": 1700,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -2790,7 +2991,12 @@
    "object",
    "abstract"
   ],
+  "sets": [
+   "object",
+   "abstract"
+  ],
   "rank": 100,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -2850,7 +3056,11 @@
   "tags": [
    "abstract"
   ],
+  "sets": [
+   "abstract"
+  ],
   "rank": 620,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -2912,7 +3122,12 @@
    "place",
    "geo"
   ],
+  "sets": [
+   "place",
+   "geo"
+  ],
   "rank": 110,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -2973,7 +3188,11 @@
   "tags": [
    "vehicle"
   ],
+  "sets": [
+   "vehicle"
+  ],
   "rank": 190,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -3034,7 +3253,11 @@
   "tags": [
    "object"
   ],
+  "sets": [
+   "object"
+  ],
   "rank": 440,
+  "tier": 1,
   "irregular": false,
   "alt": true
  },
@@ -3096,7 +3319,11 @@
   "tags": [
    "food"
   ],
+  "sets": [
+   "food"
+  ],
   "rank": 1350,
+  "tier": 2,
   "irregular": false,
   "alt": true
  },
@@ -3158,7 +3385,12 @@
    "building",
    "institution"
   ],
+  "sets": [
+   "building",
+   "institution"
+  ],
   "rank": 1150,
+  "tier": 2,
   "irregular": true,
   "alt": true
  },
@@ -3220,7 +3452,12 @@
    "nature",
    "geo"
   ],
+  "sets": [
+   "nature",
+   "geo"
+  ],
   "rank": 560,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -3280,7 +3517,11 @@
   "tags": [
    "building"
   ],
+  "sets": [
+   "building"
+  ],
   "rank": 1450,
+  "tier": 2,
   "irregular": false,
   "locPrep": "na"
  },
@@ -3341,7 +3582,11 @@
   "tags": [
    "body"
   ],
+  "sets": [
+   "body"
+  ],
   "rank": 520,
+  "tier": 1,
   "irregular": false
  },
  {
@@ -3402,7 +3647,12 @@
    "animal",
    "food"
   ],
+  "sets": [
+   "animal",
+   "food"
+  ],
   "rank": 2300,
+  "tier": 2,
   "irregular": false
  },
  {
@@ -3462,7 +3712,11 @@
   "tags": [
    "animal"
   ],
+  "sets": [
+   "animal"
+  ],
   "rank": 2600,
+  "tier": 2,
   "irregular": false,
   "alt": true
  },
@@ -3523,7 +3777,11 @@
   "tags": [
    "building"
   ],
+  "sets": [
+   "building"
+  ],
   "rank": 850,
+  "tier": 1,
   "irregular": false,
   "locPrep": "na"
  },
@@ -3584,7 +3842,11 @@
   "tags": [
    "place"
   ],
+  "sets": [
+   "place"
+  ],
   "rank": 480,
+  "tier": 1,
   "irregular": false,
   "locPrep": "na"
  },
@@ -3646,7 +3908,12 @@
    "abstract",
    "event"
   ],
+  "sets": [
+   "abstract",
+   "event"
+  ],
   "rank": 1900,
+  "tier": 2,
   "irregular": false
  }
 ]

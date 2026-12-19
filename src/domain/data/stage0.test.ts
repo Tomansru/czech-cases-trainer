@@ -1,6 +1,6 @@
-/** Validator of the E0.2 sentence pairs (and a cross-check against the real dictionary when it is present). */
+/** Validator of the E0.2 sentence pairs and a cross-check against the real dictionary. */
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { CASE_PAIRS, sameAsRussian } from './stage0';
 import { splitEnding } from '../endings';
@@ -43,7 +43,7 @@ describe('E0.2 pairs', () => {
     expect(share).toBeLessThanOrEqual(0.6);
   });
 
-  it.skipIf(!existsSync(NOUNS))('forms and patterns agree with the dictionary', () => {
+  it('forms and patterns agree with the dictionary', () => {
     const nouns = JSON.parse(readFileSync(NOUNS, 'utf8')) as Noun[];
     const byLemma = new Map(nouns.map((n) => [n.lemma.toLocaleLowerCase('cs'), n]));
     const bad: string[] = [];

@@ -1,13 +1,6 @@
-/** Layout and form primitives: Card, ProgressBar, Segmented, Chip, Switch, Field, Tabs, Spinner. */
-import { useId, useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
+/** Layout and form primitives: ProgressBar, Segmented, Chip, Switch, Field, Tabs, Spinner. */
+import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 
-export function Card({ className, children, ...rest }: HTMLAttributes<HTMLElement> & { className?: string }) {
-  return (
-    <section className={['card', className ?? ''].join(' ').trim()} {...rest}>
-      {children}
-    </section>
-  );
-}
 
 export interface ProgressBarProps {
   /** 0..1 */

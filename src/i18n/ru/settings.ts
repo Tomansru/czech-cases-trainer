@@ -1,4 +1,5 @@
-export const SE = {
+/** Settings screen. */
+const text = {
   title: 'Настройки',
   theme: 'Тема',
   themeOpts: [['system', 'Системная'], ['light', 'Светлая'], ['dark', 'Тёмная']] as const,
@@ -9,7 +10,6 @@ export const SE = {
   keysOpts: [['auto', 'Авто'], ['always', 'Всегда'], ['never', 'Скрыть']] as const,
   goal: 'Дневная цель',
   goalHint: 'Сколько заданий в день. Показывается кольцом на главной.',
-  sound: 'Звук верно/неверно',
   data: 'Данные',
   dataNote: 'Прогресс хранится только в этом браузере. Чтобы перенести его на другое устройство или сохранить копию, экспортируйте файл и импортируйте его там.',
   export: 'Экспорт в файл',
@@ -29,7 +29,9 @@ export const SE = {
   licenseTitle: 'Источники и лицензии',
 };
 
-export const ABOUT_SOURCES: { name: string; href: string; what: string; license: string }[] = [
+const aboutSources: { name: string; href: string; what: string; license: string }[] = [
   { name: 'Викисловарь (чешский, английский, русский) через kaikki.org', href: 'https://kaikki.org', what: 'падежные формы, род, переводы', license: 'CC BY-SA 4.0 / GFDL' },
   { name: 'FrequencyWords (hermitdave), OpenSubtitles 2018', href: 'https://github.com/hermitdave/FrequencyWords', what: 'частотность слов', license: 'данные CC BY-SA 4.0, код MIT' },
 ];
+
+export const settings = { ...text, aboutSources };

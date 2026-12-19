@@ -25,7 +25,7 @@ function isNewUnit(u: UnitState | undefined): boolean {
   return !u || u.box === 0;
 }
 
-export function unitWeight(
+function unitWeight(
   key: string,
   states: Record<string, UnitState>,
   opts: PickUnitOptions,

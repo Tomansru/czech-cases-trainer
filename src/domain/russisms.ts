@@ -10,7 +10,7 @@ export interface Russism {
   text: string;
 }
 
-export const RUSSISMS: Russism[] = [
+const RUSSISMS: Russism[] = [
   { case: 7, number: 'pl', vzory: ['pán', 'hrad', 'město', 'muž', 'stroj'], endings: ['ami'], text: 'Это русское окончание -ами: у мужского и среднего рода в 7. pádě мн. ч. -y / -i (s pány, s městy, s muži).' },
   { case: 6, number: 'pl', vzory: ['pán', 'hrad', 'město'], endings: ['ach', 'ách'], text: 'Это русское окончание -ах: у мужского и среднего рода в 6. pádě мн. ч. -ech / -ích (o pánech, ve městech).' },
   { case: 3, number: 'pl', vzory: ['pán', 'hrad', 'město'], endings: ['am', 'ám'], text: 'Это русское окончание -ам: у мужского и среднего рода в 3. pádě мн. ч. -ům (pánům, městům).' },

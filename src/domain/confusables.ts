@@ -10,7 +10,7 @@ export interface ConfusablePair {
 }
 
 /** Same-number case pairs that are confused (2↔4, 3↔6, 1↔4, 1↔5). */
-export const CONFUSABLE_CASES: [CaseNo, CaseNo][] = [
+const CONFUSABLE_CASES: [CaseNo, CaseNo][] = [
   [2, 4],
   [3, 6],
   [1, 4],
