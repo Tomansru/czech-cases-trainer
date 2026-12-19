@@ -200,7 +200,8 @@ export function TaskView({ s, plaque, showKeys, dialogOpen, menuOpen, closeMenu,
             options={task.options.map((o) => ({
               id: o.id,
               label: o.label,
-              sub: o.hint ?? (CONSONANT_LETTERS[o.id] ? <span lang="cs">{CONSONANT_LETTERS[o.id]}</span> : undefined),
+              // The letter lists are the answer itself, so they appear only after answering.
+              sub: o.hint ?? (answered && CONSONANT_LETTERS[o.id] ? <span lang="cs">{CONSONANT_LETTERS[o.id]}</span> : undefined),
             }))}
             answered={answered}
             marks={marks}
