@@ -23,7 +23,7 @@ async function renderPath(path: string): Promise<string> {
   return new Response(prelude).text();
 }
 
-/** Every file to write into dist: one HTML per route, 404.html, sitemap.xml, robots.txt, manifest.json. */
+/** Every file to write into dist: one HTML per route, 404.html, sitemap.xml, robots.txt, manifest.webmanifest. */
 export async function buildSite(template: string): Promise<{ file: string; content: string }[]> {
   const files: { file: string; content: string }[] = [];
   for (const r of SITE_ROUTES) {

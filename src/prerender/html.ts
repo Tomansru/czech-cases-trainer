@@ -11,7 +11,7 @@ const NOINDEX = '<meta name="robots" content="noindex" />';
 
 /** Preview image (public/og.png, source scripts/build/assets/og.svg) and the icons (public/). */
 export const OG_IMAGE = { path: '/og.png', width: 1200, height: 630 } as const;
-export const MANIFEST_FILE = 'manifest.json';
+export const MANIFEST_FILE = 'manifest.webmanifest';
 const MANIFEST_ICONS = [
   { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
   { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
@@ -142,7 +142,7 @@ export function robotsTxt(): string {
   return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
 }
 
-/** manifest.json: installable-site metadata (no service worker). */
+/** manifest.webmanifest: installable-site metadata (no service worker). */
 export function manifestJson(): string {
   const manifest = {
     name: ru.seo.site.name,

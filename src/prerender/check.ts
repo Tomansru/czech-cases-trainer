@@ -112,7 +112,7 @@ export function checkSite(routes: readonly SiteRoute[], read: ReadFile, exists: 
   return errors;
 }
 
-/** manifest.json parses, and every icon it lists exists in dist. */
+/** manifest.webmanifest parses, and every icon it lists exists in dist. */
 function checkManifest(read: ReadFile, exists: FileExists): string[] {
   const raw = read(MANIFEST_FILE);
   if (raw === null) return [`no ${MANIFEST_FILE}`];
