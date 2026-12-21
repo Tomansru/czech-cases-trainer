@@ -83,8 +83,8 @@ describe('checkSite', () => {
     const files = goodDist();
     files.delete('og.png');
     files.delete('icon-512.png');
-    expect(check(files)).toEqual(['no og.png', 'manifest.webmanifest: icon /icon-512.png is not in dist']);
+    expect(check(files)).toEqual(['no og.png', 'manifest.json: icon /icon-512.png is not in dist']);
     files.delete(MANIFEST_FILE);
-    expect(check(files)).toContain('no manifest.webmanifest');
+    expect(check(files)).toContain('no manifest.json');
   });
 });
