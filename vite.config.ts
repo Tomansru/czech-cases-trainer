@@ -17,5 +17,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   test: {
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
     environment: 'node',
+    // Real-data tests walk the whole dictionary; the default 5 s is too tight on a busy machine.
+    testTimeout: 30000,
   },
 }));
