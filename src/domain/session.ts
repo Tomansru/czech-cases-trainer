@@ -1,7 +1,8 @@
 /**
  * Exercise session as a pure state machine (SPEC §7, §10).
  *
- *   let s = createSession(config, progress, deps);       // phase 'question' (or 'done' + emptyReason)
+ *   let s = createSession(config, progress, deps);       // phase 'question' (or 'memorise' / 'done' + emptyReason)
+ *   s = memorised(s);                                     // stage 2: «Запомните» card → 'question'
  *   s = answer(s, input, deps, { rtMs, nowIso });        // → 'feedback' (or next step of a multi-step task)
  *   s = hint(s);                                          // reveal next support / give up
  *   s = next(s, deps);                                    // → next 'question' or 'done'
@@ -10,13 +11,14 @@
  * All functions return a NEW state; the state is plain JSON (can be saved to localStorage).
  * `state.progress` is the updated progress — persist it after every answer.
  */
-import type { AnswerInput, Box, CellRef, Layer, Level, Progress, Settings, SupportKey, Supports, Task, Vzor } from './types';
+import type { AnswerInput, Box, CaseNumber, CellRef, Layer, Level, Progress, Settings, SupportKey, Supports, Task, Vzor } from './types';
 import type { Dictionary } from './dictionary';
 import type { TemplateSet } from './templates';
 import { mulberry32 } from './rng';
 import { clampLevel, getLevelState, revealNext, supportsFor, type LevelChange } from './hints';
 import { newUnitLimit } from './scheduler';
-import { unitKey } from './cases';
+import { numbersFor, unitKey } from './cases';
+import { memoriseCells } from './portions';
 import {
   buildReviewQueue, generateTask, sentenceLevelFields, SESSION_DEFAULTS, type ForcedSpec, type GenContext, type GenMemo, type HistoryEntry, type SessionConfig,
 } from './generators';
@@ -42,7 +44,8 @@ export interface AnswerMeta {
   nowIso: string;
 }
 
-type SessionPhase = 'question' | 'feedback' | 'done';
+/** 'memorise' — stage 2: the «Запомните» card is shown before the task (not graded, no record) */
+type SessionPhase = 'memorise' | 'question' | 'feedback' | 'done';
 export type EmptyReason = 'noDictionary' | 'noTemplates' | 'noTasks' | 'nothingDue';
 
 export interface TaskRecord {
@@ -59,6 +62,12 @@ export interface TaskRecord {
   layer?: Layer;
 }
 
+/** «Запомните» card: cells of the pattern word shown before the first task of a new portion (SPEC §7.2). */
+export interface MemoriseCard {
+  vzor: Vzor;
+  cells: CaseNumber[];
+}
+
 export interface SessionState {
   config: SessionConfig;
   rngState: number;
@@ -73,6 +82,8 @@ export interface SessionState {
   /** main part length; 0 = unlimited */
   length: number;
   task: Task | null;
+  /** the card of the 'memorise' phase; null in other phases */
+  memorise: MemoriseCard | null;
   /** supports currently visible (task level + revealed by «Подсказка») */
   supports: Supports | null;
   revealed: SupportKey[];
@@ -110,6 +121,7 @@ export function createSession(config: SessionConfig, progress: Progress, deps: S
     mainAnswered: 0,
     length,
     task: null,
+    memorise: null,
     supports: null,
     revealed: [],
     stepIndex: 0,
@@ -220,8 +232,24 @@ function tryGenerate(s: SessionState, deps: SessionDeps, origin: Task['origin'],
   return { ...withTask(s, res.task, res.memo, res.introducedNew), rngState: r.getState() };
 }
 
-/** Produce the next task (or finish). */
+/** Stage 2: the card to show before this task — the portions it touches in which no cell has been answered yet. */
+function memoriseCard(s: SessionState): MemoriseCard | null {
+  const t = s.task;
+  if (s.config.stage !== 2 || !t || !('layer' in t) || t.layer !== 'pattern') return null;
+  const targets = t.kind === 'form' ? [t.cell] : t.kind === 'reverse' ? [t.source] : t.cells.map((c) => c.cell);
+  const numbers = numbersFor(s.config.number ?? SESSION_DEFAULTS.number);
+  const cells = memoriseCells(s.progress, t.lexeme.vzor, targets, numbers, s.config.usePortions ?? true);
+  return cells ? { vzor: t.lexeme.vzor, cells } : null;
+}
+
+/** Produce the next task (or finish); a task on a new stage-2 portion starts with the «Запомните» card. */
 function advance(s: SessionState, deps: SessionDeps): SessionState {
+  const r = nextTask(s, deps);
+  const card = r.phase === 'question' ? memoriseCard(r) : null;
+  return card ? { ...r, phase: 'memorise', memorise: card } : { ...r, memorise: null };
+}
+
+function nextTask(s: SessionState, deps: SessionDeps): SessionState {
   if (s.part === 'main') {
     const mainOpen = s.length === 0 || s.mainAnswered < s.length;
     if (mainOpen) {
@@ -259,6 +287,12 @@ function advance(s: SessionState, deps: SessionDeps): SessionState {
 
 // ---------------------------------------------------------------- public actions
 
+/** «Запомнил» on the «Запомните» card: the task itself is shown (not graded, progress untouched). */
+export function memorised(s: SessionState): SessionState {
+  if (s.phase !== 'memorise') return s;
+  return { ...s, phase: 'question', memorise: null };
+}
+
 export function next(s: SessionState, deps: SessionDeps): SessionState {
   if (s.phase !== 'feedback') return s;
   return advance({ ...s, banner: null }, deps);
@@ -283,7 +317,7 @@ export function markTableUsed(s: SessionState): SessionState {
 export function finish(s: SessionState, deps: SessionDeps, opts: { skipErrors?: boolean } = {}): SessionState {
   if (s.phase === 'done') return s;
   if (opts.skipErrors || s.part === 'errors' || s.errorQueue.length === 0 || s.config.errorsRound === false) {
-    return { ...s, phase: 'done', task: null, supports: null };
+    return { ...s, phase: 'done', task: null, memorise: null, supports: null };
   }
   return advance({ ...s, part: 'errors', banner: null }, deps);
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { LEVEL_SUPPORTS, changedSupportName, effectiveLevel, initialLevelState, levelRange, recordLevelResult, revealNext, supportsFor } from './hints';
+import { LEVEL_SUPPORTS, changedSupportName, clampLevel, effectiveLevel, initialLevelState, levelChoices, levelRange, recordLevelResult, revealNext, supportsFor } from './hints';
+import { vzorUnitKeys } from './mastery';
 import { progress } from './__fixtures__';
 import type { Level, ScopeLevelState } from './types';
 
@@ -15,11 +16,19 @@ describe('hint ladder (SPEC §6)', () => {
   });
 
   it('ranges per stage', () => {
-    expect(levelRange('m2:pán')).toEqual([1, 3]);
+    expect(levelRange('m2:pán')).toEqual([3, 3]);
     expect(levelRange('m3:hrad')).toEqual([1, 4]);
     expect(levelRange('m4:all')).toEqual([2, 4]);
     expect(levelRange('m5')).toEqual([3, 6]);
     expect(levelRange('m6')).toEqual([4, 6]);
+  });
+
+  it('stage 2 has the single level L3: no choice, stored lower levels are clamped', () => {
+    expect(levelChoices('m2:pán')).toEqual([]);
+    expect(levelChoices('m3:pán')).toEqual([1, 2, 3, 4]);
+    expect(clampLevel(1, 'm2:pán')).toBe(3);
+    expect(initialLevelState('m2:pán', progress()).level).toBe(3);
+    expect(supportsFor(3)).toMatchObject({ table: false, cell: false });
   });
 
   it('reveal order O5/O6 → O4 → O3 → O2 → O1 → give up', () => {
@@ -77,8 +86,20 @@ describe('hint ladder (SPEC §6)', () => {
 
   it('new scope starts one level higher when the junior scope is at max', () => {
     const p = progress();
+    expect(initialLevelState('m4:mi', p).level).toBe(2);
+    p.levels['m3:hrad'] = { level: 4, auto: true, window: [] };
+    p.levels['m3:stroj'] = { level: 4, auto: true, window: [] };
+    expect(initialLevelState('m4:mi', p).level).toBe(3);
+  });
+
+  it('stage 3 starts at L2 when the pattern table is mastered in stage 2', () => {
+    const p = progress();
     expect(initialLevelState('m3:pán', p).level).toBe(1);
-    p.levels['m2:pán'] = { level: 3, auto: true, window: [] };
+    const u = { box: 4 as const, due: 0, last: 0, seen: 4, correct: 4, wrong: 0, streak: 4, ema: 1 };
+    const keys = vzorUnitKeys('pán');
+    for (const k of keys.slice(1)) p.units.pattern[k] = u;
+    expect(initialLevelState('m3:pán', p).level).toBe(1);
+    p.units.pattern[keys[0]] = u;
     expect(initialLevelState('m3:pán', p).level).toBe(2);
   });
 

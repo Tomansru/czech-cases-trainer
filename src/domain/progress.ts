@@ -168,7 +168,6 @@ export function resetStage(p: Progress, stage: number): Progress {
     case 2:
       q.units.pattern = {};
       q.portions = {};
-      dropScopes('m2');
       break;
     case 3:
     case 4:

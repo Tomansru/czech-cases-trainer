@@ -7,7 +7,6 @@ import type { AnswerInput, CaseNumber, Level, NumberKey, SentenceTask, Task, Vzo
 import type { SessionConfig } from '../../domain/session';
 import { CASES, CASE_INFO, GENDER_LABEL, VZORY, cellKey } from '../../domain/cases';
 import { triggerLabel } from '../../domain/templates';
-import { LEVEL_NAMES } from '../../domain/hints';
 import { useSession } from '../../app/useSession';
 import { useDictionary, useTemplates } from '../../app/useData';
 import { useAppStore } from '../../app/store';
@@ -24,7 +23,7 @@ function SupportBadges({ task, supports }: { task: Task; supports: NonNullable<R
   if (supports.vzor) b.push(`vzor: ${task.lexeme.vzor}`);
   if (supports.caseName) b.push(CASE_INFO[task.cell.case].label);
   if (task.kind === 'form' || task.showNumber) b.push(task.cell.number === 'sg' ? 'ед.' : 'мн.');
-  return <p className="muted">{b.join(' · ')} · L{task.level} «{LEVEL_NAMES[task.level]}»</p>;
+  return <p className="muted">{b.join(' · ')} · L{task.level} «{ru.levelNames[task.level]}»</p>;
 }
 
 function Sentence({ task, reveal }: { task: SentenceTask; reveal: boolean }) {
@@ -376,7 +375,13 @@ export default function DebugScreen() {
       </fieldset>
 
       {s.state?.emptyReason && <p className="bad">{ru.empty[s.state.emptyReason]}</p>}
-      {s.task && s.phase !== 'done' && <TaskView key={`${s.task.seq}-${s.state?.stepIndex ?? 0}`} s={s} />}
+      {s.phase === 'memorise' && s.state?.memorise && (
+        <p>
+          {ru.session.memoTitle}: <span lang="cs">{s.state.memorise.vzor}</span> — {s.state.memorise.cells.map((c) => cellKey(c.case, c.number)).join(', ')}{' '}
+          <button onClick={s.memorised}>{ru.session.memoDone}</button>
+        </p>
+      )}
+      {s.task && s.phase !== 'done' && s.phase !== 'memorise' && <TaskView key={`${s.task.seq}-${s.state?.stepIndex ?? 0}`} s={s} />}
 
       {s.summary && !s.state?.emptyReason && (
         <div className="task">

@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import type { LevelChoice, SessionState } from '../../domain/session';
-import { changedSupportName, LEVEL_NAMES } from '../../domain/hints';
+import { changedSupportName } from '../../domain/hints';
 import { toggleStar } from '../../domain/progress';
 import { useAppStore } from '../../app/store';
 import { loadSavedSession, useAppSession } from '../../app/sessionContext';
@@ -14,6 +14,7 @@ import { ru } from '../../i18n/ru';
 import { Button, ButtonLink, Modal, Sheet, VzorTable } from '../components';
 import { SessionHeader } from '../session/SessionHeader';
 import { TaskView } from '../session/TaskView';
+import { MemoriseView } from '../session/MemoriseView';
 import '../session/session.css';
 import { paths } from '../../app/routes';
 
@@ -50,9 +51,9 @@ export default function SessionScreen() {
       let text: string;
       if (c === 'exam') text = ru.session.plaqueExam;
       else if (c === 'auto') text = ru.session.plaqueAuto;
-      else if (c > from) text = ru.session.plaqueUp(c, LEVEL_NAMES[c], changedSupportName(from, c));
+      else if (c > from) text = ru.session.plaqueUp(c, ru.levelNames[c], changedSupportName(from, c));
       else if (c < from) text = ru.session.plaqueDown(c, changedSupportName(from, c));
-      else text = ru.session.plaqueManual(c, LEVEL_NAMES[c]);
+      else text = ru.session.plaqueManual(c, ru.levelNames[c]);
       session.setSessionLevel(c);
       setPlaque({ seq: t.seq, text });
       setMenuOpen(false);
@@ -98,25 +99,29 @@ export default function SessionScreen() {
   return (
     <>
       <SessionHeader s={s} onExit={() => setExitOpen(true)} menuOpen={menuOpen} setMenuOpen={setMenuOpen} onLevel={onLevel} />
-      <TaskView
-        key={task.seq}
-        s={s}
-        plaque={plaqueText}
-        showKeys={showKeys}
-        dialogOpen={exitOpen || refOpen}
-        menuOpen={menuOpen}
-        closeMenu={() => setMenuOpen(false)}
-        onExit={() => setExitOpen(true)}
-        onRef={() => {
-          session.markTableUsed();
-          setRefOpen(true);
-        }}
-        answer={session.answer}
-        hint={session.hint}
-        next={session.next}
-        starred={starred}
-        onStar={() => lex && session.updateProgress((p) => toggleStar(p, lex.id))}
-      />
+      {s.phase === 'memorise' && s.memorise ? (
+        <MemoriseView card={s.memorise} dialogOpen={exitOpen} onDone={session.memorised} onExit={() => setExitOpen(true)} />
+      ) : (
+        <TaskView
+          key={task.seq}
+          s={s}
+          plaque={plaqueText}
+          showKeys={showKeys}
+          dialogOpen={exitOpen || refOpen}
+          menuOpen={menuOpen}
+          closeMenu={() => setMenuOpen(false)}
+          onExit={() => setExitOpen(true)}
+          onRef={() => {
+            session.markTableUsed();
+            setRefOpen(true);
+          }}
+          answer={session.answer}
+          hint={session.hint}
+          next={session.next}
+          starred={starred}
+          onStar={() => lex && session.updateProgress((p) => toggleStar(p, lex.id))}
+        />
+      )}
       <Modal
         open={exitOpen}
         onClose={() => setExitOpen(false)}

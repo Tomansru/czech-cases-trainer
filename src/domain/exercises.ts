@@ -4,7 +4,7 @@
  * Titles: `ru.exercises[id]` (the exercise id is the i18n key).
  */
 import type { ExerciseId, Level } from './types';
-import { levelRange } from './hints';
+import { levelChoices } from './hints';
 
 export type StageId = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export const STAGE_IDS: readonly StageId[] = [0, 1, 2, 3, 4, 5, 6];
@@ -53,14 +53,10 @@ export function stageChoices(stage: StageId): ExerciseChoice[] {
   return ['auto', ...(p.exercises.length > 1 ? p.exercises : []), ...(p.exam ? (['exam'] as const) : [])];
 }
 
-/** Hint levels selectable for a stage (SPEC §6.3); empty when the stage has none. */
+/** Hint levels selectable for a stage (SPEC §6.3); empty when the stage has none or a single one (stage 2). */
 export function stageLevels(stage: StageId): Level[] {
   const scope = STAGE_PLAN[stage].levelScope;
-  if (!scope) return [];
-  const [lo, hi] = levelRange(scope);
-  const out: Level[] = [];
-  for (let l = lo; l <= hi; l++) out.push(l as Level);
-  return out;
+  return scope ? levelChoices(scope) : [];
 }
 
 /** The stage mix alternates choice and input, so the session «Режим ответа» applies. */

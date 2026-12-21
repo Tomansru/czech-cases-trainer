@@ -5,7 +5,6 @@ import type { CaseNo, Gender, Level, Vzor } from '../../domain/types';
 import { stageChoices, stageHasAnswerMode, stageLevels, type ExerciseChoice, type StageId } from '../../domain/exercises';
 import { isE15Available } from '../../domain/generators';
 import { CASES, CASE_INFO, GENDERS, VZORY_BY_GENDER } from '../../domain/cases';
-import { LEVEL_NAMES } from '../../domain/hints';
 import { useAppSession } from '../../app/sessionContext';
 import { paths } from '../../app/routes';
 import { ru } from '../../i18n/ru';
@@ -163,7 +162,7 @@ export default function SetupScreen({ stage }: { stage: StageId }) {
         {levels.length > 0 && form.exercise !== 'exam' && (
           <Field
             label={ru.setup.level}
-            hint={form.level === 'auto' ? ru.setup.levelAutoHint : ru.setup.levelFixedHint(form.level, LEVEL_NAMES[form.level])}
+            hint={form.level === 'auto' ? ru.setup.levelAutoHint : ru.setup.levelFixedHint(form.level, ru.levelNames[form.level])}
           >
             <Segmented<'auto' | Level>
               label={ru.setup.level}
@@ -171,7 +170,7 @@ export default function SetupScreen({ stage }: { stage: StageId }) {
               onChange={(v) => set('level', v)}
               options={[
                 { value: 'auto', label: ru.setup.levelAuto },
-                ...levels.map((l) => ({ value: l, label: `L${l}`, title: LEVEL_NAMES[l] })),
+                ...levels.map((l) => ({ value: l, label: `L${l}`, title: ru.levelNames[l] })),
               ]}
             />
           </Field>

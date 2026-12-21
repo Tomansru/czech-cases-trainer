@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import type { Gender, Vzor } from '../../domain/types';
 import type { SessionConfig } from '../../domain/session';
-import { STAGE_PLAN, stageChoices, type StageId } from '../../domain/exercises';
+import { STAGE_PLAN, stageChoices, stageLevels, type StageId } from '../../domain/exercises';
 import { isE15Available } from '../../domain/generators';
 import { GENDERS, VZORY_BY_GENDER } from '../../domain/cases';
 import { PATTERNS } from '../../domain/vzory';
@@ -130,7 +130,7 @@ export default function StageScreen({ stage }: { stage: StageId }) {
                   <span className="muted small">{r.note}</span>
                   <ProgressBar value={r.value} label={ru.home.masteredLabel(Math.round(r.value * 100))} className="stage-row-bar" />
                 </span>
-                <Badge title={ru.stage.levelTitle}>{r.level}</Badge>
+                {stageLevels(stage).length > 0 && <Badge title={ru.stage.levelTitle}>{r.level}</Badge>}
                 <ButtonLink to={paths.setup(stage, r.setupQuery)}>{ru.stage.setup}</ButtonLink>
                 <Button variant="primary" onClick={() => run(r.config)}>
                   {ru.stage.train}

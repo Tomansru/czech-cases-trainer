@@ -6,7 +6,7 @@ import type { AnswerInput, CellRef, Task } from './types';
 import { mulberry32 } from './rng';
 import { applyEvents } from './progress';
 import { advancePortions } from './portions';
-import { effectiveLevel, getLevelState, recordLevelResult, type LevelChange } from './hints';
+import { effectiveLevel, getLevelState, levelChoices, recordLevelResult, type LevelChange } from './hints';
 import { repeatOffset } from './scheduler';
 import { parseUnitKey, unitKey } from './cases';
 import type { ForcedSpec } from './generators';
@@ -101,12 +101,12 @@ export function finishTask(
     if (e.layer === 'pattern') progress = advancePortions(progress, parseUnitKey(e.key).vzor);
   }
 
-  // ---- hint-level window
+  // ---- hint-level window (a scope with a single level — stage 2 — has nothing to adjust)
   let banner: LevelChange | null = null;
   const levelChanges = [...s.levelChanges];
   const scope = 'scope' in task ? task.scope : null;
   const autoLevel = s.config.level === undefined || s.config.level === 'auto';
-  if (scope && (task.kind === 'form' || task.kind === 'sentence') && autoLevel) {
+  if (scope && (task.kind === 'form' || task.kind === 'sentence') && autoLevel && levelChoices(scope).length > 0) {
     const st = getLevelState(scope, progress);
     const { state, change } = recordLevelResult(st, scope, res.feedback.correct);
     progress = { ...progress, levels: { ...progress.levels, [scope]: state } };

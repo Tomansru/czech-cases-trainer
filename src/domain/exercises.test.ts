@@ -10,7 +10,7 @@ describe('exercise registry', () => {
 
   it('hint levels and answer mode per stage', () => {
     expect(stageLevels(0)).toEqual([]);
-    expect(stageLevels(2)).toEqual([1, 2, 3]);
+    expect(stageLevels(2)).toEqual([]); // a single level, L3: nothing to choose
     expect(stageLevels(4)).toEqual([2, 3, 4]);
     expect(stageLevels(6)).toEqual([4, 5, 6]);
     expect(STAGE_IDS.filter(stageHasAnswerMode)).toEqual([2, 3, 4, 5]);

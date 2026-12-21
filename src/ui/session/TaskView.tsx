@@ -53,6 +53,7 @@ export function TaskView({ s, plaque, showKeys, dialogOpen, menuOpen, closeMenu,
   const [grid, setGrid] = useState<Set<string>>(new Set());
   const [num, setNum] = useState<NumberKey | null>(null);
   const [ack, setAck] = useState(0);
+  const [tableOpen, setTableOpen] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   const fbRef = useRef<HTMLDivElement>(null);
 
@@ -397,6 +398,15 @@ export function TaskView({ s, plaque, showKeys, dialogOpen, menuOpen, closeMenu,
   const tableNode = tableSupport ? (
     <VzorTable vzor={tableSupport.lexeme.vzor} highlight={supports?.cell ? tableSupport.cell : null} compact />
   ) : null;
+  // L2: the table is at hand but closed; opening it is free (not a hint). Open at L1 and when revealed by «Подсказка».
+  const foldable = !!tableSupport && !supports?.cell && !s.revealed.includes('table');
+  const tableShown = !foldable || tableOpen;
+  const onTableToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => setTableOpen(e.currentTarget.open);
+  const tableLabel = tableSupport ? (
+    <span>
+      {tableShown ? ru.session.tableTitle : ru.session.tableShow} <span lang="cs">{tableSupport.lexeme.vzor}</span>
+    </span>
+  ) : null;
 
   return (
     <div className={`s-wrap${tableNode ? ' has-aside' : ''}`}>
@@ -412,9 +422,9 @@ export function TaskView({ s, plaque, showKeys, dialogOpen, menuOpen, closeMenu,
           )}
           <TaskCard s={s} filled={filled} />
           {tableNode && tableSupport && (
-            <details className="o2-mobile" open>
+            <details className="o2-mobile" open={tableShown} onToggle={onTableToggle}>
               <summary>
-                {ru.session.tableMobile(tableSupport.lexeme.vzor)}
+                {tableLabel}
                 <span className="spacer" />
                 <Icon name="down" size="sm" />
               </summary>
@@ -429,7 +439,17 @@ export function TaskView({ s, plaque, showKeys, dialogOpen, menuOpen, closeMenu,
           </div>
         </main>
         <aside className="s-aside" aria-label={ru.session.supportAside}>
-          {tableNode && tableSupport && (
+          {tableNode && foldable && (
+            <details className="card o2-aside" open={tableOpen} onToggle={onTableToggle}>
+              <summary>
+                {tableLabel}
+                <span className="spacer" />
+                <Icon name="down" size="sm" />
+              </summary>
+              <div>{tableNode}</div>
+            </details>
+          )}
+          {tableNode && !foldable && (
             <div className="card">
               <h2 className="small muted aside-title">{supports?.cell ? ru.session.tableTitleHl : ru.session.tableTitle}</h2>
               {tableNode}

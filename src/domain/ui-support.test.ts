@@ -90,20 +90,20 @@ describe('roadmap aggregates', () => {
 
 describe('setSessionLevel', () => {
   it('applies a manual level to an untouched form task and fixes the scope', () => {
-    let s = createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], usePortions: false, length: 5, seed: 3 }, progress(), deps);
+    let s = createSession({ stage: 3, exercise: 'E3.2', vzory: ['pán'], length: 5, seed: 3 }, progress(), deps);
     expect(s.task!.kind).toBe('form');
     s = setSessionLevel(s, 3);
     const t = s.task as Extract<typeof s.task, { kind: 'form' }>;
     expect(t!.level).toBe(3);
     expect(s.supports).toMatchObject({ table: false, cell: false, vzor: true });
-    expect(s.progress.levels['m2:pán']).toMatchObject({ level: 3, auto: false });
+    expect(s.progress.levels['m3:pán']).toMatchObject({ level: 3, auto: false });
     s = setSessionLevel(s, 'auto');
-    expect(s.progress.levels['m2:pán'].auto).toBe(true);
+    expect(s.progress.levels['m3:pán'].auto).toBe(true);
     expect(s.config.level).toBe('auto');
   });
 
   it('does not change a task after a hint was revealed, but changes the config', () => {
-    let s = createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], usePortions: false, length: 5, seed: 3, level: 3 }, progress(), deps);
+    let s = createSession({ stage: 3, exercise: 'E3.2', vzory: ['pán'], length: 5, seed: 3, level: 3 }, progress(), deps);
     s = { ...s, revealed: ['table'] };
     const before = s.task;
     s = setSessionLevel(s, 1);

@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import type { Level, SupportKey } from '../../domain/types';
 import type { LevelChoice, SessionState } from '../../domain/session';
-import { LEVEL_SUPPORTS, getLevelState, levelRange } from '../../domain/hints';
+import { LEVEL_SUPPORTS, getLevelState, levelChoices } from '../../domain/hints';
 import { sessionProgress } from '../../domain/sessionSummary';
 import { ru } from '../../i18n/ru';
 import { IconButton, ProgressBar, Switch } from '../components';
@@ -28,6 +28,7 @@ export function SessionHeader({
   const p = sessionProgress(s);
   const task = s.task;
   const leveled = task && (task.kind === 'form' || task.kind === 'sentence') ? task : null;
+  const levels = leveled ? levelChoices(leveled.scope) : [];
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,10 +41,8 @@ export function SessionHeader({
   }, [menuOpen, setMenuOpen]);
 
   let levelUi = null;
-  if (leveled) {
-    const [lo, hi] = levelRange(leveled.scope);
-    const levels: Level[] = [];
-    for (let l = lo; l <= hi; l++) levels.push(l as Level);
+  // stage 2 has a single level: nothing to choose
+  if (leveled && levels.length > 0) {
     const exam = s.config.stage === 6;
     const isExam = leveled.kind === 'sentence' && !!leveled.exam;
     const st = getLevelState(leveled.scope, s.progress);

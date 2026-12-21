@@ -55,6 +55,18 @@
 .o2-mobile .ptable { margin: 0 0 var(--space-2); }
 .o2-mobile > div { padding: 0 var(--space-3) var(--space-3); }
 .aside-title { margin-bottom: 8px; }
+.card.o2-aside { padding: 0; }
+.o2-aside > summary { min-height: var(--tap); padding: 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); cursor: pointer; list-style: none; }
+.o2-aside > summary::-webkit-details-marker { display: none; }
+.o2-aside[open] > summary svg { transform: rotate(180deg); }
+.o2-aside > div { padding: 0 var(--space-4) var(--space-4); }
+
+/* stage 2 «Запомните» card */
+.memo-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.memo-list li { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.memo-list .badge { min-width: 11.5em; }
+.memo-list li > [lang] { font-size: var(--fs-lg); }
+.memo > .small, .memo > .actions { margin-top: var(--space-4); }
 
 .answer > * + * { margin-top: var(--space-3); }
 .actions { display: flex; gap: var(--space-2); align-items: stretch; flex-wrap: wrap; }

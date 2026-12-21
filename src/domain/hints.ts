@@ -1,6 +1,7 @@
 /** Hint ladder L1–L6 (SPEC §6). */
 import type { Level, Progress, ScopeLevelState, SupportKey, Supports, Vzor } from './types';
-import { VZORY_BY_GENDER } from './cases';
+import { VZORY_BY_GENDER, isVzor } from './cases';
+import { vzorMastery } from './mastery';
 
 export const LEVEL_SUPPORTS: Record<Level, Supports> = {
   1: { cell: true, table: true, vzor: true, caseName: true, trigger: true, gender: true },
@@ -9,15 +10,6 @@ export const LEVEL_SUPPORTS: Record<Level, Supports> = {
   4: { cell: false, table: false, vzor: false, caseName: true, trigger: true, gender: true },
   5: { cell: false, table: false, vzor: false, caseName: false, trigger: true, gender: true },
   6: { cell: false, table: false, vzor: false, caseName: false, trigger: false, gender: false },
-};
-
-export const LEVEL_NAMES: Record<Level, string> = {
-  1: 'Всё видно',
-  2: 'Найди клетку',
-  3: 'Без таблицы',
-  4: 'Без образца',
-  5: 'Без падежа',
-  6: 'Без подсказок',
 };
 
 const SUPPORT_NAMES: Record<SupportKey, string> = {
@@ -36,12 +28,15 @@ export function supportsFor(level: Level): Supports {
   return { ...LEVEL_SUPPORTS[level] };
 }
 
-/** Allowed level range of a scope ("m2:pán", "m4:ma", "m5", …). */
+/**
+ * Allowed level range of a scope ("m2:pán", "m4:ma", "m5", …). Stage 2 has the single level L3: the pattern
+ * word is the answer itself, so its table is never shown before answering (only through «Подсказка»).
+ */
 export function levelRange(scope: string): [Level, Level] {
   const m = scope.split(':')[0];
   switch (m) {
     case 'm2':
-      return [1, 3];
+      return [3, 3];
     case 'm3':
       return [1, 4];
     case 'm4':
@@ -53,6 +48,14 @@ export function levelRange(scope: string): [Level, Level] {
     default:
       return [1, 6];
   }
+}
+
+/** Levels to choose from in the setup and the session header; none when the scope has a single level. */
+export function levelChoices(scope: string): Level[] {
+  const [lo, hi] = levelRange(scope);
+  const out: Level[] = [];
+  if (lo < hi) for (let l = lo; l <= hi; l++) out.push(l as Level);
+  return out;
 }
 
 export function clampLevel(level: number, scope: string): Level {
@@ -88,10 +91,9 @@ export function effectiveLevel(s: Supports): Level {
   return 1;
 }
 
-/** "Junior" scope whose max level lets a new scope start one level higher (SPEC §6.5). */
+/** "Junior" scopes whose max level lets a new scope start one level higher (SPEC §6.5). */
 function juniorScopes(scope: string): string[] {
   const [m, rest] = scope.split(':');
-  if (m === 'm3' && rest) return [`m2:${rest}`];
   if (m === 'm4' && rest) {
     const vz: Vzor[] = rest === 'all' ? Object.values(VZORY_BY_GENDER).flat() : (VZORY_BY_GENDER[rest as keyof typeof VZORY_BY_GENDER] ?? []);
     return vz.map((v) => `m3:${v}`);
@@ -101,19 +103,29 @@ function juniorScopes(scope: string): string[] {
   return [];
 }
 
-export function initialLevelState(scope: string, progress: Pick<Progress, 'levels'>): ScopeLevelState {
-  const [lo] = levelRange(scope);
+/**
+ * The learner is ahead of a new scope: stage 3 — the pattern table is mastered in stage 2 (stage 2 has no levels
+ * to reach); stages 4–6 — every junior scope is at its max level.
+ */
+function juniorDone(scope: string, progress: Pick<Progress, 'levels' | 'units'>): boolean {
+  const [m, rest] = scope.split(':');
+  if (m === 'm3') return !!rest && isVzor(rest) && vzorMastery(progress, 'pattern', rest) === 1;
   const juniors = juniorScopes(scope);
-  const allMax =
+  return (
     juniors.length > 0 &&
     juniors.every((j) => {
       const st = progress.levels[j];
       return !!st && st.level === levelRange(j)[1];
-    });
-  return { level: clampLevel(allMax ? lo + 1 : lo, scope), auto: true, window: [] };
+    })
+  );
 }
 
-export function getLevelState(scope: string, progress: Pick<Progress, 'levels'>): ScopeLevelState {
+export function initialLevelState(scope: string, progress: Pick<Progress, 'levels' | 'units'>): ScopeLevelState {
+  const [lo] = levelRange(scope);
+  return { level: clampLevel(juniorDone(scope, progress) ? lo + 1 : lo, scope), auto: true, window: [] };
+}
+
+export function getLevelState(scope: string, progress: Pick<Progress, 'levels' | 'units'>): ScopeLevelState {
   const st = progress.levels[scope];
   if (!st) return initialLevelState(scope, progress);
   return { ...st, level: clampLevel(st.level, scope) };

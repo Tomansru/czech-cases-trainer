@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answer, createSession, finish, hint, next, setLevel, type SessionDeps, type SessionState } from './session';
+import { answer, createSession, finish, hint, memorised, next, setLevel, type SessionDeps, type SessionState } from './session';
 import { summary } from './sessionSummary';
 import { NOW, TODAY, fixtureDict, fixtureTemplates, progress, settings } from './__fixtures__';
 import type { AnswerInput, Task } from './types';
@@ -44,7 +44,8 @@ function wrongInput(t: Task): AnswerInput {
 function play(s: SessionState, decide: (s: SessionState) => boolean, limit = 300): SessionState {
   let guard = 0;
   while (s.phase !== 'done' && guard++ < limit) {
-    if (s.phase === 'question') {
+    if (s.phase === 'memorise') s = memorised(s);
+    else if (s.phase === 'question') {
       const t = s.task!;
       const ok = decide(s);
       s = answer(s, ok ? correctInput(s) : wrongInput(t), deps, meta);
@@ -88,7 +89,7 @@ describe('session state machine', () => {
   });
 
   it('wrong form answer re-queues the cell after 3–5 tasks', () => {
-    let s = createSession({ stage: 2, exercise: 'E2.3', vzory: ['žena'], usePortions: false, length: 20, seed: 4 }, progress(), deps);
+    let s = memorised(createSession({ stage: 2, exercise: 'E2.3', vzory: ['žena'], usePortions: false, length: 20, seed: 4 }, progress(), deps));
     const first = s.task as Extract<Task, { kind: 'form' }>;
     s = answer(s, { kind: 'text', value: 'qqq' }, deps, meta);
     expect(s.feedback!.correct).toBe(false);
@@ -112,19 +113,19 @@ describe('session state machine', () => {
   });
 
   it('empty input is ignored', () => {
-    const s = createSession({ stage: 2, exercise: 'E2.3', length: 5, seed: 5 }, progress(), deps);
+    const s = memorised(createSession({ stage: 2, exercise: 'E2.3', length: 5, seed: 5 }, progress(), deps));
     expect(answer(s, { kind: 'text', value: '   ' }, deps, meta)).toBe(s);
   });
 
   it('diacritics forgiven by default, not counted as fully correct', () => {
-    let s = createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], usePortions: false, cases: [7], number: 'sg', length: 5, seed: 6 }, progress(), deps);
+    let s = memorised(createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], usePortions: false, cases: [7], number: 'sg', length: 5, seed: 6 }, progress(), deps));
     s = answer(s, { kind: 'text', value: 'panem' }, deps, meta);
     expect(s.feedback!.status).toBe('diacritics');
     expect(s.feedback!.correct).toBe(false);
     expect(s.progress.diacriticSlips).toBe(1);
     expect(s.progress.units.pattern['pán|7|sg'].correct).toBe(1);
     const strict = { ...deps, settings: { ...deps.settings, forgiveDiacritics: false } };
-    let s2 = createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], usePortions: false, cases: [7], number: 'sg', length: 5, seed: 6 }, progress(), strict);
+    let s2 = memorised(createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], usePortions: false, cases: [7], number: 'sg', length: 5, seed: 6 }, progress(), strict));
     s2 = answer(s2, { kind: 'text', value: 'panem' }, strict, meta);
     expect(s2.feedback!.status).toBe('wrong');
   });
@@ -236,5 +237,88 @@ describe('session state machine', () => {
       expect(s.phase, `stage ${stage}`).toBe('done');
       expect(summary(s).answered).toBeGreaterThanOrEqual(30);
     }
+  });
+});
+
+describe('stage 2: «Запомните» card, then questions without the table', () => {
+  const cellsOf = (s: SessionState) => s.memorise!.cells.map((c) => `${c.case}${c.number}`).join(',');
+
+  it('appears exactly once per newly opened portion and does not touch scoring', () => {
+    let s = createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], length: 40, seed: 21, errorsRound: false }, progress(), deps);
+    expect(s.phase).toBe('memorise');
+    const cards: string[] = [];
+    let guard = 0;
+    while (s.phase !== 'done' && guard++ < 300) {
+      if (s.phase === 'memorise') {
+        cards.push(cellsOf(s));
+        // not a task: answers and hints are ignored, nothing is recorded
+        expect(answer(s, correctInput(s), deps, meta)).toBe(s);
+        expect(hint(s, deps, meta)).toBe(s);
+        const after = memorised(s);
+        expect(after.phase).toBe('question');
+        expect(after.memorise).toBeNull();
+        expect(after.progress).toBe(s.progress);
+        expect(after.records).toBe(s.records);
+        expect(after.mainAnswered).toBe(s.mainAnswered);
+        expect(after.task).toBe(s.task);
+        s = after;
+      } else if (s.phase === 'question') {
+        expect(s.supports!.table).toBe(false);
+        s = answer(s, correctInput(s), deps, meta);
+      } else s = next(s, deps);
+    }
+    expect(s.phase).toBe('done');
+    const portions = ['1sg,4sg,2sg', '6sg,3sg,7sg', '5sg', '1pl,4pl,2pl', '6pl,3pl,7pl,5pl'];
+    expect(cards.length).toBeGreaterThanOrEqual(2);
+    expect(cards).toEqual(portions.slice(0, cards.length));
+    const sum = summary(s);
+    expect(sum.answered).toBe(40);
+    expect(sum.correct).toBe(40);
+    expect(s.records).toHaveLength(40);
+    // a single level: no level window, no banners
+    expect(s.levelChanges).toEqual([]);
+    expect(Object.keys(s.progress.levels)).toEqual([]);
+  });
+
+  it('with portions off: one card with the whole table on first contact', () => {
+    let s = createSession({ stage: 2, exercise: 'E2.3', vzory: ['žena'], usePortions: false, number: 'sg', length: 10, seed: 22 }, progress(), deps);
+    expect(s.phase).toBe('memorise');
+    expect(cellsOf(s)).toBe('1sg,2sg,3sg,4sg,5sg,6sg,7sg');
+    s = memorised(s);
+    let cards = 0;
+    while (s.phase !== 'done') {
+      if (s.phase === 'memorise') {
+        cards++;
+        s = memorised(s);
+      } else s = s.phase === 'question' ? answer(s, correctInput(s), deps, meta) : next(s, deps);
+    }
+    expect(cards).toBe(0);
+    // a later session on the same vzor: no card
+    const again = createSession({ stage: 2, exercise: 'E2.3', vzory: ['žena'], usePortions: false, number: 'sg', length: 10, seed: 23 }, s.progress, deps);
+    expect(again.phase).toBe('question');
+  });
+
+  it('a hinted answer (table through «Подсказка») does not advance the cell; it comes back in the same session', () => {
+    let s = memorised(createSession({ stage: 2, exercise: 'E2.3', vzory: ['pán'], length: 20, seed: 24 }, progress(), deps));
+    const first = s.task as Extract<Task, { kind: 'form' }>;
+    expect(s.supports).toMatchObject({ table: false, cell: false });
+    s = hint(s, deps, meta);
+    expect(s.revealed).toEqual(['table']);
+    s = answer(s, correctInput(s), deps, meta);
+    expect(s.feedback).toMatchObject({ hinted: true, correct: false });
+    const key = `${first.cell.vzor}|${first.cell.case}|${first.cell.number}`;
+    expect(s.progress.units.pattern[key]).toMatchObject({ box: 1, due: TODAY });
+    let back = false;
+    s = next(s, deps);
+    for (let k = 0; k < 8 && s.phase !== 'done'; k++) {
+      if (s.phase === 'memorise') s = memorised(s);
+      const t = s.task as Extract<Task, { kind: 'form' }>;
+      if (t.origin === 'repeat' && t.cell.case === first.cell.case && t.cell.number === first.cell.number) {
+        back = true;
+        break;
+      }
+      s = next(answer(s, correctInput(s), deps, meta), deps);
+    }
+    expect(back).toBe(true);
   });
 });

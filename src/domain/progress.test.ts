@@ -78,11 +78,11 @@ describe('applyEvents', () => {
     p = toggleStar(p, 'pes');
     expect(p.starred).toEqual([]);
     p = applyEvents(progress(), [ev({ layer: 'pattern', key: 'pán|1|sg' }), ev({})], TODAY, NOW);
-    p.levels['m2:pán'] = { level: 2, auto: true, window: [] };
+    p.portions['pán'] = 3;
     const r = resetStage(p, 2);
     expect(r.units.pattern).toEqual({});
     expect(r.units.apply).not.toEqual({});
-    expect(r.levels['m2:pán']).toBeUndefined();
+    expect(r.portions).toEqual({});
   });
 });
 

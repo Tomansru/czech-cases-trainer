@@ -11,7 +11,7 @@ export function vzorUnitKeys(v: Vzor): string[] {
 }
 
 /** Share (0..1) of the 14 cells of a vzor with box ≥ 4 in a layer. */
-export function vzorMastery(p: Progress, layer: 'pattern' | 'apply', v: Vzor): number {
+export function vzorMastery(p: Pick<Progress, 'units'>, layer: 'pattern' | 'apply', v: Vzor): number {
   const keys = vzorUnitKeys(v);
   return keys.filter((k) => isMastered(p.units[layer][k])).length / keys.length;
 }

@@ -4,6 +4,7 @@
  *   const s = useSession({ dict, templates });
  *   s.start({ stage: 3, vzory: ['pán'] });
  *   s.task / s.phase / s.feedback / s.stepFeedback / s.supports
+ *   s.memorised();  // stage 2: close the «Запомните» card (phase 'memorise')
  *   s.answer({ kind: 'text', value: 'pánovi' });  s.hint();  s.next();  s.finish();
  *
  * Progress is written to the app store (and localStorage) after every answer.
@@ -14,7 +15,7 @@ import type { AnswerInput, Level, Progress } from '../domain/types';
 import type { Dictionary } from '../domain/dictionary';
 import type { TemplateSet } from '../domain/templates';
 import {
-  answer as answerFn, createSession, repeatErrors as repeatErrorsFn, finish as finishFn, hint as hintFn, markTableUsed as markTableUsedFn, next as nextFn, setLevel as setLevelFn,
+  answer as answerFn, createSession, repeatErrors as repeatErrorsFn, finish as finishFn, hint as hintFn, markTableUsed as markTableUsedFn, memorised as memorisedFn, next as nextFn, setLevel as setLevelFn,
   setSessionLevel as setSessionLevelFn, type LevelChoice, type SessionConfig, type SessionDeps,
   type SessionState,
 } from '../domain/session';
@@ -70,6 +71,7 @@ export function useSession(data: UseSessionData) {
   );
   const hint = useCallback(() => setState((s) => (s ? hintFn(s, deps, meta()) : s)), [deps]);
   const markTableUsed = useCallback(() => setState((s) => (s ? markTableUsedFn(s) : s)), []);
+  const memorised = useCallback(() => setState((s) => (s ? memorisedFn(s) : s)), []);
   const next = useCallback(() => setState((s) => (s ? nextFn(s, deps) : s)), [deps]);
   const finish = useCallback(
     (opts?: { skipErrors?: boolean }) => setState((s) => (s ? finishFn(s, deps, opts) : s)),
@@ -109,6 +111,7 @@ export function useSession(data: UseSessionData) {
     answer,
     hint,
     markTableUsed,
+    memorised,
     next,
     finish,
     repeatErrors,

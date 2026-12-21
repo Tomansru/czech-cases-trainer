@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { CasePair, ClassifyTask, FormTask, ReverseTask, SentenceTask, Supports, TableTask, Task } from '../../domain/types';
 import type { SessionState } from '../../domain/session';
 import { triggerLabel } from '../../domain/templates';
+import { levelChoices } from '../../domain/hints';
 import { ru } from '../../i18n/ru';
 import { Badge, CaseBadge, GenderBadge, HiddenBadge, Icon, NumberBadge, TriggerBadge, VzorBadge, WordForm } from '../components';
 
@@ -11,7 +12,9 @@ const STEP_LABEL = ru.session.steps;
 function metaLine(s: SessionState, task: Task): string {
   const st = s.config.stage;
   const ex = task.exercise;
-  const lvl = (task.kind === 'form' || task.kind === 'sentence') && !(task.kind === 'sentence' && task.exam) ? ` · L${task.level}` : '';
+  // stage 2 has a single level: nothing to report
+  const leveled = (task.kind === 'form' || task.kind === 'sentence') && !(task.kind === 'sentence' && task.exam) && levelChoices(task.scope).length > 0;
+  const lvl = leveled ? ` · L${task.level}` : '';
   if (st === 'review') return `${ru.session.reviewMeta} · ${ex}${lvl}`;
   return ru.session.stageMeta(st, ru.stages[st].title, ex) + lvl;
 }
