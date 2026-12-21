@@ -56,6 +56,7 @@ export const common = {
     debug: 'Отладка движка',
   },
   notFound: 'Такой страницы нет.',
+  breadcrumbs: 'Навигационная цепочка',
   toHome: 'На главную',
   loading: 'Загрузка…',
   loadingDict: 'Загружаем словарь…',

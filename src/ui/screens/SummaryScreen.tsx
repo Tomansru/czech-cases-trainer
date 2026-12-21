@@ -10,6 +10,7 @@ import { ru } from '../../i18n/ru';
 import { Badge, BoxNum, Button, ButtonLink, Icon } from '../components';
 import { useStart } from '../setup/useStart';
 import './screens.css';
+import { paths } from '../../app/routes';
 
 function mmss(ms: number): string {
   const s = Math.round(ms / 1000);
@@ -36,7 +37,7 @@ export default function SummaryScreen() {
           <h1>{ru.summary.title}</h1>
         </div>
         <p className="muted">{ru.summary.empty}</p>
-        <ButtonLink to="/" variant="primary">
+        <ButtonLink to={paths.home} variant="primary">
           {ru.summary.home}
         </ButtonLink>
       </main>
@@ -65,7 +66,7 @@ export default function SummaryScreen() {
   const repeatMistakes = () => {
     if (sum.pendingErrors > 0) {
       session.repeatErrors();
-      navigate('/session');
+      navigate(paths.session);
       return;
     }
     const withCells = sum.mistakes.filter((m) => m.cell && m.layer);
@@ -184,7 +185,7 @@ export default function SummaryScreen() {
         <Button variant="primary" size="lg" className="grow" onClick={again}>
           {ru.summary.again}
         </Button>
-        <ButtonLink to="/" size="lg" className="grow">
+        <ButtonLink to={paths.home} size="lg" className="grow">
           {ru.summary.home}
         </ButtonLink>
       </div>

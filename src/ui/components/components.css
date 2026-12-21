@@ -168,6 +168,11 @@ dialog.dlg::backdrop { background: var(--scrim); }
 .modal > * + * { margin-top: var(--space-3); }
 .modal .modal-actions { display: flex; gap: var(--space-2); justify-content: flex-end; flex-wrap: wrap; margin-top: var(--space-5); }
 
+/* ---------- Breadcrumbs ---------- */
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; min-height: 32px; font-size: var(--fs-sm); }
+.crumbs li + li::before { content: '›'; margin: 0 var(--space-2); color: var(--text-muted); }
+.crumbs [aria-current] { color: var(--text-muted); }
+
 /* ---------- Misc ---------- */
 .plaque { display: flex; gap: var(--space-2); align-items: center; padding: 10px 14px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--text); font-size: var(--fs-sm); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--fs-sm); color: var(--text-muted); }

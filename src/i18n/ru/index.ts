@@ -9,5 +9,6 @@ import { tasks } from './tasks';
 import { reference } from './reference';
 import { stats } from './stats';
 import { settings } from './settings';
+import { seo } from './seo';
 
-export const ru = { ...common, ...learn, ...session, tasks, reference, stats, settings };
+export const ru = { ...common, ...learn, ...session, tasks, reference, stats, settings, seo };

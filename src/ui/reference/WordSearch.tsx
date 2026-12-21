@@ -5,6 +5,7 @@ import { searchNouns } from '../../domain/screenModels';
 import { useDictionary } from '../../app/useData';
 import { Badge, Button, Chip, GenderBadge, VzorTable } from '../components';
 import { ru } from '../../i18n/ru';
+import { paths } from '../../app/routes';
 
 const T = ru.reference;
 
@@ -101,7 +102,7 @@ function WordCard({ noun }: { noun: Noun }) {
       </div>
       <div className="row">
         <GenderBadge gender={noun.gender} />
-        <Link className="badge badge--vzor" to={`/reference/${encodeURIComponent(noun.vzor)}`}>
+        <Link className="badge badge--vzor" to={paths.pattern(noun.vzor)}>
           {T.vzorLink} <b lang="cs">{noun.vzor}</b>
         </Link>
         {noun.irregular && <Badge tone="exc">{T.irregular}</Badge>}

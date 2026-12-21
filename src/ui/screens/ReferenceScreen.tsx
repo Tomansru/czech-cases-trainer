@@ -1,25 +1,21 @@
-/** /reference and /reference/:vzor (SPEC §12, §4). */
-import { Link, useParams } from 'react-router';
-import { isVzor } from '../../domain/cases';
+/** Reference pages (SPEC §12, §4): overview, pattern, case and consonants pages. All of them are prerendered. */
+import type { Page } from '../../app/routes';
 import { PatternPage } from '../reference/PatternPage';
 import { ReferenceIndex } from '../reference/ReferenceIndex';
-import { ru } from '../../i18n/ru';
-import '../reference/reference.css';
+import { CasePage } from '../reference/CasePage';
+import { ConsonantsPage } from '../reference/ConsonantsPage';
 
-const T = ru.reference;
+type ReferencePage = Extract<Page, { kind: 'reference' | 'pattern' | 'case' | 'consonants' }>;
 
-export default function ReferenceScreen() {
-  const { vzor } = useParams();
-  if (vzor === undefined) return <ReferenceIndex />;
-  if (isVzor(vzor)) return <PatternPage vzor={vzor} />;
-  return (
-    <main className="container" id="main">
-      <div className="page-title">
-        <h1>{T.notFound}</h1>
-      </div>
-      <Link to="/reference" className="back-link">
-        {T.back}
-      </Link>
-    </main>
-  );
+export default function ReferenceScreen({ page }: { page: ReferencePage }) {
+  switch (page.kind) {
+    case 'reference':
+      return <ReferenceIndex />;
+    case 'pattern':
+      return <PatternPage vzor={page.vzor} />;
+    case 'case':
+      return <CasePage c={page.case} />;
+    case 'consonants':
+      return <ConsonantsPage />;
+  }
 }

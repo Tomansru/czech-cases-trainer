@@ -5,6 +5,7 @@ import { daysUntilDue, heatCell, layerMastery, type StatsLayer } from '../../dom
 import { PATTERNS } from '../../domain/vzory';
 import { BoxNum, ButtonLink, GenderDot, IconButton, Segmented } from '../components';
 import { ru } from '../../i18n/ru';
+import { paths } from '../../app/routes';
 
 const ST = ru.stats;
 
@@ -143,7 +144,7 @@ export function Heatmap({ progress, today }: { progress: Progress; today: number
           )}
           <ButtonLink
             variant="primary"
-            to={`/setup/${layer === 'pattern' ? 2 : 3}?vzor=${encodeURIComponent(cell.vzor)}&case=${cell.case}&number=${cell.number}`}
+            to={paths.setup(layer === 'pattern' ? 2 : 3, { vzor: cell.vzor, case: cell.case, number: cell.number })}
           >
             {ST.cellTrain}
           </ButtonLink>

@@ -5,7 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Чешские падежи — тренажёр</title>
     <meta name="description" content="Тренажёр склонения чешских существительных для русскоязычных: 7 падежей, 14 образцов, предложения и интервальные повторения." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23234'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3Eč%3C/text%3E%3C/svg%3E" />
+    <script>
+      // Before the first paint of a (possibly prerendered) page: the stored theme, and a flag for a returning
+      // learner (the home page hides its first-visit card until the app has read the progress).
+      // Keys and the { version, data } envelope: STORAGE_KEYS in src/storage/storage.ts.
+      try {
+        var s = JSON.parse(localStorage.getItem('cct.settings') || 'null');
+        var t = s && s.data && s.data.theme;
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (localStorage.getItem('cct.progress') || localStorage.getItem('cct.session')) document.documentElement.dataset.returning = '';
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
     <div id="root"></div>

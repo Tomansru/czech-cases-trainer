@@ -15,6 +15,7 @@ import { Button, ButtonLink, Modal, Sheet, VzorTable } from '../components';
 import { SessionHeader } from '../session/SessionHeader';
 import { TaskView } from '../session/TaskView';
 import '../session/session.css';
+import { paths } from '../../app/routes';
 
 export default function SessionScreen() {
   const session = useAppSession();
@@ -38,7 +39,7 @@ export default function SessionScreen() {
 
   const done = s?.phase === 'done' && !s.emptyReason;
   useEffect(() => {
-    if (done) navigate('/summary', { replace: true });
+    if (done) navigate(paths.summary, { replace: true });
   }, [done, navigate]);
 
   const onLevel = useCallback(
@@ -64,7 +65,7 @@ export default function SessionScreen() {
     return (
       <div className="session-empty stack">
         <h1>{ru.session.noSession}</h1>
-        <ButtonLink to="/" variant="primary">
+        <ButtonLink to={paths.home} variant="primary">
           {ru.toHome}
         </ButtonLink>
       </div>
@@ -77,10 +78,10 @@ export default function SessionScreen() {
         <h1>{ru.session.emptyTitle}</h1>
         <p>{ru.empty[s.emptyReason]}</p>
         <div className="row">
-          <ButtonLink to="/" variant="primary">
+          <ButtonLink to={paths.home} variant="primary">
             {ru.toHome}
           </ButtonLink>
-          {typeof s.config.stage === 'number' && <Link to={`/setup/${s.config.stage}`}>{ru.stage.setup}</Link>}
+          {typeof s.config.stage === 'number' && <Link to={paths.setup(s.config.stage)}>{ru.stage.setup}</Link>}
         </div>
       </div>
     );
@@ -131,7 +132,7 @@ export default function SessionScreen() {
             >
               {ru.session.finishNow}
             </Button>
-            <Button onClick={() => navigate('/')}>{ru.session.leave}</Button>
+            <Button onClick={() => navigate(paths.home)}>{ru.session.leave}</Button>
             <Button variant="primary" onClick={() => setExitOpen(false)} data-autofocus>
               {ru.session.stay}
             </Button>
@@ -150,7 +151,7 @@ export default function SessionScreen() {
             groups
             highlight={s.phase === 'feedback' && (task.kind === 'form' || task.kind === 'sentence') ? task.cell : null}
           />
-          <ButtonLink to={`/reference/${encodeURIComponent(lex.vzor)}`} variant="ghost" onClick={() => setRefOpen(false)}>
+          <ButtonLink to={paths.pattern(lex.vzor)} variant="ghost" onClick={() => setRefOpen(false)}>
             {ru.session.openReference}
           </ButtonLink>
         </Sheet>

@@ -1,4 +1,9 @@
-/** / — home: day plaque, «Повторение на сегодня», «Работа над ошибками», roadmap 0–6, mini heat map (SPEC §12.2). */
+/**
+ * / — home (SPEC §12.2): title, the learner's actions (day plaque, resume, «Повторение на сегодня», «Работа над
+ * ошибками»; on the first visit — the welcome card), roadmap 0–6, mini heat map, links to the reference.
+ * The page is prerendered with the empty progress, i.e. as the first-visit view; everything that depends on
+ * stored progress appears once the store has read localStorage (store.ready).
+ */
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAppStore } from '../../app/store';
@@ -7,6 +12,7 @@ import { allStages, recommendedStage, type StageInfo } from '../../domain/stages
 import { dueCount, todayStat } from '../../domain/mastery';
 import { currentStreak, totalAnswers } from '../../domain/progress';
 import { CASES, NUMBERS, VZORY, unitKey } from '../../domain/cases';
+import { paths } from '../../app/routes';
 import { ru } from '../../i18n/ru';
 import { Badge, Button, ButtonLink, Icon, ProgressBar, Ring } from '../components';
 import { useStart } from '../setup/useStart';
@@ -26,7 +32,7 @@ function Roadmap({ stages, rec, simple }: { stages: StageInfo[]; rec: number | n
         const info = ru.stages[s.id];
         return (
           <li key={s.id}>
-            <Link className={`card stage st-${simple ? 'new' : st}`} to={`/stage/${s.id}`}>
+            <Link className={`card stage st-${simple ? 'new' : st}`} to={paths.stage(s.id)}>
               <span className="stage-num" aria-hidden="true">
                 {st === 'done' ? <Icon name="check" /> : s.id}
               </span>
@@ -58,11 +64,16 @@ function Roadmap({ stages, rec, simple }: { stages: StageInfo[]; rec: number | n
 }
 
 export default function HomeScreen() {
-  const { progress, settings, today } = useAppStore();
+  const { progress, settings, today, ready } = useAppStore();
   const session = useAppSession();
   const start = useStart();
   const navigate = useNavigate();
-  const [saved, setSaved] = useState(() => (session.active ? null : loadSavedSession()));
+  const [discarded, setDiscarded] = useState(false);
+  // the interrupted session saved in localStorage (read only once the store is ready: not during hydration)
+  const saved = useMemo(
+    () => (ready && !discarded && !session.active ? loadSavedSession() : null),
+    [ready, discarded, session.active],
+  );
   const [reviewMsg, setReviewMsg] = useState<string | null>(null);
 
   const stages = useMemo(() => allStages(progress), [progress]);
@@ -88,25 +99,33 @@ export default function HomeScreen() {
   };
   const resume = () => {
     if (session.active) {
-      navigate('/session');
+      navigate(paths.session);
       return;
     }
     if (!saved) return;
     session.restore({ ...saved, progress } as SessionState);
-    navigate('/session');
+    navigate(paths.session);
   };
   const discard = () => {
     discardSavedSession();
-    setSaved(null);
+    setDiscarded(true);
   };
 
   const resumeState = session.active ? session.state : saved;
 
+  const header = (
+    <header className="home-head">
+      <h1>{ru.home.title}</h1>
+      <p className="muted small">{ru.home.lede}</p>
+    </header>
+  );
+
   if (firstRun) {
     return (
       <main className="container" id="main">
-        <section className="card stack">
-          <h1>{ru.home.welcomeTitle}</h1>
+        {header}
+        {/* until storage is read, a returning learner (index.html sets data-returning) does not see this card */}
+        <section className={ready ? 'card stack' : 'card stack home-welcome-pending'}>
           <p>{ru.home.welcome1}</p>
           <p>{ru.home.welcome2}</p>
           <p className="muted">{ru.home.welcome3}</p>
@@ -116,6 +135,7 @@ export default function HomeScreen() {
         </section>
         <h2 className="section-title">{ru.home.roadmap}</h2>
         <Roadmap stages={stages} rec={null} simple />
+        <HomeAbout />
       </main>
     );
   }
@@ -124,10 +144,11 @@ export default function HomeScreen() {
   const reviewDisabled = !dictReady;
   return (
     <main className="container" id="main">
+      {header}
       <section className="card day" aria-label={ru.home.todayLabel}>
         <Ring done={day.answers} goal={goal} />
         <div className="stack-sm">
-          <h1 className="day-title">{ru.home.today(day.answers, goal)}</h1>
+          <h2 className="day-title">{ru.home.today(day.answers, goal)}</h2>
           <p className="muted small">{ru.home.streakAcc(streak, day.answers ? Math.round(day.accuracy * 100) : null)}</p>
         </div>
       </section>
@@ -164,7 +185,7 @@ export default function HomeScreen() {
           </span>
         </button>
       ) : (
-        <ButtonLink to={`/stage/${rec}`} variant="primary" className="btn-hero">
+        <ButtonLink to={paths.stage(rec)} variant="primary" className="btn-hero">
           <Icon name="arrow" />
           <span className="hero-text">
             <span>{ru.home.continueStage(rec, ru.stages[rec].title)}</span>
@@ -193,13 +214,13 @@ export default function HomeScreen() {
 
       <h2 className="section-title">
         {ru.home.roadmap}
-        <Link className="small" to={`/stage/${rec}`}>
+        <Link className="small" to={paths.stage(rec)}>
           {ru.home.continueShort(rec)}
         </Link>
       </h2>
       <Roadmap stages={stages} rec={rec} />
 
-      <Link className="card card-link" to="/stats" aria-label={ru.home.heatLabel}>
+      <Link className="card card-link" to={paths.stats} aria-label={ru.home.heatLabel}>
         <div className="row">
           <b>{ru.home.heat}</b>
           <span className="spacer" />
@@ -212,6 +233,46 @@ export default function HomeScreen() {
           )}
         </div>
       </Link>
+      <HomeAbout />
     </main>
+  );
+}
+
+/** Who the trainer is for + links to the reference pages (the same for every visitor). */
+function HomeAbout() {
+  return (
+    <section className="home-about" aria-labelledby="home-ref">
+      <h2 className="section-title" id="home-ref">
+        {ru.home.refTitle}
+      </h2>
+      <ul className="list card">
+        <li>
+          <Link to={paths.reference}>{ru.home.refPatterns}</Link>
+          <span className="small" lang="cs">
+            {VZORY.map((v, i) => (
+              <span key={v}>
+                {i > 0 && ', '}
+                <Link to={paths.pattern(v)}>{v}</Link>
+              </span>
+            ))}
+          </span>
+        </li>
+        <li>
+          <b>{ru.home.refCases}</b>
+          <span className="small">
+            {CASES.map((c, i) => (
+              <span key={c}>
+                {i > 0 && ', '}
+                <Link to={paths.case(c)}>{c}. pád</Link>
+              </span>
+            ))}
+          </span>
+        </li>
+        <li>
+          <Link to={paths.consonants}>{ru.home.refConsonants}</Link>
+        </li>
+      </ul>
+      <p className="small muted">{ru.home.forWhom}</p>
+    </section>
   );
 }

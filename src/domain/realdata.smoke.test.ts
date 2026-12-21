@@ -83,7 +83,7 @@ describe('real nouns.json', () => {
         made++;
       }
       expect(made).toBe(1000);
-    });
+    }, 30_000); // 1000 tasks on the full dictionary take ~5 s when the whole suite runs in parallel
   }
 });
 

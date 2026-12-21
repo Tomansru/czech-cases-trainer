@@ -17,7 +17,7 @@ It is a static site (Vite + React 19 + TypeScript) with no backend. Progress and
 - 14 declension patterns, with reference tables and rule-based explanations of mistakes.
 - Spaced repetition (Leitner boxes) with a "review for today" session, and an error-review step at the end of each session.
 - A ladder of hints, L1-L6, that removes one aid at a time; the level adjusts automatically from the learner's results.
-- Reference pages and statistics. Hash routing, so it works from any URL prefix.
+- Reference pages (patterns, cases, consonants) prerendered into static HTML at build time, so search engines see their content; statistics.
 
 ## Learning stages
 
@@ -37,16 +37,16 @@ Requires Node.js and npm.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (engine debug page, dev only: /#/debug)
+npm run dev        # http://localhost:5173 (engine debug page, dev only: /debug/)
 npm test           # unit tests (vitest), including checks on the real data (public/data must be present)
 npm run typecheck
 npm run lint
-npm run build      # static build into dist/
+npm run build      # static build into dist/: client build, prerendered pages, sitemap, build check
 npm run preview    # serve the built site locally
 npm run templates:sample -- --samples=5 --out=sample.txt   # random template substitutions for proofreading
 ```
 
-`npm run build` produces a plain static folder `dist/` (relative base `./`, hash routing). Upload it to any static host (nginx, GitHub Pages, S3, ...), including a sub-path.
+`npm run build` produces a plain static folder `dist/`: one HTML file per URL (content pages prerendered, app pages as an empty `noindex` shell), `404.html`, `sitemap.xml` and `robots.txt`. It uses real paths (no hash) and must be served from the domain root; the host only has to serve `dir/index.html` for `/dir/` (and ideally `404.html` for unknown paths), no rewrite rules. The site origin for canonical URLs and the sitemap is `SITE_ORIGIN` in `src/app/routes.ts`.
 
 ## Project structure
 
@@ -59,12 +59,13 @@ src/
                    stage mastery
     __fixtures__/  hand-checked words and templates used in tests
   storage/         localStorage: one storage version, validation, debounced writes, export/import
-  data/loaders.ts  lazy loading of public/data/nouns.json and templates.json
-  app/             routes, store (progress + settings), session and data hooks
+  data/            lazy loading of public/data/nouns.json and templates.json; build-time example words
+  app/             URL table (routes.ts), App, store (progress + settings), session and data hooks
+  prerender/       build-time prerender: server entry, page head, sitemap/robots, build check
   ui/              screens, session view, components, reference, statistics, settings, styles
   i18n/ru/         interface strings (Russian), split by section
 public/data/       nouns.json, templates.json, LICENSE.md
-scripts/           dictionary build pipeline (scripts/data), templates-sample.ts
+scripts/           build steps (scripts/build), dictionary build pipeline (scripts/data), templates-sample.ts
 docs/              specification and decision log (Russian)
 ```
 

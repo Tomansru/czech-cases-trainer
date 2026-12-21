@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import type { Vzor } from '../../domain/types';
 import { PATTERNS } from '../../domain/vzory';
-import { useDictionary } from '../../app/useData';
-import { Badge, Button, ButtonLink, Checkbox, GenderBadge, VzorTable } from '../components';
+import { vzorExamples } from '../../data/vzorExamples';
+import { paths } from '../../app/routes';
+import { Badge, Breadcrumbs, Button, ButtonLink, Checkbox, GenderBadge, VzorTable } from '../components';
 import { ru } from '../../i18n/ru';
 
 const T = ru.reference;
@@ -12,28 +13,20 @@ export function PatternPage({ vzor }: { vzor: Vzor }) {
   const p = PATTERNS[vzor];
   const [hide, setHide] = useState(false);
   const [groups, setGroups] = useState(false);
-  const dict = useDictionary();
-  const examples = useMemo(() => {
-    if (dict.status !== 'ready') return [];
-    return dict.data.byVzor[vzor]
-      .filter((n) => !n.irregular)
-      .sort((a, b) => a.rank - b.rank)
-      .slice(0, 14);
-  }, [dict, vzor]);
+  const examples = vzorExamples(vzor);
 
   return (
     <main className="container" id="main">
-      <Link to="/reference" className="back-link">
-        {T.back}
-      </Link>
+      <Breadcrumbs items={[{ label: T.title, to: paths.reference }, { label: T.patternCrumb(vzor) }]} />
       <div className="page-title">
-        <h1 lang="cs" className="ref-vzor-title">
-          {vzor}
+        <h1 className="ref-vzor-title">
+          <span lang="cs">{vzor}</span>
+          <span className="sr-only"> — {T.patternSub}</span>
         </h1>
         <GenderBadge gender={p.gender} />
       </div>
       <p className="muted">
-        {p.ruLabel}. {p.rule}.
+        {p.ruLabel}. {p.rule}. <Link to={paths.consonants}>{T.chooseLink}</Link>
       </p>
 
       <div className="row">
@@ -59,16 +52,9 @@ export function PatternPage({ vzor }: { vzor: Vzor }) {
         </section>
       )}
 
-      <section className="card stack-sm">
-        <h2>{T.examples}</h2>
-        {dict.status === 'loading' && <p className="small muted">{ru.loadingDict}</p>}
-        {dict.status === 'error' && (
-          <p className="small row">
-            {T.searchError}
-            <Button onClick={dict.retry}>{ru.retry}</Button>
-          </p>
-        )}
-        {dict.status === 'ready' && (
+      {examples.length > 0 && (
+        <section className="card stack-sm">
+          <h2>{T.examples}</h2>
           <ul className="ref-examples" lang="cs">
             {examples.map((n) => (
               <li key={n.id}>
@@ -79,10 +65,10 @@ export function PatternPage({ vzor }: { vzor: Vzor }) {
               </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
 
-      <ButtonLink variant="primary" size="lg" block to={`/setup/3?vzor=${encodeURIComponent(vzor)}`}>
+      <ButtonLink variant="primary" size="lg" block to={paths.setup(3, { vzor })}>
         {T.train}
       </ButtonLink>
     </main>

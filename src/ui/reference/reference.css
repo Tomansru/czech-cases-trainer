@@ -40,3 +40,22 @@
   .ptable.ref-ptable td { font-size: var(--fs-lg); padding: 8px 6px; }
   .ptable.ref-ptable th { padding: 8px 6px; }
 }
+
+/* ---------- Case cards on the overview ---------- */
+.card.ref-case, .card.ref-case:hover { border-left: 4px solid var(--cc); }
+
+/* ---------- Case page ---------- */
+.ref-case-title h1 { border-left: 4px solid var(--cc); padding-left: var(--space-3); }
+.ref-facts { margin: 0; display: grid; gap: var(--space-2); }
+.ref-facts > div { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; }
+.ref-facts dt { color: var(--text-muted); font-size: var(--fs-sm); min-width: 8em; }
+.ref-facts dd { margin: 0; font-weight: var(--fw-semibold); }
+.ref-pairs > li { display: block; }
+.ref-pairs p { margin: 0; }
+.ref-pairs p + p { margin-top: 4px; }
+.ref-pair-cs { font-size: var(--fs-lg); }
+.ref-pair-trap { padding: 6px 10px; border-radius: var(--radius-md); background: var(--warn-soft); color: var(--text); }
+.ref-sheets h3.ref-sheet-title { font-size: var(--fs-md); margin: var(--space-3) 0 4px; }
+.ref-sheets li > p.small { padding-bottom: var(--space-3); color: var(--text-muted); margin: 0; }
+.ref-case-nav { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+.ref-actions { margin-top: var(--space-6); }

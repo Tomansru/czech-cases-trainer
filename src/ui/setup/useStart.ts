@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useAppSession } from '../../app/sessionContext';
 import type { EmptyReason, SessionConfig } from '../../domain/session';
+import { paths } from '../../app/routes';
 
 export function needsDict(config: SessionConfig): boolean {
   const s = config.stage;
@@ -21,7 +22,7 @@ export function useStart() {
     (config: SessionConfig): EmptyReason | null => {
       const s = session.start(config);
       if (s.phase === 'done') return s.emptyReason ?? 'noTasks';
-      navigate('/session');
+      navigate(paths.session);
       return null;
     },
     [session, navigate],

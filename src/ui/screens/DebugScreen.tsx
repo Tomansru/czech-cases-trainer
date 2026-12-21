@@ -1,5 +1,5 @@
 /**
- * /#/debug — text-only driver for the engine: pick a stage/exercise, run tasks, see verdicts and feedback.
+ * /debug/ — text-only driver for the engine: pick a stage/exercise, run tasks, see verdicts and feedback.
  * Not a production screen: the route and its chunk exist only in the dev build (import.meta.env.DEV).
  */
 import { useEffect, useMemo, useState, type FormEvent } from 'react';

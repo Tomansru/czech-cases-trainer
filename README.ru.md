@@ -10,15 +10,15 @@
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173  (отладка движка, только в dev: /#/debug)
+npm run dev        # http://localhost:5173  (отладка движка, только в dev: /debug/)
 npm test           # юнит-тесты (vitest), в т.ч. проверки на реальных данных (нужны файлы public/data)
 npm run typecheck
 npm run lint
-npm run build      # статическая сборка в dist/
+npm run build      # статическая сборка в dist/: клиент, пререндер страниц, sitemap, проверка сборки
 npm run templates:sample -- --samples=5 --out=sample.txt   # случайные подстановки шаблонов для вычитки
 ```
 
-`npm run build` создаёт папку `dist/` — чисто статический сайт (base `./`, hash-роутинг, без бэкенда): её можно выложить на любой статический хостинг или подпуть (nginx, GitHub Pages, S3…). Локальный просмотр сборки: `npm run preview`.
+`npm run build` создаёт папку `dist/` — чисто статический сайт без бэкенда: по HTML-файлу на каждый адрес (содержательные страницы пререндерены, страницы приложения — пустая оболочка с `noindex`), `404.html`, `sitemap.xml`, `robots.txt`. Адреса настоящие (без hash), сайт обслуживается из корня домена; от хостинга нужно только отдавать `dir/index.html` для `/dir/` (и желательно `404.html` для неизвестных адресов), правил перезаписи не нужно. Домен для canonical и sitemap — `SITE_ORIGIN` в `src/app/routes.ts`. Локальный просмотр сборки: `npm run preview`.
 
 ## Этапы тренажёра
 
@@ -43,12 +43,13 @@ src/
                    сессия-автомат (session.ts), освоение этапов (stages.ts)
     __fixtures__/  60 выверенных слов всех образцов + 23 шаблона для тестов
   storage/         localStorage: одна версия хранилища, проверка формы, отложенная запись, экспорт/импорт
-  data/loaders.ts  ленивая загрузка public/data/nouns.json и templates.json
-  app/             App (роуты), store (прогресс+настройки), useSession, useData
+  data/            ленивая загрузка public/data/nouns.json и templates.json; слова-примеры из сборки
+  app/             routes.ts (таблица адресов), App, store (прогресс+настройки), useSession, useData
+  prerender/       пререндер при сборке: серверный вход, head страниц, sitemap/robots, проверка сборки
   ui/              экраны, экран задания (session/), компоненты, справочник, статистика, настройки, стили
   i18n/ru/         строки интерфейса по разделам
 public/data/       nouns.json (словарь), templates.json (шаблоны предложений), LICENSE.md
-scripts/           сборка словаря из Викисловаря (scripts/data), templates-sample.ts
+scripts/           шаги сборки сайта (scripts/build), сборка словаря из Викисловаря (scripts/data), templates-sample.ts
 ```
 
 ## Данные

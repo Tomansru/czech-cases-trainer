@@ -6,6 +6,7 @@ import { ActivitySection, HardWordsSection, PickSection, RecogSection, StageSect
 import { ButtonLink } from '../components';
 import { ru } from '../../i18n/ru';
 import '../stats/stats.css';
+import { paths } from '../../app/routes';
 
 const ST = ru.stats;
 
@@ -20,7 +21,7 @@ export default function StatsScreen() {
       {empty && (
         <section className="card stack-sm" role="status">
           <p>{ST.empty}</p>
-          <ButtonLink variant="primary" to="/">
+          <ButtonLink variant="primary" to={paths.home}>
             {ST.emptyCta}
           </ButtonLink>
         </section>

@@ -47,3 +47,10 @@ button.card-link { width: 100%; text-align: left; font: inherit; cursor: pointer
 .kpi { text-align: center; padding: var(--space-3) var(--space-2); }
 .kpi b { display: block; font-size: var(--fs-2xl); }
 .kpi small { color: var(--text-muted); }
+
+/* ---------- Home: title, first-visit card, reference links ---------- */
+.home-head { padding-top: var(--space-2); margin-bottom: var(--space-4); }
+.home-head p { margin: 4px 0 0; }
+/* a returning learner (index.html sets data-returning before the first paint) never sees the welcome card flash */
+:root[data-returning] .home-welcome-pending { display: none; }
+.home-about .list > li { flex-direction: column; align-items: flex-start; gap: 4px; }

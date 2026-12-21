@@ -134,8 +134,9 @@ export function createProgressSaver(kv: KV | null, opts: { delayMs?: number; tim
   };
 }
 
-/** Browser localStorage, or null when unavailable. */
+/** Browser localStorage, or null when unavailable (also during the build-time prerender in Node). */
 export function browserStorage(): KV | null {
+  if (typeof window === 'undefined') return null;
   try {
     const ls = globalThis.localStorage;
     const k = '__cct_probe__';

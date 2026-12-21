@@ -14,3 +14,4 @@ export { FormText, WordForm } from './WordForm';
 export { VzorTable } from './VzorTable';
 export { DiacriticKeys } from './DiacriticKeys';
 export { Ring, BoxNum, Plaque, LoadingState } from './Misc';
+export { Breadcrumbs } from './Breadcrumbs';

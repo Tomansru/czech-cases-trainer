@@ -9,6 +9,7 @@ import { allStages } from '../../domain/stages';
 import { useDictionary } from '../../app/useData';
 import { Badge, ButtonLink, ProgressBar } from '../components';
 import { ru } from '../../i18n/ru';
+import { paths } from '../../app/routes';
 
 const ST = ru.stats;
 
@@ -132,7 +133,7 @@ export function HardWordsSection({ progress }: { progress: Progress }) {
             return (
               <li key={w.id}>
                 {noun ? (
-                  <Link className="badge" to={`/reference/${encodeURIComponent(noun.vzor)}`}>
+                  <Link className="badge" to={paths.pattern(noun.vzor)}>
                     {noun.lemma}
                     {noun.ru && <small lang="ru">{noun.ru}</small>}
                     <small lang="ru">×{w.wrong}</small>
@@ -149,7 +150,7 @@ export function HardWordsSection({ progress }: { progress: Progress }) {
         </ul>
       )}
       {(hw.length > 0 || progress.starred.length > 0) && (
-        <ButtonLink to={`/setup/3?words=${encodeURIComponent([...new Set([...hw.map((w) => w.id), ...progress.starred])].join(','))}`}>
+        <ButtonLink to={paths.setup(3, { words: [...new Set([...hw.map((w) => w.id), ...progress.starred])].join(',') })}>
           {ST.trainHardWords}
         </ButtonLink>
       )}

@@ -1,12 +1,13 @@
-/** /setup/:id — session setup (SPEC §12.4, design #/setup/:id). Remembers the last settings per stage. */
+/** /setup/<id>/ — session setup (SPEC §12.4). Remembers the last settings per stage. */
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import type { CaseNo, Gender, Level, Vzor } from '../../domain/types';
 import { stageChoices, stageHasAnswerMode, stageLevels, type ExerciseChoice, type StageId } from '../../domain/exercises';
 import { isE15Available } from '../../domain/generators';
 import { CASES, CASE_INFO, GENDERS, VZORY_BY_GENDER } from '../../domain/cases';
 import { LEVEL_NAMES } from '../../domain/hints';
 import { useAppSession } from '../../app/sessionContext';
+import { paths } from '../../app/routes';
 import { ru } from '../../i18n/ru';
 import { Button, Chip, Field, GenderDot, Kbd, Segmented, Switch } from '../components';
 import {
@@ -21,21 +22,12 @@ function toggle<T>(arr: T[], v: T): T[] {
   return arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v];
 }
 
-export default function SetupScreen() {
-  const params = useParams();
-  const id = Number(params.id);
-  const navigate = useNavigate();
-  const valid = Number.isInteger(id) && id >= 0 && id <= 6;
-  const stage = (valid ? id : 0) as StageId;
+export default function SetupScreen({ stage }: { stage: StageId }) {
   const [query] = useSearchParams();
   const [form, setForm] = useState<SetupForm>(() => applyQuery(stage, loadForm(stage), query));
   const [engineEmpty, setEngineEmpty] = useState<EmptyReason | null>(null);
   const { dictState, tplState } = useAppSession();
   const start = useStart();
-
-  useEffect(() => {
-    if (!valid) navigate('/', { replace: true });
-  }, [valid, navigate]);
 
   const set = <K extends keyof SetupForm>(k: K, v: SetupForm[K]) => {
     setEngineEmpty(null);
@@ -83,7 +75,7 @@ export default function SetupScreen() {
 
   return (
     <main className="container" id="main">
-      <Link to={`/stage/${stage}`} className="back-link">
+      <Link to={paths.stage(stage)} className="back-link">
         {ru.setup.back(stage)}
       </Link>
       <div className="page-title">

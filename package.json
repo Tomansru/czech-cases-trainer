@@ -26,7 +26,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/prerender/entry-server.tsx --outDir .ssr && node scripts/build/prerender.mjs && node scripts/build/check.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

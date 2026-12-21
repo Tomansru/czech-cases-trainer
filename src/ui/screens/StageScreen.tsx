@@ -1,6 +1,6 @@
-/** /stage/:id — stage page (SPEC §12.3, design #/stage/:id): goal, theory, sub-sections with progress, exercise list. */
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+/** /stage/<id>/ — stage page (SPEC §12.3): goal, theory, sub-sections with progress, exercise list. */
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import type { Gender, Vzor } from '../../domain/types';
 import type { SessionConfig } from '../../domain/session';
 import { STAGE_PLAN, stageChoices, type StageId } from '../../domain/exercises';
@@ -11,6 +11,7 @@ import { vzorMastery } from '../../domain/mastery';
 import { stage3VzorMastery, stage4CellShare, stageInfo } from '../../domain/stages';
 import { useAppStore } from '../../app/store';
 import { useAppSession } from '../../app/sessionContext';
+import { paths } from '../../app/routes';
 import { ru } from '../../i18n/ru';
 import { Badge, Button, ButtonLink, GenderDot, Icon, ProgressBar, Tabs } from '../components';
 import { useStart } from '../setup/useStart';
@@ -18,21 +19,12 @@ import './screens.css';
 
 type Tab = Gender | 'all';
 
-export default function StageScreen() {
-  const params = useParams();
-  const id = Number(params.id);
-  const valid = Number.isInteger(id) && id >= 0 && id <= 6;
-  const stage = (valid ? id : 0) as StageId;
-  const navigate = useNavigate();
+export default function StageScreen({ stage }: { stage: StageId }) {
   const { progress } = useAppStore();
   const { dictState } = useAppSession();
   const start = useStart();
   const [tab, setTab] = useState<Tab>('ma');
   const [msg, setMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!valid) navigate('/', { replace: true });
-  }, [valid, navigate]);
 
   const info = useMemo(() => stageInfo(progress, stage), [progress, stage]);
   const st = ru.stages[stage];
@@ -53,7 +45,7 @@ export default function StageScreen() {
     return l ? `L${l}` : '—';
   };
 
-  const rows: { key: string; title: string; note: string; lang?: string; value: number; level: string; config: SessionConfig; setupQuery: string }[] =
+  const rows: { key: string; title: string; note: string; lang?: string; value: number; level: string; config: SessionConfig; setupQuery?: Record<string, string> }[] =
     !hasTabs
       ? []
       : stage === 4
@@ -66,7 +58,6 @@ export default function StageScreen() {
                   value: genderProgress([...GENDERS]),
                   level: levelOf('m4:all'),
                   config: { stage: 4, genders: [...GENDERS], vocab: 'core' },
-                  setupQuery: '',
                 }
               : {
                   key: tab,
@@ -76,7 +67,7 @@ export default function StageScreen() {
                   value: genderProgress([tab]),
                   level: levelOf(`m4:${tab}`),
                   config: { stage: 4, genders: [tab], vocab: 'core' },
-                  setupQuery: `?vzor=${encodeURIComponent(VZORY_BY_GENDER[tab][0])}`,
+                  setupQuery: { vzor: VZORY_BY_GENDER[tab][0] },
                 },
           ]
         : VZORY_BY_GENDER[tab as Gender].map((v) => ({
@@ -87,12 +78,12 @@ export default function StageScreen() {
             value: vzorProgress(v),
             level: levelOf(`m${stage}:${v}`),
             config: { stage, vzory: [v], ...(stage === 3 ? { vocab: 'core' as const } : {}) },
-            setupQuery: `?vzor=${encodeURIComponent(v)}`,
+            setupQuery: { vzor: v },
           }));
 
   return (
     <main className="container" id="main">
-      <Link to="/" className="back-link">
+      <Link to={paths.home} className="back-link">
         {ru.stage.back}
       </Link>
       <div className="page-title">
@@ -140,7 +131,7 @@ export default function StageScreen() {
                   <ProgressBar value={r.value} label={ru.home.masteredLabel(Math.round(r.value * 100))} className="stage-row-bar" />
                 </span>
                 <Badge title={ru.stage.levelTitle}>{r.level}</Badge>
-                <ButtonLink to={`/setup/${stage}${r.setupQuery}`}>{ru.stage.setup}</ButtonLink>
+                <ButtonLink to={paths.setup(stage, r.setupQuery)}>{ru.stage.setup}</ButtonLink>
                 <Button variant="primary" onClick={() => run(r.config)}>
                   {ru.stage.train}
                 </Button>
@@ -153,7 +144,7 @@ export default function StageScreen() {
           <Button variant="primary" size="lg" onClick={() => run({ stage, ...(stage >= 5 ? { vocab: 'core' as const } : {}) })}>
             {ru.stage.train}
           </Button>
-          <ButtonLink size="lg" to={`/setup/${stage}`}>
+          <ButtonLink size="lg" to={paths.setup(stage)}>
             {ru.stage.setup}
           </ButtonLink>
         </div>
@@ -170,7 +161,7 @@ export default function StageScreen() {
           <li>
             <Badge>E2.1</Badge>
             <span className="grow">{ru.stage.view}</span>
-            <ButtonLink variant="ghost" to="/reference/pán">
+            <ButtonLink variant="ghost" to={paths.pattern('pán')}>
               {ru.stage.run} <Icon name="arrow" size="sm" />
             </ButtonLink>
           </li>
@@ -183,7 +174,7 @@ export default function StageScreen() {
               <li key={e}>
                 <Badge>{e === 'exam' ? ru.stage.examLabel : e}</Badge>
                 <span className="grow">{e === 'exam' ? ru.stage.examNote : ru.exercises[e]}</span>
-                <ButtonLink variant="ghost" to={`/setup/${stage}?exercise=${encodeURIComponent(choice)}`}>
+                <ButtonLink variant="ghost" to={paths.setup(stage, { exercise: choice })}>
                   {ru.stage.run} <Icon name="arrow" size="sm" />
                 </ButtonLink>
               </li>
