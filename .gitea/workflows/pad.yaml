@@ -36,6 +36,7 @@ jobs:
           token: ${{ secrets.REGISTRY_TOKEN }}
 
       - name: Publish release
+        id: publish
         if: startsWith(gitea.ref, 'refs/tags/v')
         env:
           TAG: ${{ gitea.ref_name }}
@@ -43,4 +44,14 @@ jobs:
           echo "$TAG" | grep -Eq '^v(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$'
           image="git.tmns.me/tomansru/czech-cases-trainer:${TAG#v}"
           docker tag "$(cat /tmp/pad-image)" "$image"
-          docker push "$image"
+          docker push "$image" > /tmp/pad-push.log
+          cat /tmp/pad-push.log
+          awk '$2 == "digest:" {print "digest=" $3}' /tmp/pad-push.log >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        if: startsWith(gitea.ref, 'refs/tags/v')
+        uses: https://git.tmns.me/tomansru/ci-actions/deploy@v1.1.0
+        with:
+          service: pad
+          digest: ${{ steps.publish.outputs.digest }}
+          key: ${{ secrets.DEPLOY_KEY }}
