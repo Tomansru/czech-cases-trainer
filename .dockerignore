@@ -1,0 +1,10 @@
+*
+!package*.json
+!index.html
+!tsconfig*.json
+!vite.config.ts
+!public/
+!src/
+!scripts/build/
+!sws.toml
+!scripts/data/sets.json
