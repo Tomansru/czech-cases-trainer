@@ -22,7 +22,10 @@ jobs:
         with:
           token: ${{ secrets.MIRROR_READ }}
 
-      - name: Test and build
+      - name: Tests
+        run: docker buildx build --target test --no-cache-filter test --output=type=cacheonly --progress=plain .
+
+      - name: Build
         run: |
           docker buildx build --load --provenance=false --iidfile /tmp/pad-image \
             --label "org.opencontainers.image.revision=${{ gitea.sha }}" .
