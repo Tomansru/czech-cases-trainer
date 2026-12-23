@@ -7,7 +7,7 @@ on:
 jobs:
   build:
     runs-on: ci-linux
-    container: git.tmns.me/tomansru/mirror/docker:29.10.2-cli
+    container: git.tmns.me/tomansru/ci/docker:29.10.2-cli-jq1
     steps:
       - uses: actions/checkout@v4
         env:
@@ -23,16 +23,15 @@ jobs:
         run: docker buildx build --target test --no-cache-filter test --output=type=cacheonly --progress=plain .
 
       - name: Build
-        run: |
-          docker buildx build --load --provenance=false --iidfile /tmp/pad-image \
-            --label "org.opencontainers.image.revision=${{ gitea.sha }}" .
+        if: gitea.ref == 'refs/heads/main'
+        run: docker buildx build --output=type=cacheonly .
 
       - uses: https://git.tmns.me/tomansru/ci-actions/registry-login@v1
         if: startsWith(gitea.ref, 'refs/tags/v')
         with:
           token: ${{ secrets.REGISTRY_TOKEN }}
 
-      - name: Publish release
+      - name: Build and publish
         id: publish
         if: startsWith(gitea.ref, 'refs/tags/v')
         env:
@@ -40,10 +39,11 @@ jobs:
         run: |
           echo "$TAG" | grep -Eq '^v(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$'
           image="git.tmns.me/tomansru/czech-cases-trainer:${TAG#v}"
-          docker tag "$(cat /tmp/pad-image)" "$image"
-          docker push "$image" > /tmp/pad-push.log
-          cat /tmp/pad-push.log
-          awk '$2 == "digest:" {print "digest=" $3}' /tmp/pad-push.log >> "$GITHUB_OUTPUT"
+          docker buildx build --push --provenance=false -t "$image" \
+            --label "org.opencontainers.image.revision=${{ gitea.sha }}" \
+            --metadata-file /tmp/build.json .
+          digest=$(jq -er '."containerimage.digest"' /tmp/build.json)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
 
       - name: Deploy
         if: startsWith(gitea.ref, 'refs/tags/v')
