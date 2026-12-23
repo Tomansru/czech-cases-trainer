@@ -9,14 +9,11 @@ jobs:
     runs-on: ci-linux
     container: git.tmns.me/tomansru/mirror/docker:29.10.2-cli
     steps:
-      - name: Download the exact revision
+      - uses: actions/checkout@v4
         env:
-          TOKEN: ${{ gitea.token }}
-          REVISION: ${{ gitea.sha }}
-        run: |
-          wget -q --header="Authorization: token $TOKEN" -O /tmp/pad.tar.gz \
-            "https://git.tmns.me/api/v1/repos/tomansru/czech-cases-trainer/archive/$REVISION.tar.gz"
-          tar -xzf /tmp/pad.tar.gz --strip-components=1
+          GIT_DEFAULT_HASH: sha256
+        with:
+          persist-credentials: false
 
       - uses: https://git.tmns.me/tomansru/ci-actions/registry-login@v1
         with:
