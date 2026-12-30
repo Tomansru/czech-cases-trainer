@@ -63,9 +63,14 @@ describe('roadmap aggregates', () => {
     p.simple = { 'E0.1': full, 'E0.2': full };
     expect(stageMastery(p, 0)).toBe(1);
     expect(stageInfo(p, 0).status).toBe('done');
-    p.simple['E0.2'] = { recent: Array(9).fill(true), seen: 9, correct: 9 };
+    p.simple['E0.2'] = { recent: Array(7).fill(true), seen: 7, correct: 7 };
     expect(stageMastery(p, 0)).toBeCloseTo((1 + 0.5) / 2);
     expect(stageInfo(p, 0).status).toBe('progress');
+    // E0.2 is mastered at 14 of the last 20, E0.1 at 18
+    p.simple['E0.2'] = { recent: [...Array(14).fill(true), ...Array(6).fill(false)], seen: 20, correct: 14 };
+    expect(stageMastery(p, 0)).toBe(1);
+    p.simple['E0.1'] = { recent: [...Array(14).fill(true), ...Array(6).fill(false)], seen: 20, correct: 14 };
+    expect(stageMastery(p, 0)).toBeCloseTo((14 / 18 + 1) / 2);
   });
 
   it('stage 3: 12 of 14 cells of a pattern in box ≥ 3 = mastered', () => {

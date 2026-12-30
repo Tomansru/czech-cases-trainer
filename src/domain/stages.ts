@@ -24,12 +24,15 @@ export interface StageInfo {
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
-/** Simple exercise: correct answers among the last 20, scaled so that 18 = mastered. */
-function simpleShare(p: Progress, key: string): number {
+/** Simple exercise: correct answers among the last 20, scaled so that `target` (18 by default) = mastered. */
+function simpleShare(p: Progress, key: string, target = 18): number {
   const s = p.simple[key];
   if (!s) return 0;
-  return clamp01(s.recent.filter(Boolean).length / 18);
+  return clamp01(s.recent.filter(Boolean).length / target);
 }
+
+/** Telling Czech cases from Russian ones (E0.2) is hard before the cases are learned: mastered at 14 of the last 20. */
+const E02_TARGET = 14;
 
 function levelShare(p: Progress, scope: string): number {
   const st = p.levels[scope];
@@ -64,7 +67,7 @@ export function stage4CellShare(p: Progress, genders: Gender[]): number {
 export function stageMastery(p: Progress, stage: StageId): number {
   switch (stage) {
     case 0:
-      return mean(STAGE_PLAN[0].exercises.map((k) => simpleShare(p, k)));
+      return mean(STAGE_PLAN[0].exercises.map((k) => simpleShare(p, k, k === 'E0.2' ? E02_TARGET : undefined)));
     case 1: {
       const e13 = mean(stage1PairKeys().map((k) => simpleShare(p, k)));
       return mean([...STAGE1_KEYS.map((k) => simpleShare(p, k)), e13]);
